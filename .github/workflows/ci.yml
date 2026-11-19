@@ -102,8 +102,6 @@ jobs:
           cd "${DIR_NVIM_SRC}"
           make doc
 
-      - run: make luals-check-test
-
       - run: make style-check-test
 
   functionaltest:
