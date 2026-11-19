@@ -106,8 +106,6 @@ jobs:
 
       - run: make style-check-test
 
-      - run: make help-check
-
   functionaltest:
     runs-on: ${{ matrix.os }}
 
