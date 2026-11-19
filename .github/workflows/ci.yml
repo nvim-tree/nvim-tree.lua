@@ -104,6 +104,20 @@ jobs:
 
       - run: make style-check-test
 
+      - run: make luals-check
+
+      - run: make luals-test-check
+        if: ${{ matrix.nvim_version == 'stable' }}
+
+      - run: make style-check
+
+      - run: make style-check-test
+        if: ${{ matrix.nvim_version == 'stable' }}
+
+      - run: make style-doc
+
+      - run: make format-check
+
       - run: make help-check
 
   functionaltest:
