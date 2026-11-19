@@ -81,7 +81,6 @@ jobs:
           echo "EmmyLuaCodeStyle/linux-x64/bin" >> "$GITHUB_PATH"
 
       - run: make check
-        if: ${{ matrix.nvim_version == 'stable' }}
 
       - run: make style
 
