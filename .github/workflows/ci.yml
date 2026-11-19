@@ -106,13 +106,11 @@ jobs:
 
       - run: make luals-check
 
-      - run: make luals-test-check
-        if: ${{ matrix.nvim_version == 'stable' }}
+      - run: make luals-check-test
 
       - run: make style-check
 
       - run: make style-check-test
-        if: ${{ matrix.nvim_version == 'stable' }}
 
       - run: make style-doc
 
