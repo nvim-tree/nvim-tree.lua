@@ -29,7 +29,7 @@ function FileNode:new(args)
   self.api_node_class = api.FileNode
   self.type           = "file"
   self.extension      = string.match(args.name, ".?[^.]+%.(.*)") or ""
-  self.executable     = utils.is_executable(args.absolute_path)
+  self.executable     = utils.is_executable(args.fs_stat)
 end
 
 ---api node constructor

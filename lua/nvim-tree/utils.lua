@@ -437,15 +437,18 @@ function M.is_nvim_tree_buf(bufnr)
   return false
 end
 
---- path is an executable file or directory
----@param absolute_path string
+---File has any ugw executable bit set, excluding special
+---@param stat uv.fs_stat.result?
 ---@return boolean
-function M.is_executable(absolute_path)
+function M.is_executable(stat)
   if config.os.windows or config.os.wsl then
     --- executable detection on windows is buggy and not performant hence it is disabled
     return false
+  elseif stat then
+    -- mask executable only, no special ---x--x--x
+    return stat.mode & 73 > 0
   else
-    return vim.uv.fs_access(absolute_path, "X") or false
+    return false
   end
 end
 
