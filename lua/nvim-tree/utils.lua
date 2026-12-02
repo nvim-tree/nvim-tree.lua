@@ -1,4 +1,5 @@
 local config = require("nvim-tree.config")
+local bit = require("bit") -- an implementation is always available even when not provided by LuaJIT, see :help lua-luajit
 
 local M = {
   debouncers = {},
@@ -444,9 +445,9 @@ function M.is_executable(stat)
   if config.os.windows or config.os.wsl then
     --- executable detection on windows is buggy and not performant hence it is disabled
     return false
-  elseif stat then
+  elseif stat and bit and bit.band then
     -- mask executable only, no special ---x--x--x
-    return stat.mode & 73 > 0
+    return bit.band(stat.mode, 73) > 0
   else
     return false
   end

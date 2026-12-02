@@ -108,4 +108,11 @@ function FileNode:highlighted_name()
   return { str = self.name, hl = { hl } }
 end
 
+---Update the executable status based on stat
+---@param stat uv.fs_stat.result
+function FileNode:update_fs_stat(stat)
+  self.fs_stat = stat
+  self.executable = utils.is_executable(self.fs_stat)
+end
+
 return FileNode
