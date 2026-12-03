@@ -29,7 +29,7 @@ function FileNode:new(args)
   self.api_node_class = api.FileNode
   self.type           = "file"
   self.extension      = string.match(args.name, ".?[^.]+%.(.*)") or ""
-  self.executable     = utils.is_executable(args.absolute_path)
+  self.executable     = utils.is_executable(args.fs_stat)
 end
 
 ---api node constructor
@@ -106,6 +106,13 @@ function FileNode:highlighted_name()
   end
 
   return { str = self.name, hl = { hl } }
+end
+
+---Update the executable status based on stat
+---@param stat uv.fs_stat.result
+function FileNode:update_fs_stat(stat)
+  self.fs_stat = stat
+  self.executable = utils.is_executable(self.fs_stat)
 end
 
 return FileNode

@@ -173,4 +173,10 @@ function Node:expand(expand_opts)
   end
 end
 
+---Update the node with a refreshed stat
+---@param stat uv.fs_stat.result
+function Node:update_fs_stat(stat)
+  self.fs_stat = stat
+end
+
 return Node

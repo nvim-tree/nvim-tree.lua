@@ -20,6 +20,7 @@ function FileLinkNode:new(args)
 
   self.api_node_class = api.FileLinkNode
   self.type           = "link"
+  self.executable     = utils.is_executable(args.fs_stat_target)
 end
 
 ---api node constructor
@@ -69,7 +70,26 @@ function FileLinkNode:highlighted_name()
     str = string.format("%s%s%s", str, self.explorer.opts.renderer.icons.symlink_arrow, link_to)
   end
 
-  return { str = str, hl = { "NvimTreeSymlink" } }
+  local hl = {
+    "NvimTreeSymlink",
+    self.executable and "NvimTreeExecFile" or nil,
+  }
+
+  return { str = str, hl = hl }
+end
+
+---Update the executable status based on the link_to stat
+---@param stat uv.fs_stat.result
+function FileLinkNode:update_fs_stat(stat)
+  self.fs_stat = stat
+
+  local link_to_stat = self.link_to and vim.uv.fs_stat(self.link_to)
+  if not link_to_stat then
+    return
+  end
+
+  self.fs_stat_target = link_to_stat
+  self.executable     = utils.is_executable(self.fs_stat_target)
 end
 
 return FileLinkNode
