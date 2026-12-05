@@ -14,6 +14,23 @@ fi
 # define $DIR_NVIM_SRC
 . scripts/check-nvim-src.sh
 
+sock_len=$(( ${#DIR_NVIM_SRC} + ${#USER} + 47 ))
+if [ "${sock_len}" -gt 103 ]; then
+	cat << EOM 1>&2
+
+Nvim source path is too long for test instance sockets:
+
+  ${DIR_NVIM_SRC}/build/Xtest_tmpdir/nvim.${USER}/XXXXXX/T999.9999999.9
+
+is ${sock_len} chars, unix socket paths are limited to 103 on macOS and 107 on linux.
+Tests would fail with "failed to get color map" / "Failed to --listen".
+
+Please move the Nvim source somewhere shorter, e.g. /tmp/src/neovim-stable
+
+EOM
+	exit 1
+fi
+
 # absolute path of nvim-tree source
 export NVT_DIR_SRC="${PWD}"
 
@@ -34,6 +51,14 @@ dir_src_linked="${NVT_FUNC_PACKPATH}/pack/dist/opt/nvim-tree.lua"
 
 # $RC from tests/live, returned after teardown
 rc=0
+
+relpath() {
+	if command -v grealpath > /dev/null 2>&1; then
+		grealpath --relative-to "${PWD}" "${1}"
+	else
+		realpath --relative-to "${PWD}" "${1}"
+	fi
+}
 
 usage() {
 	echo "Usage: ${0} [-a] [-h] [-t <file or dir>] [-l [<data dir>]]"
@@ -68,7 +93,7 @@ teardown() {
 # $1: optional $NVT_DIR_LIVE
 live() {
 	if [ -n "${1}" ]; then
-		rel="$(realpath --relative-to "${PWD}" "${1}")"
+		rel="$(relpath "${1}")"
 		if [ ! -d "${rel}" ]; then
 			printf "%s inexistent\n" "${1}" 1>&2
 			exit 1
@@ -98,7 +123,7 @@ live() {
 # execute make functionaltest, exporting necessary TEST_* variables
 # $1: TEST_FILE relative path
 make_functionaltest() {
-	rel="$(realpath --relative-to "${PWD}" "${1}")"
+	rel="$(relpath "${1}")"
 	if [ ! -f "${rel}" ] && [ ! -d "${rel}" ]; then
 		printf "%s inexistent\n" "${1}" 1>&2
 		exit 1
