@@ -42,7 +42,7 @@ function M.setup_cwd(dir_data)
     assert(stat and stat.type == "directory", abs_dir_data .. " not a directory")
 
     cwd = cwd .. "/data"
-    M.sys({ "cp", "-p", "-r", abs_dir_data, cwd })
+    M.sys({ "cp", "-p", "-R", abs_dir_data, cwd })
   end
 
   return cwd
