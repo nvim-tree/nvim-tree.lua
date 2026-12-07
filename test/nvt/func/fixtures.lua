@@ -55,6 +55,7 @@ function M.create_session(opts)
     args = {
       "--cmd", "set packpath^=" .. nu.env("NVT_FUNC_PACKPATH"),
       "--cmd", "packadd nvim-tree.lua",
+      "--cmd", "set messagesopt=wait:10,history:500",
     }
   })
   local screen = Screen.new(opts.width, opts.height, screen_opts)
@@ -174,7 +175,32 @@ function M.feed_sync(inputs)
     n.feed(v)
 
     -- defer until complete
-    n.poke_eventloop()
+    M.poke_eventloop(v)
+  end
+end
+
+---Maximum time to wait for an instance's main loop to complete, generous for slower environments
+M.poke_eventloop_timeout_ms = 5000
+
+---poke_eventloop that fails instead of waiting forever when the instance is blocked e.g. by a hit-enter prompt raised from a scheduled callback
+---On timeout <Esc> is sent via the api-fast nvim_input, which is processed even when blocked, until poke_eventloop returns
+---@param what? string input that was fed, for the error message
+function M.poke_eventloop(what)
+  local timed_out = false
+  local timer = assert(vim.uv.new_timer())
+  timer:start(M.poke_eventloop_timeout_ms, 1000, function()
+    timed_out = true
+    n.get_session():notify("nvim_input", "<Esc>")
+  end)
+
+  n.poke_eventloop()
+
+  timer:stop()
+  timer:close()
+
+  if timed_out then
+    error(string.format("instance blocked for more than %dms after %s, check for hit-enter or other prompts",
+      M.poke_eventloop_timeout_ms, vim.inspect(what or "poke_eventloop")), 2)
   end
 end
 
