@@ -1,6 +1,15 @@
 ---General test utils that to not require test infra, for use by tests and live
 
-local M = {}
+local M = {
+  ---Default nvim-tree configuration for all functional tests
+  ---Individual test may extend via test.functional.ui.screen.Opts.config
+  ---@type nvim_tree.config
+  default_config = {
+    renderer = {
+      root_folder_label = ":t", -- ensure that a consistently named root directory is shown
+    },
+  },
+}
 
 ---Return the value of an environment variable, asserting presence
 ---return @string
