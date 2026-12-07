@@ -265,7 +265,7 @@ NvimTree_1 [-]                 [No Name]                                        
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
-    d2                      │~                                                |
+  ^  d2                      │~                                                |
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
@@ -283,12 +283,14 @@ NvimTree_1 [-]                 [No Name]                                        
 ~                             │~                                                |
 ~                             │~                                                |
 ~                             │~                                                |
+~                             │~                                                |
+~                             │~                                                |
+NvimTree_1 [-]                 [No Name]                                        |
                                                                                 |
-[NvimTree] Could not copy /tmp/nvt_func/data/d1 - EEXIST: file already exists: /|
-tmp/nvt_func/data/d2                                                            |
-Press ENTER or type command to continue^                                         |
     ]],
     })
+
+    t.matches("[NvimTree] Could not copy /tmp/nvt_func/data/d1 - EEXIST: file already exists: /tmp/nvt_func/data/d2", n.exec_capture("messages"), true)
   end)
 
 
@@ -713,7 +715,7 @@ NvimTree_1 [-]                 [No Name]                                        
       d1                    │~                                                |
       d3                    │~                                                |
        f1                    │~                                                |
-       f2                    │~                                                |
+  ^     f2                    │~                                                |
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
@@ -727,12 +729,14 @@ NvimTree_1 [-]                 [No Name]                                        
 ~                             │~                                                |
 ~                             │~                                                |
 ~                             │~                                                |
+~                             │~                                                |
+~                             │~                                                |
+NvimTree_1 [-]                 [No Name]                                        |
                                                                                 |
-[NvimTree] Could not copy /tmp/nvt_func/data/d3 - EEXIST: file already exists: /|
-tmp/nvt_func/data/d2/d3                                                         |
-Press ENTER or type command to continue^                                         |
     ]],
     })
+
+    t.matches("[NvimTree] Could not copy /tmp/nvt_func/data/d3 - EEXIST: file already exists: /tmp/nvt_func/data/d2/d3", n.exec_capture("messages"), true)
 
     na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
     na.path_exists("directory", "/tmp/nvt_func/data/d2/d3")
