@@ -36,7 +36,7 @@ t.describe("fs.paste copied", function()
       attr_ids = {},
       cmdline = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
     d3                      │~                                                |
@@ -71,7 +71,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
     d3                      │~                                                |
@@ -107,7 +107,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
   ^    d1                    │~                                                |
@@ -155,7 +155,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = { { abort = true } },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^  d1_copy                 │~                                                |
        d1f1                  │~                                                |
@@ -212,7 +212,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
        d1f1                  │~                                                |
        d1f2                  │~                                                |
@@ -263,7 +263,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = { { abort = true } },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
     d3                      │~                                                |
@@ -324,7 +324,7 @@ Press ENTER or type command to continue^                                        
     screen:expect({
       cmdline = { { abort = true } },
       grid = [[
-  {NvimTreeSignColumn:  }{NvimTreeRootFolderCL:^/tmp/nvt_func/data/..}{NvimTreeNormalCL:       }{NvimTreeWinSeparator:│}                                                 |
+  {NvimTreeSignColumn:  }{NvimTreeRootFolderCL:^data}{NvimTreeNormalCL:                        }{NvimTreeWinSeparator:│}                                                 |
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowOpen: }{NvimTreeOpenedFolderIcon:}{NvimTreeNormal: }{NvimTreeOpenedFolderName:d1}{NvimTreeNormal:                      }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeIndentMarker:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: d1f1                  }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeIndentMarker:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: d1f2                  }{NvimTreeWinSeparator:│}{1:~                                                }|
@@ -385,7 +385,7 @@ Press ENTER or type command to continue^                                        
       attr_ids = {},
       cmdline = { { abort = true } },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^  d1_copy                 │~                                                |
        d1f1                  │~                                                |
@@ -419,7 +419,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
   ^    d1                    │~                                                |
@@ -468,7 +468,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = { { abort = true } },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
       d1                    │~                                                |
@@ -525,7 +525,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = { { abort = true } },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
       d1                    │~                                                |
@@ -580,7 +580,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = { { abort = true } },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
       d1                    │~                                                |
@@ -651,7 +651,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = { { abort = true } },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
       d1                    │~                                                |
@@ -707,7 +707,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       cmdline = { { abort = true } },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
       d1                    │~                                                |
@@ -757,7 +757,7 @@ t.describe("fs.paste cut", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d2                      │~                                                |
   ^    d1                    │~                                                |
          d1f1                │~                                                |
@@ -803,7 +803,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │f1                                               |
+  data                        │f1                                               |
     d1                      │~                                                |
     d2                      │~                                                |
     d3                      │~                                                |
@@ -847,7 +847,7 @@ NvimTree_1 [-]                 /tmp/nvt_func/data/d3/f1                         
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d2                      │~                                                |
   ^    d1                    │~                                                |
       d3                    │~                                                |
@@ -894,7 +894,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d2                      │~                                                |
     d3                      │~                                                |
   ^    d1                    │~                                                |

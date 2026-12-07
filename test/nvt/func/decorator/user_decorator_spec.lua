@@ -33,6 +33,8 @@ t.describe("Decorator user", function()
             require("ud_inline"),
             "Cut",
           },
+          -- TODO functest mechanism to re-setup
+          root_folder_label = ":t",
         },
       })
     end)
@@ -48,7 +50,7 @@ t.describe("Decorator user", function()
 
     screen:expect({
       grid = [[
-  {NvimTreeSignColumn:  }{NvimTreeRootFolderCL:^/tmp/nvt_func/data/..}{NvimTreeNormalCL:       }{NvimTreeWinSeparator:│}                                                 |
+  {NvimTreeSignColumn:  }{NvimTreeRootFolderCL:^data}{NvimTreeNormalCL:                        }{NvimTreeWinSeparator:│}                                                 |
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{UDIconNode:N}{NvimTreeNormal: }{NvimTreeCutHL:cut_overrides_decorator}{NvimTreeNormal: }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{UDIconNode:N}{NvimTreeNormal: }{UDName:decorator_overrides_copi}{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: ud_inline.lua           }{NvimTreeWinSeparator:│}{1:~                                                }|
@@ -67,6 +69,8 @@ t.describe("Decorator user", function()
           decorators = {
             require("ud_sign_col"),
           },
+          -- TODO functest mechanism to re-setup
+          root_folder_label = ":t",
         },
       })
     end)
@@ -77,7 +81,7 @@ t.describe("Decorator user", function()
 
     screen:expect({
       grid = [[
-  {NvimTreeSignColumn:  }{NvimTreeRootFolderCL:^/tmp/nvt_func/data/..}{NvimTreeNormalCL:       }{NvimTreeWinSeparator:│}                                                 |
+  {NvimTreeSignColumn:  }{NvimTreeRootFolderCL:^data}{NvimTreeNormalCL:                        }{NvimTreeWinSeparator:│}                                                 |
   {UDIcon1:1 }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: cut_overrides_decorator }{NvimTreeWinSeparator:│}{1:~                                                }|
   {UDIcon1:1 }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: decorator_overrides_copi}{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: ud_inline.lua           }{NvimTreeWinSeparator:│}{1:~                                                }|

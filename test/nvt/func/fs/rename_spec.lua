@@ -69,7 +69,7 @@ t.describe("fs.rename", function()
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f3" } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │f1                                               |
+  data                        │f1                                               |
     d1                      │~                                                |
     d2                      │~                                                |
      f2                      │~                                                |
@@ -123,7 +123,7 @@ NvimTree_1 [-]                 /tmp/nvt_func/data/f3                            
         kind = "echomsg"
       } },
       grid = [[
-  /tmp/nvt_func/data/..       │f1                                               |
+  data                        │f1                                               |
     d1                      │~                                                |
     d2                      │~                                                |
      f1                      │~                                                |
@@ -177,7 +177,7 @@ NvimTree_1 [-]                 f1                                               
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/d1/d1d2/fz" } }, history = true, kind = "echomsg", } },
       grid = [[
-  /tmp/nvt_func/data/..       │f1                                               |
+  data                        │f1                                               |
     d1                      │~                                                |
       d1d2                  │~                                                |
   ^       fz                  │~                                                |
@@ -226,7 +226,7 @@ NvimTree_1 [-]                 /tmp/nvt_func/data/d1/d1d2/fz                    
       messages = {},
       unchanged = true,
       grid = [[
-  /tmp/nvt_func/data/..       │f1                                               |
+  data                        │f1                                               |
     d1                      │~                                                |
     d2                      │~                                                |
   ^   f1                      │~                                                |
@@ -243,6 +243,8 @@ NvimTree_1 [-]                 f1                                               
       require("nvim-tree").setup({
         renderer = {
           group_empty = true,
+          -- TODO functest mechanism to re-setup
+          root_folder_label = ":t",
         },
       })
     end)
@@ -276,7 +278,7 @@ NvimTree_1 [-]                 f1                                               
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d2/d2d1 -> /tmp/nvt_func/data/d2/d2d1x" } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
        d1f1.ext              │~                                                |
   ^  d2/d2d1x                │~                                                |
@@ -304,7 +306,7 @@ NvimTree_1 [-]                 [No Name]                                        
       cmdline = {},
       messages = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
      f1                      │~                                                |
@@ -382,7 +384,7 @@ t.describe("fs.rename_basename", function()
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1/d1f1.ext -> /tmp/nvt_func/data/d1/d1f1x.ext" } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^     d1f1x.ext             │~                                                |
     d2                      │~                                                |
@@ -428,7 +430,7 @@ t.describe("fs.rename_full", function()
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f1x" } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
   ^   f1x                     │~                                                |
@@ -475,7 +477,7 @@ t.describe("fs.rename_node", function()
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f1x" } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
   ^   f1x                     │~                                                |
@@ -520,7 +522,7 @@ t.describe("fs.rename_sub", function()
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1/d1f1.ext -> /tmp/nvt_func/data/d1/x" } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^     x                     │~                                                |
     d2                      │~                                                |

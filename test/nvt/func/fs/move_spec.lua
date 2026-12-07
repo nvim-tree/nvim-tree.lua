@@ -32,7 +32,7 @@ t.describe("fs.move", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     dst                     │~                                                |
        f2                    │~                                                |
     src                     │~                                                |
@@ -57,7 +57,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     dst                     │~                                                |
        f2                    │~                                                |
     src                     │~                                                |
@@ -83,7 +83,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     dst                     │~                                                |
   ^     f1                    │~                                                |
        f2                    │~                                                |

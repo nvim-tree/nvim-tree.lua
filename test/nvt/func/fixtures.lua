@@ -14,6 +14,15 @@ _G.NVT_FUNCTEST_CLIPBOARD_LINES = {}
 ---@alias test.nvt.func.fixtures.HiDefs table<string, vim.api.keyset.highlight>
 
 local M = {
+  ---Default nvim-tree configuration for all functional tests
+  ---Individual test may extend via test.functional.ui.screen.Opts.config
+  ---@type nvim_tree.config
+  default_config = {
+    renderer = {
+      root_folder_label = ":t", -- ensure that a consistently named root directory is shown
+    },
+  },
+
   --- Minimal default screen options for create_session, for considerable performance optimisation
   --- Override as needed via test.functional.ui.screen.Opts.screen_opts
   --- @type test.functional.ui.screen.Opts
@@ -27,11 +36,11 @@ local M = {
 
 ---@class (exact) test.nvt.func.fixtures.create_session.Opts
 ---@field data? string relative path of data directory to copy for test instance cwd
----@field config? nvim_tree.config passed to nvim-tree.setup
+---@field config? nvim_tree.config passed to nvim-tree.setup, deep extends M.default_config
 ---@field width? integer default 80
 ---@field height? integer default 24
 ---@field hi_defs? test.nvt.func.fixtures.HiDefs additional highlight groups to create and add to attr_ids
----@field screen_opts? test.functional.ui.screen.Opts overrides M.default_screen_opts
+---@field screen_opts? test.functional.ui.screen.Opts deep extends M.default_screen_opts
 
 ---Create a new neovim functest session with
 ---- nvim-tree.lua package added
@@ -44,6 +53,7 @@ local M = {
 ---@return test.functional.ui.screen
 function M.create_session(opts)
   opts = opts or {}
+  local config = vim.tbl_deep_extend("force", M.default_config, opts.config or {})
   opts.width = opts.width or 80
   opts.height = opts.height or 24
   local screen_opts = vim.tbl_deep_extend("force", M.default_screen_opts, opts.screen_opts or {})
@@ -71,7 +81,7 @@ function M.create_session(opts)
     vim.api.nvim_set_current_dir(cwd)
 
     -- setup nvim-tree with requested config
-    require("nvim-tree").setup(opts.config)
+    require("nvim-tree").setup(config)
   end, _G._nvim_test_id)
 
   -- create attr_ids for all nvim-tree test highlight groups
