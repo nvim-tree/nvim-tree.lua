@@ -200,17 +200,11 @@ NvimTree_1 [-]                 [No Name]                                        
 
 
   t.it("no system clipboard", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        actions = {
-          use_system_clipboard = false,
-        },
-        renderer = {
-          -- TODO functest mechanism to re-setup
-          root_folder_label = ":t",
-        },
-      })
-    end)
+    nf.nvt_setup({
+      actions = {
+        use_system_clipboard = false,
+      },
+    })
 
     n.fn.setreg("1", "foo")
     n.fn.setreg("+", "foo")

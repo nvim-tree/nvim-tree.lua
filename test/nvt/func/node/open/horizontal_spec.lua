@@ -88,15 +88,11 @@ NvimTree_1 [-]                 f1                       f1                      
 
 
   t.it("two file windows window_picker.enable = false", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        actions = { open_file = { window_picker = { enable = false } } },
-        renderer = {
-          -- TODO functest mechanism to re-setup
-          root_folder_label = ":t",
-        },
-      })
-    end)
+    nf.nvt_setup({
+      actions = { open_file = { window_picker = { enable = false } } },
+      renderer = {
+      },
+    })
 
     nf.feed_sync({
       ":e f1<CR>",
