@@ -85,6 +85,15 @@ function M.create_session(opts)
   return screen
 end
 
+---After create_session, execute nvim_tree.setup again, with different config
+---@param config? nvim_tree.config passed to nvim-tree.setup, deep extends nu.default_config
+function M.nvt_setup(config)
+  local c = vim.tbl_deep_extend("force", nu.default_config, config or {})
+  n.exec_lua(function()
+    require("nvim-tree").setup(c)
+  end)
+end
+
 ---@class (exact) test.nvt.func.fixtures.Event
 ---@field event_type string value of nvim_tree.api.events.Event
 ---@field payload table deep copy

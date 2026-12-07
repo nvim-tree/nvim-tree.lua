@@ -239,15 +239,11 @@ NvimTree_1 [-]                 f1                                               
 
 
   t.it("dir grouped", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        renderer = {
-          group_empty = true,
-          -- TODO functest mechanism to re-setup
-          root_folder_label = ":t",
-        },
-      })
-    end)
+    nf.nvt_setup({
+      renderer = {
+        group_empty = true,
+      },
+    })
 
     nf.feed_sync({
       ":NvimTreeOpen<CR>",
@@ -319,13 +315,11 @@ NvimTree_1 [-]                 [No Name]                                        
 
 
   t.it("file notify.absolute_path = false", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        notify = {
-          absolute_path = false,
-        }
-      })
-    end)
+    nf.nvt_setup({
+      notify = {
+        absolute_path = false,
+      }
+    })
 
     nf.feed_sync({
       ":NvimTreeOpen<CR>",

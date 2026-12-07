@@ -1,6 +1,7 @@
 local t = require("test.testutil")
 local n = require("test.functional.testnvim")()
 local nf = require("test.nvt.func.fixtures")
+local nu = require("test.nvt.func.util")
 
 -- 0.12 global compatibility
 ---@diagnostic disable-next-line: inject-field, undefined-global
@@ -25,19 +26,16 @@ end)
 
 t.describe("Decorator user", function()
   t.it("overrides", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        renderer = {
-          decorators = {
-            "Copied",
-            require("ud_inline"),
-            "Cut",
-          },
-          -- TODO functest mechanism to re-setup
-          root_folder_label = ":t",
-        },
-      })
-    end)
+    -- execute setup directly instead of nf.nvt_setup, as the require must be executed inside the container
+    n.exec_lua(function(config)
+      config.renderer = config.renderer or {}
+      config.renderer.decorators = {
+        "Copied",
+        require("ud_inline"),
+        "Cut",
+      }
+      require("nvim-tree").setup(config)
+    end, vim.deepcopy(nu.default_config))
 
     nf.feed_sync({
       ":NvimTreeOpen<CR>",
@@ -63,17 +61,14 @@ t.describe("Decorator user", function()
   end)
 
   t.it("signcolumn", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        renderer = {
-          decorators = {
-            require("ud_sign_col"),
-          },
-          -- TODO functest mechanism to re-setup
-          root_folder_label = ":t",
-        },
-      })
-    end)
+    -- execute setup directly instead of nf.nvt_setup, as the require must be executed inside the container
+    n.exec_lua(function(config)
+      config.renderer = config.renderer or {}
+      config.renderer.decorators = {
+        require("ud_sign_col"),
+      }
+      require("nvim-tree").setup(config)
+    end, vim.deepcopy(nu.default_config))
 
     nf.feed_sync({
       ":NvimTreeOpen<CR>",

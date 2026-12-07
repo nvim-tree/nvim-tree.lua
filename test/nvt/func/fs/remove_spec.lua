@@ -1,5 +1,4 @@
 local t = require("test.testutil")
-local n = require("test.functional.testnvim")()
 local nf = require("test.nvt.func.fixtures")
 local na = require("test.nvt.func.asserts")
 
@@ -80,19 +79,13 @@ NvimTree_1 [-]                 f 1                                              
 
 
   t.it("single file actions.remove_file.close_window = false", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        actions = {
-          remove_file = {
-            close_window = false,
-          },
+    nf.nvt_setup({
+      actions = {
+        remove_file = {
+          close_window = false,
         },
-        renderer = {
-          -- TODO functest mechanism to re-setup
-          root_folder_label = ":t",
-        },
-      })
-    end)
+      },
+    })
 
     nf.feed_sync({
       ":NvimTreeOpen<CR>",
@@ -143,15 +136,13 @@ NvimTree_1 [-]                 f 1                      f 1                     
 
 
   t.it("single file view.float.enable = true single window", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        view = {
-          float = {
-            enable = true,
-          },
+    nf.nvt_setup({
+      view = {
+        float = {
+          enable = true,
         },
-      })
-    end)
+      },
+    })
 
     nf.feed_sync({
       ":e d 1/d 1 d 1/d 1 d 1 f 1<CR>",
@@ -190,15 +181,13 @@ NvimTree_1 [-]                 f 1                      f 1                     
 
 
   t.it("single file view.float.enable = true multiple windows", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        view = {
-          float = {
-            enable = true,
-          },
+    nf.nvt_setup({
+      view = {
+        float = {
+          enable = true,
         },
-      })
-    end)
+      },
+    })
 
     nf.feed_sync({
       ":e d 1/d 1 d 1/d 1 d 1 f 1<CR>",
@@ -238,20 +227,14 @@ NvimTree_1 [-]                 f 1                      f 1                     
 
 
   t.it("single file view.float.quit_on_focus_loss = false", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        view = {
-          float = {
-            enable = true,
-            quit_on_focus_loss = false,
-          },
+    nf.nvt_setup({
+      view = {
+        float = {
+          enable = true,
+          quit_on_focus_loss = false,
         },
-        renderer = {
-          -- TODO functest mechanism to re-setup
-          root_folder_label = ":t",
-        },
-      })
-    end)
+      },
+    })
 
     nf.feed_sync({
       ":e f 1<CR>",
