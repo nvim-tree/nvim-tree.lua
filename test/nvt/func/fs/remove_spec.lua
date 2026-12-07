@@ -57,7 +57,7 @@ t.describe("fs.remove", function()
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d 2/d 2 f 1 was properly removed." } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │^f 1                                              |
+  data                        │^f 1                                              |
     d 1                     │~                                                |
     d 2                     │~                                                |
     d 2 link ➛ d 2          │~                                                |
@@ -86,6 +86,10 @@ NvimTree_1 [-]                 f 1                                              
           remove_file = {
             close_window = false,
           },
+        },
+        renderer = {
+          -- TODO functest mechanism to re-setup
+          root_folder_label = ":t",
         },
       })
     end)
@@ -116,7 +120,7 @@ NvimTree_1 [-]                 f 1                                              
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d 2/d 2 f 1 was properly removed." } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │f 1                     │^f 1                     |
+  data                        │f 1                     │^f 1                     |
     d 1                     │~                       │~                       |
     d 2                     │~                       │~                       |
     d 2 link ➛ d 2          │~                       │~                       |
@@ -242,6 +246,10 @@ NvimTree_1 [-]                 f 1                      f 1                     
             quit_on_focus_loss = false,
           },
         },
+        renderer = {
+          -- TODO functest mechanism to re-setup
+          root_folder_label = ":t",
+        },
       })
     end)
 
@@ -266,7 +274,7 @@ NvimTree_1 [-]                 f 1                      f 1                     
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f 1 was properly removed." } }, history = true, kind = "echomsg" }, },
       grid = [[
  ╭──────────────────────────────╮                                               |
-~│  /tmp/nvt_func/data/..       │                                               |
+~│  data                        │                                               |
 ~│    d 1                     │                                               |
 ~│    d 2                     │                                               |
 ~│    d 2 link ➛ d 2          │                                               |
@@ -309,7 +317,7 @@ NvimTree_1 [-]                 f 1                      f 1                     
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d 2 was properly removed." } }, history = true, kind = "echomsg" }, },
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d 1                     │~                                                |
       d 1 d 1               │~                                                |
          d 1 d 1 f 1         │~                                                |
@@ -355,7 +363,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d 1 was properly removed." } }, history = true, kind = "echomsg" }, },
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d 2                     │~                                                |
        d 2 f 1               │~                                                |
     d 2 link ➛ d 2          │~                                                |
@@ -406,7 +414,7 @@ NvimTree_1 [-]                 [No Name]                                        
       attr_ids = {},
       messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f 1 link was properly removed." } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │f 1                                              |
+  data                        │f 1                                              |
     d 1                     │~                                                |
     d 2                     │~                                                |
     d 2 link ➛ d 2          │~                                                |
@@ -452,7 +460,7 @@ NvimTree_1 [-]                 f 1                                              
       attr_ids = {},
       messages = { { content = { { "[NvimTree] 4 nodes properly removed." } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d 1                     │~                                                |
     d 2                     │~                                                |
   ^   f 1 link ➛ f 1          │~                                                |
@@ -494,7 +502,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d 1                     │~                                                |
       d 1 d 1               │~                                                |
          d 1 d 1 f 1         │~                                                |

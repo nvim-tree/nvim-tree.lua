@@ -32,7 +32,7 @@ t.describe("node.open.horizontal", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f2                                               |
+  data                        │^f2                                               |
      f1                      │~                                                |
      f2                      │~                                                |
 ~                             │~                                                |*8
@@ -57,7 +57,7 @@ NvimTree_1 [-]                 f1                                               
 
     screen:expect({
       grid = [[
-{NvimTreeSignColumn:  }{NvimTreeRootFolder:/tmp/nvt_func/data/..}{NvimTreeNormal:       }{NvimTreeWinSeparator:│}f1                      │f1                      |
+{NvimTreeSignColumn:  }{NvimTreeRootFolder:data}{NvimTreeNormal:                        }{NvimTreeWinSeparator:│}f1                      │f1                      |
 {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: f1                      }{NvimTreeWinSeparator:│}{1:~                       }│{1:~                       }|
 {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosedCL:  }{NvimTreeFileIconCL:}{NvimTreeNormalCL: f2                      }{NvimTreeWinSeparator:│}{1:~                       }│{1:~                       }|
 {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                       }│{1:~                       }|*19
@@ -73,7 +73,7 @@ Pick window: ^                                                                  
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │f1                      │^f2                      |
+  data                        │f1                      │^f2                      |
      f1                      │~                       │~                       |
      f2                      │~                       │~                       |
 ~                             │~                       │~                       |*8
@@ -91,6 +91,10 @@ NvimTree_1 [-]                 f1                       f1                      
     n.exec_lua(function()
       require("nvim-tree").setup({
         actions = { open_file = { window_picker = { enable = false } } },
+        renderer = {
+          -- TODO functest mechanism to re-setup
+          root_folder_label = ":t",
+        },
       })
     end)
 
@@ -105,7 +109,7 @@ NvimTree_1 [-]                 f1                       f1                      
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f2                      │f1                      |
+  data                        │^f2                      │f1                      |
      f1                      │~                       │~                       |
      f2                      │~                       │~                       |
 ~                             │~                       │~                       |*8
@@ -130,7 +134,7 @@ NvimTree_1 [-]                 f1                       f1                      
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f2                                               |
+  data                        │^f2                                               |
      f1                      │~                                                |
      f2                      │~                                                |
 ~                             │~                                                |*19
@@ -154,7 +158,7 @@ NvimTree_1 [-]                 f2                                               
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f2                      │f1                      |
+  data                        │^f2                      │f1                      |
      f1                      │~                       │~                       |
      f2                      │~                       │~                       |
 ~                             │~                       │~                       |*19
@@ -182,7 +186,7 @@ t.describe("node.open.horizontal_no_picker", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f2                      │f1                      |
+  data                        │^f2                      │f1                      |
      f1                      │~                       │~                       |
      f2                      │~                       │~                       |
 ~                             │~                       │~                       |*8

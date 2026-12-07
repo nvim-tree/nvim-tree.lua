@@ -35,7 +35,7 @@ t.describe("node.open.vertical", function()
 
     screen:expect({
       grid = [[
-{NvimTreeSignColumn:  }{NvimTreeRootFolder:/tmp/nvt_func/data/..}{NvimTreeNormal:       }{NvimTreeWinSeparator:│}f1                                               |
+{NvimTreeSignColumn:  }{NvimTreeRootFolder:data}{NvimTreeNormal:                        }{NvimTreeWinSeparator:│}f1                                               |
 {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: f1                      }{NvimTreeWinSeparator:│}{1:~                                                }|
 {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosedCL:  }{NvimTreeFileIconCL:}{NvimTreeNormalCL: f2                      }{NvimTreeWinSeparator:│}{1:~                                                }|
 {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*8
@@ -54,7 +54,7 @@ Pick window: ^                                                                  
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │f1                                               |
+  data                        │f1                                               |
      f1                      │~                                                |
      f2                      │~                                                |
 ~                             │~                                                |*8
@@ -79,7 +79,7 @@ NvimTree_1 [-]                 f2                       f1                      
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f1                                               |
+  data                        │^f1                                               |
      f1                      │~                                                |
      f2                      │~                                                |
 ~                             │~                                                |*19

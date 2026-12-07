@@ -35,7 +35,7 @@ t.describe("fs.create dir", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^  direct                  │~                                                |
      f1                      │~                                                |
@@ -63,7 +63,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^    indirect              │~                                                |
        d1f1                  │~                                                |
@@ -102,7 +102,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^    indirect              │~                                                |
        d1f1                  │~                                                |
@@ -131,7 +131,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     direct1                 │~                                                |
   ^    direct2               │~                                                |
@@ -162,7 +162,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
       indirect1             │~                                                |
   ^      indirect2           │~                                                |
@@ -194,7 +194,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
 ~                             │~                                                |*19
@@ -217,7 +217,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
 ~                             │~                                                |*19
@@ -242,7 +242,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
 ~                             │~                                                |*19
@@ -268,7 +268,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
 ~                             │~                                                |*19
@@ -292,7 +292,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
 ~                             │~                                                |*19
@@ -326,7 +326,7 @@ t.describe("fs.create file", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^   direct                  │~                                                |
      f1                      │~                                                |
@@ -355,7 +355,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
        d1f1                  │~                                                |
   ^     indirect              │~                                                |
@@ -395,7 +395,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
        d1f1                  │~                                                |
   ^     indirect              │~                                                |
@@ -425,7 +425,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
 ~                             │~                                                |*19
@@ -450,7 +450,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
 ~                             │~                                                |*19
@@ -475,7 +475,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     newdir                  │~                                                |
   ^     newfile               │~                                                |
@@ -511,7 +511,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
 ~                             │~                                                |*19
@@ -544,7 +544,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
 ~                             │~                                                |*19
@@ -624,7 +624,7 @@ t.describe("fs.create prompt", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
 ~                             │~                                                |*19
