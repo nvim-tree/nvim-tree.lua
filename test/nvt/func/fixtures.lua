@@ -14,14 +14,6 @@ _G.NVT_FUNCTEST_CLIPBOARD_LINES = {}
 ---@alias test.nvt.func.fixtures.HiDefs table<string, vim.api.keyset.highlight>
 
 local M = {
-  ---Default nvim-tree configuration for all functional tests
-  ---Individual test may extend via test.functional.ui.screen.Opts.config
-  ---@type nvim_tree.config
-  default_config = {
-    renderer = {
-      root_folder_label = ":t", -- ensure that a consistently named root directory is shown
-    },
-  },
 
   --- Minimal default screen options for create_session, for considerable performance optimisation
   --- Override as needed via test.functional.ui.screen.Opts.screen_opts
@@ -36,7 +28,7 @@ local M = {
 
 ---@class (exact) test.nvt.func.fixtures.create_session.Opts
 ---@field data? string relative path of data directory to copy for test instance cwd
----@field config? nvim_tree.config passed to nvim-tree.setup, deep extends M.default_config
+---@field config? nvim_tree.config passed to nvim-tree.setup, deep extends nu.default_config
 ---@field width? integer default 80
 ---@field height? integer default 24
 ---@field hi_defs? test.nvt.func.fixtures.HiDefs additional highlight groups to create and add to attr_ids
@@ -53,7 +45,7 @@ local M = {
 ---@return test.functional.ui.screen
 function M.create_session(opts)
   opts = opts or {}
-  local config = vim.tbl_deep_extend("force", M.default_config, opts.config or {})
+  local config = vim.tbl_deep_extend("force", nu.default_config, opts.config or {})
   opts.width = opts.width or 80
   opts.height = opts.height or 24
   local screen_opts = vim.tbl_deep_extend("force", M.default_screen_opts, opts.screen_opts or {})

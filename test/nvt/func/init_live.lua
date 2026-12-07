@@ -74,9 +74,10 @@ vim.o.background = "dark"
 local cwd = nu.setup_cwd(os.getenv("NVT_DIR_LIVE"))
 vim.api.nvim_set_current_dir(cwd)
 
--- add test specific setup here
-require("nvim-tree").setup({
+local config = vim.tbl_deep_extend("force", nu.default_config, {
+  -- add test specific setup here
 })
+require("nvim-tree").setup(config)
 
 -- mappings
 vim.keymap.set("n", "<Leader>u", live_dump)
