@@ -28,3 +28,5 @@ Please:
 EOM
 exit 1
 fi
+
+export DIR_NVIM_SRC="$(cd "${DIR_NVIM_SRC}" && pwd -P)"
