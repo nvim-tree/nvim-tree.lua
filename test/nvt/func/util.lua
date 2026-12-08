@@ -8,6 +8,9 @@ local M = {
     renderer = {
       root_folder_label = ":t", -- ensure that a consistently named root directory is shown
     },
+    git = {
+      enable = false, -- avoid spawning git for every test, enable explicitly for git tests
+    },
   },
 }
 

@@ -146,8 +146,13 @@ make_functionaltest() {
 	# cmake must be run from nvim source root
 	cd "${DIR_NVIM_SRC}"
 
+	# CMAKE_BUILD_TYPE is only applied when the Nvim build is first configured
+	if [ -f "build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "build/CMakeCache.txt"; then
+		printf "\nNvim build is not Release, tests will be slower. To rebuild as Release: rm -rf %s/build\n\n" "${DIR_NVIM_SRC}" 1>&2
+	fi
+
 	# don't exit on failure, just note it
-	make functionaltest || rc=$?
+	make functionaltest CMAKE_BUILD_TYPE=Release || rc=$?
 
 	teardown
 }
