@@ -40,7 +40,7 @@ markdown-toc -i test/nvt/func/README.md
 - Plan your test (see [Generating Test Data](#generating-test-data))
   - Run the live environment with `-l` e.g. `scripts/functionaltest.sh -l test/nvt/func/fs/paste_data`
   - Execute test actions, note them as `nf.feed_sync` data
-  - Dump the expected screen state with `<leader>u` for use as `screen:expect` `grid`
+  - Dump the expected screen state with `<leader>u` for use as `screen:expect` `grid` and `messages`
 - Build your test
   - Pass your data directory to `nf.create_session` in `before_each`
   - Pass any nvim-tree config to `nf.create_session`
@@ -234,6 +234,8 @@ screen:expect({
 ## Messages
 
 Messages may be usually be asserted simply via `Screen:expect` `grid`
+
+TODO mention live dump and ensure that messages are explained in all places
 
 In the case of complex or multiline messages, `test.functional.ui.screen.Opts` `ext_messages` may be used to capture messages for finer grained assertion. This will:
 
