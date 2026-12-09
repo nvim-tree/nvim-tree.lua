@@ -73,12 +73,12 @@ t.describe("fs.trash", function()
       ]],
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/d 1/d 1 f 1")
-    na.not_buf_exists("/tmp/nvt_func/data/d 1/d 1 f 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"))
+    na.not_buf_exists(nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"))
 
     na.events_received({
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/d 1/d 1 f 1", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/d 1/d 1 f 1", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"), }, },
     })
   end)
 
@@ -120,10 +120,10 @@ NvimTree_1 [-]                 [No Name]                                        
     ]],
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/d 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 1"))
 
     na.events_received({
-      { event_type = "FolderRemoved", payload = { folder_name = "/tmp/nvt_func/data/d 1", }, },
+      { event_type = "FolderRemoved", payload = { folder_name = nf.resolve("/tmp/nvt_func/data/d 1"), }, },
     })
   end)
 
@@ -169,16 +169,16 @@ NvimTree_1 [-]                 [No Name]                                        
     })
 
     na.events_received_unordered({
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/d 1/d 1 f 1", }, },
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/f 1", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/d 1/d 1 f 1", }, },
-      { event_type = "FolderRemoved",  payload = { folder_name = "/tmp/nvt_func/data/d 2", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/f 1", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"), }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"), }, },
+      { event_type = "FolderRemoved",  payload = { folder_name = nf.resolve("/tmp/nvt_func/data/d 2"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/d 1/d 1 f 1")
-    na.not_path_exists("/tmp/nvt_func/data/d 2")
-    na.not_path_exists("/tmp/nvt_func/data/f 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 2"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f 1"))
   end)
 
 
@@ -221,7 +221,7 @@ NvimTree_1 [-]                 [No Name]                                        
       messages = { { content = { { "[NvimTree] trash.cmd 'foobarbaz' is not an executable.", "WarningMsg" } }, history = true, kind = "echomsg" }, }
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/d 1/d 1 f 1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"))
 
     na.events_received({})
   end)
@@ -248,11 +248,11 @@ NvimTree_1 [-]                 [No Name]                                        
     ]],
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d 1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d 1/d 1 f 1")
-    na.path_exists("directory", "/tmp/nvt_func/data/d 2")
-    na.path_exists("file",      "/tmp/nvt_func/data/d 2/d 2 f 1")
-    na.path_exists("file",      "/tmp/nvt_func/data/f 1")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d 1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d 2"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/f 1"))
 
     na.events_received({})
   end)
@@ -261,7 +261,7 @@ NvimTree_1 [-]                 [No Name]                                        
   t.it("many multiple failures", function()
     screen = create_trash_session({
       trash = {
-        -- fails unless "/tmp/nvt_func/data/f 1", prints identical error message as vim.fn.jobstart completion time is nondeterministic
+        -- fails unless nf.resolve("/tmp/nvt_func/data/f 1"), prints identical error message as vim.fn.jobstart completion time is nondeterministic
         cmd = "./trash_fail.sh",
       }
     })
@@ -304,14 +304,14 @@ NvimTree_1 [-]                 [No Name]                                        
     })
 
     na.events_received({
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/d 1/d 1 f 1", }, },
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/f 1", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/f 1", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"), }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
     })
 
-    na.path_exists("file",      "/tmp/nvt_func/data/d 1/d 1 f 1")
-    na.path_exists("directory", "/tmp/nvt_func/data/d 2")
-    na.not_path_exists("/tmp/nvt_func/data/f 1")
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d 1/d 1 f 1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d 2"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f 1"))
   end)
 end)
 

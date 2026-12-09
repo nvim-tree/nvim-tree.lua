@@ -45,7 +45,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
 
   t.it("inexistent", function()
-    n.fn.setreg("+", "/tmp/nvt_func/data/inexistent")
+    n.fn.setreg("+", nf.resolve("/tmp/nvt_func/data/inexistent"))
 
     nf.feed_sync({
       ":NvimTreeOpen<CR>",
@@ -69,7 +69,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
 
   t.it("present", function()
-    n.fn.setreg("+", "/tmp/nvt_func/data/src/f1")
+    n.fn.setreg("+", nf.resolve("/tmp/nvt_func/data/src/f1"))
 
     nf.feed_sync({
       ":NvimTreeOpen<CR>",
@@ -91,9 +91,9 @@ NvimTree_1 [-]                 [No Name]                                        
     ]],
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/dst")
-    na.path_exists("file",      "/tmp/nvt_func/data/dst/f1")
-    na.not_path_exists("/tmp/nvt_func/data/src/f1")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/dst"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/dst/f1"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/src/f1"))
   end)
 end)
 

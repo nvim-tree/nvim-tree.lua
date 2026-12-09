@@ -34,7 +34,7 @@ t.describe("fs.copy.node", function()
     })
 
     t.eq("foo",                   n.fn.getreg("1"))
-    t.eq("/tmp/nvt_func/data/f1", n.fn.getreg("+"))
+    t.eq(nf.resolve("/tmp/nvt_func/data/f1"), n.fn.getreg("+"))
 
     screen:expect({
       grid = [[
@@ -46,7 +46,7 @@ t.describe("fs.copy.node", function()
   {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*18
   {NvimTreeStatusLine:NvimTree_1 [-]                 }{2:[No Name]                                        }|
     ]],
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard." } }, history = true, kind = "echomsg" } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
   end)
 
@@ -65,7 +65,7 @@ t.describe("fs.copy.node", function()
     end)
 
     t.eq("foo",                   n.fn.getreg("1"))
-    t.eq("/tmp/nvt_func/data/f1", n.fn.getreg("+"))
+    t.eq(nf.resolve("/tmp/nvt_func/data/f1"), n.fn.getreg("+"))
 
     screen:expect({
       grid = [[
@@ -77,7 +77,7 @@ t.describe("fs.copy.node", function()
   {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*18
   {NvimTreeStatusLine:NvimTree_1 [-]                 }{2:[No Name]                                        }|
     ]],
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard." } }, history = true, kind = "echomsg" } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
   end)
 
@@ -90,7 +90,7 @@ t.describe("fs.copy.node", function()
       "c",
     })
 
-    t.eq("/tmp/nvt_func/data/d2/", n.fn.getreg("+"))
+    t.eq(nf.resolve("/tmp/nvt_func/data/d2/"), n.fn.getreg("+"))
 
     screen:expect({
       grid = [[
@@ -102,7 +102,7 @@ t.describe("fs.copy.node", function()
   {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*18
   {NvimTreeStatusLine:NvimTree_1 [-]                 }{2:[No Name]                                        }|
     ]],
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d2 copied to clipboard." } }, history = true, kind = "echomsg" } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d2 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
   end)
 
@@ -116,7 +116,7 @@ t.describe("fs.copy.node", function()
       "c",
     })
 
-    t.eq("/tmp/nvt_func/data/f1", n.fn.getreg("+"))
+    t.eq(nf.resolve("/tmp/nvt_func/data/f1"), n.fn.getreg("+"))
 
     screen:expect({
       attr_ids = {},
@@ -129,7 +129,7 @@ t.describe("fs.copy.node", function()
 ~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
     ]],
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard." } }, history = true, kind = "echomsg" } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -149,7 +149,7 @@ NvimTree_1 [-]                 [No Name]                                        
 ~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
     ]],
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 removed from clipboard." } }, history = true, kind = "echomsg" } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 removed from clipboard.") } }, history = true, kind = "echomsg" } },
     })
   end)
 
@@ -163,7 +163,7 @@ NvimTree_1 [-]                 [No Name]                                        
       "c",
     })
 
-    t.eq("/tmp/nvt_func/data/d1/", n.fn.getreg("+"))
+    t.eq(nf.resolve("/tmp/nvt_func/data/d1/"), n.fn.getreg("+"))
 
     screen:expect({
       attr_ids = {},
@@ -176,7 +176,7 @@ NvimTree_1 [-]                 [No Name]                                        
 ~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
     ]],
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard." } }, history = true, kind = "echomsg" } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -185,7 +185,7 @@ NvimTree_1 [-]                 [No Name]                                        
       "c",
     })
 
-    t.eq("/tmp/nvt_func/data/d2/", n.fn.getreg("+"))
+    t.eq(nf.resolve("/tmp/nvt_func/data/d2/"), n.fn.getreg("+"))
 
     screen:expect({
       attr_ids = {},
@@ -219,7 +219,7 @@ NvimTree_1 [-]                 [No Name]                                        
       "c",
     })
 
-    t.eq("/tmp/nvt_func/data/f1", n.fn.getreg("1"))
+    t.eq(nf.resolve("/tmp/nvt_func/data/f1"), n.fn.getreg("1"))
     t.eq("foo",                   n.fn.getreg("+"))
 
     screen:expect({
@@ -233,7 +233,7 @@ NvimTree_1 [-]                 [No Name]                                        
 ~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
         ]],
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard." } }, history = true, kind = "echomsg" } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
   end)
 
@@ -249,7 +249,7 @@ NvimTree_1 [-]                 [No Name]                                        
     })
 
     t.eq("foo",                   n.fn.getreg("1"))
-    t.eq("/tmp/nvt_func/data/f1", n.fn.getreg("+"))
+    t.eq(nf.resolve("/tmp/nvt_func/data/f1"), n.fn.getreg("+"))
 
     screen:expect({
       grid = [[
@@ -261,7 +261,7 @@ NvimTree_1 [-]                 [No Name]                                        
   {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*18
   {NvimTreeStatusLine:NvimTree_1 [-]                 }{2:[No Name]                                        }|
     ]],
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 cut to clipboard." } }, history = true, kind = "echomsg" } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 cut to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -278,7 +278,7 @@ NvimTree_1 [-]                 [No Name]                                        
   {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*18
   {NvimTreeStatusLine:NvimTree_1 [-]                 }{2:[No Name]                                        }|
     ]],
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard." } }, history = true, kind = "echomsg" } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
   end)
 
@@ -295,10 +295,10 @@ NvimTree_1 [-]                 [No Name]                                        
       "c",
     })
 
-    t.eq([[
+    t.eq(nf.resolve([[
 /tmp/nvt_func/data/d1/d1f2
 /tmp/nvt_func/data/d2/
-/tmp/nvt_func/data/f1]], n.fn.getreg("+"))
+/tmp/nvt_func/data/f1]]), n.fn.getreg("+"))
 
     screen:expect({
       grid = [[

@@ -1,6 +1,10 @@
 ---General test utils that to not require test infra, for use by tests and live
 
 local M = {
+  ---Test instance root directory, resolved as /tmp may be a symlink e.g. /private/tmp on macOS
+  ---@type string
+  root = (vim.uv.fs_realpath("/tmp") or "/tmp") .. "/nvt_func",
+
   ---Default nvim-tree configuration for all functional tests
   ---Individual test may extend via test.functional.ui.screen.Opts.config
   ---@type nvim_tree.config
@@ -40,7 +44,7 @@ end
 ---@param dir_data? string relative path of data directory to copy for test instance cwd
 ---@return string absolute path
 function M.setup_cwd(dir_data)
-  local cwd = "/tmp/nvt_func"
+  local cwd = M.root
 
   -- always blow away and recreate the cwd of the test instance
   M.sys({ "rm", "-rf", cwd })

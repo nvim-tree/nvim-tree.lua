@@ -180,6 +180,23 @@ function M.feed_sync(inputs)
   end
 end
 
+---Replace /tmp/nvt_func with the resolved nu.root, for expected paths
+---@param str string
+---@return string
+function M.resolve(str)
+  return (str:gsub("/tmp/nvt_func", function() return nu.root end))
+end
+
+---As per resolve, for screen grids: the padding following each path is reduced to keep the line width
+---@param grid string
+---@return string
+function M.resolve_grid(grid)
+  local delta = #nu.root - #"/tmp/nvt_func"
+  return (grid:gsub("/tmp/nvt_func(%S*)( *)", function(rest, pad)
+    return nu.root .. rest .. pad:sub(delta + 1)
+  end))
+end
+
 ---Maximum time to wait for an instance's main loop to complete, generous for slower environments
 M.poke_eventloop_timeout_ms = 5000
 
