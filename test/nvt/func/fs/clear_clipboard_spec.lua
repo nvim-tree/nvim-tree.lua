@@ -56,10 +56,10 @@ t.describe("fs.clear_clipboard", function()
 
     screen:expect({
       messages = {
-        { content = { { "[NvimTree] /tmp/nvt_func/data/d1/d1f1 copied to clipboard." } }, history = true, kind = "echomsg" },
-        { content = { { "[NvimTree] /tmp/nvt_func/data/d1/d1f2 cut to clipboard." } },    history = true, kind = "echomsg" },
-        { content = { { "[NvimTree] /tmp/nvt_func/data/d2 copied to clipboard." } },      history = true, kind = "echomsg" },
-        { content = { { "[NvimTree] /tmp/nvt_func/data/d3 cut to clipboard." } },         history = true, kind = "echomsg" },
+        { content = { { "[NvimTree] " .. nf.dir_instance() .. "/d1/d1f1 copied to clipboard." } }, history = true, kind = "echomsg" },
+        { content = { { "[NvimTree] " .. nf.dir_instance() .. "/d1/d1f2 cut to clipboard." } },    history = true, kind = "echomsg" },
+        { content = { { "[NvimTree] " .. nf.dir_instance() .. "/d2 copied to clipboard." } },      history = true, kind = "echomsg" },
+        { content = { { "[NvimTree] " .. nf.dir_instance() .. "/d3 cut to clipboard." } },         history = true, kind = "echomsg" },
       },
       grid = [[
 {NvimTreeSignColumn:  }{NvimTreeRootFolder:data}{NvimTreeNormal:                        }{NvimTreeWinSeparator:│}                                                 |
@@ -84,14 +84,15 @@ t.describe("fs.clear_clipboard", function()
       messages = { {
         history = true,
         kind = "echomsg",
-        content = { { [[[NvimTree]
+        content = { { string.format([[[NvimTree]
 Cut
- * /tmp/nvt_func/data/d1/d1f2
- * /tmp/nvt_func/data/d3
+ * %s/d1/d1f2
+ * %s/d3
 Copy
- * /tmp/nvt_func/data/d1/d1f1
- * /tmp/nvt_func/data/d2
-]], } },
+ * %s/d1/d1f1
+ * %s/d2
+]],
+          nf.dir_instance(), nf.dir_instance(), nf.dir_instance(), nf.dir_instance()), } },
       } },
     })
 

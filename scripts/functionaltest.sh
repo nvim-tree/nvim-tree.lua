@@ -45,6 +45,9 @@ export NVT_DIR_SRC="${PWD}"
 # pack/dist/opt is added underneath to satisfy :packadd convention
 export NVT_FUNC_PACKPATH="${DIR_NVIM_SRC}/src/nvt"
 
+# base working directory for functional test instances, data will be created in there if present
+export NVT_FUNC_DIR_WORKING="/tmp/nvt_func"
+
 # used by make functionaltest; underneath Nvim source
 export TEST_FILE=
 
@@ -90,7 +93,7 @@ teardown() {
 	rm -f  "${dir_src_linked}"
 
 	# test/live instance cwd
-	rm -rf "/tmp/nvt_func"
+	rm -rf "${NVT_FUNC_DIR_WORKING}"
 }
 
 # start a live Nvim session for generating test data

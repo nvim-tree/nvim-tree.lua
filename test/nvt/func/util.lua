@@ -36,11 +36,11 @@ function M.sys(cmd)
   end
 end
 
----Create /tmp/nvt_func or populated /tmp/nvt_func/data
+---Create $NVT_FUNC_DIR_WORKING or $NVT_FUNC_DIR_WORKING/data when data present
 ---@param dir_data? string relative path of data directory to copy for test instance cwd
 ---@return string absolute path
 function M.setup_cwd(dir_data)
-  local cwd = "/tmp/nvt_func"
+  local cwd = M.env("NVT_FUNC_DIR_WORKING")
 
   -- always blow away and recreate the cwd of the test instance
   M.sys({ "rm", "-rf", cwd })

@@ -4,8 +4,16 @@ local nu = require("test.nvt.func.util")
 
 
 ---Globals used within test session context, noted in this test context only for type definition
+
+---Test instance initial cwd i.e. test data directory
+---@type string
+_G.NVT_FUNCTEST_DIR_INSTANCE = nil
+
+---Captured events for event assertions
 ---@type test.nvt.func.fixtures.Event[]
 _G.NVT_FUNCTEST_EVENTS = {}
+
+---Dummy clipboard replacing external register +
 ---@type string[]
 _G.NVT_FUNCTEST_CLIPBOARD_LINES = {}
 
@@ -65,13 +73,14 @@ function M.create_session(opts)
 
   -- add the nvim-tree package, setup globals and cd
   n.exec_lua(function(nvim_test_id)
+    -- test intance dir
+    vim.api.nvim_set_current_dir(cwd)
+
     -- setup globals
     _G.NVT_FUNCTEST_EVENTS = {}
     _G.NVT_FUNCTEST_CLIPBOARD_LINES = {}
+    _G.NVT_FUNCTEST_DIR_INSTANCE = vim.fn.getcwd() -- resolve symlinks etc.
     _G._nvim_test_id = nvim_test_id -- used for log file name
-
-    -- test intance dir
-    vim.api.nvim_set_current_dir(cwd)
 
     -- setup nvim-tree with requested config
     require("nvim-tree").setup(config)
@@ -92,6 +101,15 @@ function M.nvt_setup(config)
   local c = vim.tbl_deep_extend("force", nu.default_config, config or {})
   n.exec_lua(function()
     require("nvim-tree").setup(c)
+  end)
+end
+
+---Retrieve the test instance initial cwd: _G.NVT_FUNCTEST_INSTANCE_DIR
+---It will be the data directory, if present
+---@return string
+function M.dir_instance()
+  return n.exec_lua(function()
+    return _G.NVT_FUNCTEST_DIR_INSTANCE
   end)
 end
 
@@ -122,7 +140,7 @@ function M.events_clear()
   end)
 end
 
----Setup a dummy clipboard named NVT_FUNCTEST_CLIPBOARD containing the global NVT_FUNCTEST_CLIPBOARD_LINES
+---Setup a dummy external clipboard named NVT_FUNCTEST_CLIPBOARD containing the global NVT_FUNCTEST_CLIPBOARD_LINES
 function M.use_dummy_clipboard()
   n.exec_lua(function()
     vim.g.clipboard = {
