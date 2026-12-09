@@ -33,7 +33,7 @@ t.describe("fs.copy.node", function()
       "c",
     })
 
-    t.eq("foo",                   n.fn.getreg("1"))
+    t.eq("foo",                               n.fn.getreg("1"))
     t.eq(nf.resolve("/tmp/nvt_func/data/f1"), n.fn.getreg("+"))
 
     screen:expect({
@@ -64,7 +64,7 @@ t.describe("fs.copy.node", function()
       require("nvim-tree.api").fs.copy.node()
     end)
 
-    t.eq("foo",                   n.fn.getreg("1"))
+    t.eq("foo",                               n.fn.getreg("1"))
     t.eq(nf.resolve("/tmp/nvt_func/data/f1"), n.fn.getreg("+"))
 
     screen:expect({
@@ -220,7 +220,7 @@ NvimTree_1 [-]                 [No Name]                                        
     })
 
     t.eq(nf.resolve("/tmp/nvt_func/data/f1"), n.fn.getreg("1"))
-    t.eq("foo",                   n.fn.getreg("+"))
+    t.eq("foo",                               n.fn.getreg("+"))
 
     screen:expect({
       attr_ids = {},
@@ -248,7 +248,7 @@ NvimTree_1 [-]                 [No Name]                                        
       "x",
     })
 
-    t.eq("foo",                   n.fn.getreg("1"))
+    t.eq("foo",                               n.fn.getreg("1"))
     t.eq(nf.resolve("/tmp/nvt_func/data/f1"), n.fn.getreg("+"))
 
     screen:expect({
