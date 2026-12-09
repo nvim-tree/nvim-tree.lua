@@ -80,7 +80,7 @@ function M.create_session(opts)
     _G.NVT_FUNCTEST_EVENTS = {}
     _G.NVT_FUNCTEST_CLIPBOARD_LINES = {}
     _G.NVT_FUNCTEST_DIR_INSTANCE = vim.fn.getcwd() -- resolve symlinks etc.
-    _G._nvim_test_id = nvim_test_id -- used for log file name
+    _G._nvim_test_id = nvim_test_id                -- used for log file name
 
     -- setup nvim-tree with requested config
     require("nvim-tree").setup(config)
