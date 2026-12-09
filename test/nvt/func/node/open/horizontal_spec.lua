@@ -38,15 +38,17 @@ t.describe("node.open.horizontal", function()
 ~                             │~                                                |*8
 ~                             │f2                                               |
 ~                             │f1                                               |
-~                             │~                                                |*9
+~                             │~                                                |*10
 NvimTree_1 [-]                 f1                                               |
-:NvimTreeOpen                                                                   |
       ]],
     })
   end)
 
 
   t.it("two file windows", function()
+    -- the window picker only prints its prompt when cmdheight > 0
+    n.command("set cmdheight=1")
+
     nf.feed_sync({
       ":e f1<CR>",
       "<C-w><C-v>",
@@ -111,9 +113,8 @@ NvimTree_1 [-]                 f1                       f1                      
 ~                             │~                       │~                       |*8
 ~                             │f2                      │~                       |
 ~                             │f1                      │~                       |
-~                             │~                       │~                       |*9
+~                             │~                       │~                       |*10
 NvimTree_1 [-]                 f1                       f1                      |
-:NvimTreeOpen                                                                   |
       ]],
     })
   end)
@@ -133,9 +134,8 @@ NvimTree_1 [-]                 f1                       f1                      
   data                        │^f2                                               |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 f2                                               |
-:only                                                                           |
       ]],
     })
   end)
@@ -157,9 +157,8 @@ NvimTree_1 [-]                 f2                                               
   data                        │^f2                      │f1                      |
      f1                      │~                       │~                       |
      f2                      │~                       │~                       |
-~                             │~                       │~                       |*19
+~                             │~                       │~                       |*20
 NvimTree_1 [-]                 f2                       f1                      |
-:NvimTreeOpen                                                                   |
       ]],
     })
   end)
@@ -188,9 +187,8 @@ t.describe("node.open.horizontal_no_picker", function()
 ~                             │~                       │~                       |*8
 ~                             │f2                      │~                       |
 ~                             │f1                      │~                       |
-~                             │~                       │~                       |*9
+~                             │~                       │~                       |*10
 NvimTree_1 [-]                 f1                       f1                      |
-:NvimTreeOpen                                                                   |
       ]],
     })
   end)

@@ -1,5 +1,5 @@
 local t = require("test.testutil")
-require("test.functional.testnvim")()
+local n = require("test.functional.testnvim")()
 local nf = require("test.nvt.func.fixtures")
 
 -- 0.12 global compatibility
@@ -25,6 +25,9 @@ end)
 
 t.describe("node.open.vertical", function()
   t.it("two file windows", function()
+    -- the window picker only prints its prompt when cmdheight > 0
+    n.command("set cmdheight=1")
+
     nf.feed_sync({
       ":e f1<CR>",
       "<C-w><C-s>",
@@ -82,9 +85,8 @@ NvimTree_1 [-]                 f2                       f1                      
   data                        │^f1                                               |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 f1                                               |
-:only                                                                           |
       ]],
     })
   end)
