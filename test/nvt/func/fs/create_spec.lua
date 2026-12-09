@@ -14,7 +14,11 @@ local screen
 t.before_each(function()
   screen = nf.create_session({
     data = "test/nvt/func/fs/create_data",
-    screen_opts = { ext_cmdline = true },
+    screen_opts = {
+      ext_cmdline = true,
+      ext_messages = true,
+      ext_linegrid = true,
+    },
   })
 end)
 
@@ -39,10 +43,10 @@ t.describe("fs.create dir", function()
     d1                      │~                                                |
   ^  direct                  │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*18
+~                             │~                                                |*19
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/direct/ was properly created                      |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/direct/ was properly created" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/direct")
@@ -68,10 +72,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^    indirect              │~                                                |
        d1f1                  │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1/indirect/ was properly created                 |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1/indirect/ was properly created" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/d1/indirect")
@@ -107,10 +111,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^    indirect              │~                                                |
        d1f1                  │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1/indirect/ was properly created                 |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1/indirect/ was properly created" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/d1/indirect")
@@ -136,10 +140,10 @@ NvimTree_1 [-]                 [No Name]                                        
     direct1                 │~                                                |
   ^    direct2               │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/direct1/direct2/ was properly created             |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/direct1/direct2/ was properly created" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/direct1")
@@ -168,10 +172,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^      indirect2           │~                                                |
        d1f1                  │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*16
+~                             │~                                                |*17
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1/indirect1/indirect2/ was properly created      |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1/indirect1/indirect2/ was properly created" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/d1/indirect1")
@@ -197,10 +201,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1/           |
       ]],
+      messages = { { content = { { "[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1/", "WarningMsg" } }, history = true, kind = "echomsg" } },
     })
 
     na.events_received({})
@@ -220,10 +224,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/f1/           |
         ]],
+      messages = { { content = { { "[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/f1/", "WarningMsg" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("file", "/tmp/nvt_func/data/f1")
@@ -245,10 +249,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1/d1f1/      |
         ]],
+      messages = { { content = { { "[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1/d1f1/", "WarningMsg" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("file", "/tmp/nvt_func/data/d1/d1f1")
@@ -271,10 +275,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Could not create folder /foo                                         |
         ]],
+      messages = { { content = { { "[NvimTree] Could not create folder /foo", "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
 
     na.events_received({})
@@ -295,10 +299,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Could not create folder /foo                                         |
         ]],
+      messages = { { content = { { "[NvimTree] Could not create folder /foo", "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
 
     na.events_received({})
@@ -330,10 +334,10 @@ t.describe("fs.create file", function()
     d1                      │~                                                |
   ^   direct                  │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*18
+~                             │~                                                |*19
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/direct was properly created                       |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/direct was properly created" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("file", "/tmp/nvt_func/data/direct")
@@ -360,10 +364,10 @@ NvimTree_1 [-]                 [No Name]                                        
        d1f1                  │~                                                |
   ^     indirect              │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1/indirect was properly created                  |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1/indirect was properly created" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("file", "/tmp/nvt_func/data/d1/indirect")
@@ -400,10 +404,10 @@ NvimTree_1 [-]                 [No Name]                                        
        d1f1                  │~                                                |
   ^     indirect              │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1/indirect was properly created                  |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1/indirect was properly created" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("file", "/tmp/nvt_func/data/d1/indirect")
@@ -428,10 +432,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/f1            |
     ]],
+      messages = { { content = { { "[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/f1", "WarningMsg" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("file", "/tmp/nvt_func/data/f1")
@@ -453,10 +457,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1            |
     ]],
+      messages = { { content = { { "[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1", "WarningMsg" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/d1")
@@ -480,10 +484,10 @@ NvimTree_1 [-]                 [No Name]                                        
     newdir                  │~                                                |
   ^     newfile               │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/newdir/newfile was properly created               |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/newdir/newfile was properly created" } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/newdir")
@@ -514,10 +518,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Could not create file /foo                                           |
     ]],
+      messages = { { content = { { "[NvimTree] Could not create file /foo", "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
 
     n.feed(
@@ -547,10 +551,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Could not create folder /foo                                         |
     ]],
+      messages = { { content = { { "[NvimTree] Could not create folder /foo", "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
 
     n.feed(
@@ -627,10 +631,11 @@ t.describe("fs.create prompt", function()
   ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
+      cmdline = { { abort = true } },
+      messages = { { content = {}, kind = "empty" } },
     })
   end)
 end)

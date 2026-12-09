@@ -14,7 +14,11 @@ local screen
 t.before_each(function()
   screen = nf.create_session({
     data = "test/nvt/func/fs/paste_data",
-    screen_opts = { ext_cmdline = true },
+    screen_opts = {
+      ext_cmdline = true,
+      ext_messages = true,
+      ext_linegrid = true,
+    },
   })
 
   local Event = require("nvim-tree._meta.api.events").Event
@@ -44,10 +48,10 @@ t.describe("fs.paste copied", function()
   ^     f1                    │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*14
+~                             │~                                                |*15
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.                           |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("file", "/tmp/nvt_func/data/f1")
@@ -80,10 +84,10 @@ NvimTree_1 [-]                 [No Name]                                        
   ^     f2                    │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*13
+~                             │~                                                |*14
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] 2 nodes copied to clipboard.                                         |
         ]],
+      messages = { { content = { { "[NvimTree] 2 nodes copied to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("file", "/tmp/nvt_func/data/f1")
@@ -118,10 +122,10 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*11
+~                             │~                                                |*12
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard.                           |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
@@ -144,6 +148,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1" } }, pos = 21, } },
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -153,7 +158,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -164,9 +168,8 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*13
+~                             │~                                                |*14
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
 
@@ -192,6 +195,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1" } }, pos = 21, } },
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -201,6 +205,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { abort = true } },
+      messages = { { content = {}, kind = "empty" } },
     })
 
     nf.feed_sync({
@@ -224,9 +229,8 @@ NvimTree_1 [-]                 [No Name]                                        
        d3f1                  │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*10
+~                             │~                                                |*11
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
   end)
@@ -244,6 +248,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1" } }, pos = 21, } },
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -261,7 +266,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -269,29 +273,11 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
+~                             │~                                                |*17
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
+      messages = { { content = { { "[NvimTree] Could not copy /tmp/nvt_func/data/d1 - EEXIST: file already exists: /tmp/nvt_func/data/d2", "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
-
-    t.matches("[NvimTree] Could not copy /tmp/nvt_func/data/d1 - EEXIST: file already exists: /tmp/nvt_func/data/d2",
-      n.exec_capture("messages"), true)
   end)
 
 
@@ -307,6 +293,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1" } }, pos = 21, } },
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -325,7 +312,6 @@ NvimTree_1 [-]                 [No Name]                                        
     })
 
     screen:expect({
-      cmdline = { { abort = true } },
       grid = [[
   {NvimTreeSignColumn:  }{NvimTreeRootFolderCL:^data}{NvimTreeNormalCL:                        }{NvimTreeWinSeparator:│}                                                 |
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowOpen: }{NvimTreeOpenedFolderIcon:}{NvimTreeNormal: }{NvimTreeOpenedFolderName:d1}{NvimTreeNormal:                      }{NvimTreeWinSeparator:│}{1:~                                                }|
@@ -339,9 +325,8 @@ NvimTree_1 [-]                 [No Name]                                        
   {NvimTreeSignColumn:  }{NvimTreeIndentMarker:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: d3f1                  }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: f1                      }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: f2                      }{NvimTreeWinSeparator:│}{1:~                                                }|
-  {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*10
+  {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*11
   {NvimTreeStatusLine:NvimTree_1 [-]                 }{2:[No Name]                                        }|
-                                                                                  |
     ]],
     })
   end)
@@ -359,6 +344,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1" } }, pos = 21, } },
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -386,7 +372,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -397,9 +382,8 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*13
+~                             │~                                                |*14
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
   end)
@@ -434,10 +418,10 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*10
+~                             │~                                                |*11
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.                           |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { "[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("file",      "/tmp/nvt_func/data/d2/f1")
@@ -461,6 +445,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "2 file(s) already exist. R(ename suffix)/y/n: ", content = { { "" } }, pos = 0, } },
+      messages = { { content = { { "[NvimTree] 5 nodes copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { "[NvimTree] /tmp/nvt_func/data/d2 removed from clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -469,7 +454,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -481,9 +465,8 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*12
+~                             │~                                                |*13
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
 
@@ -509,6 +492,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "2 file(s) already exist. R(ename suffix)/y/n: ", content = { { "" } }, pos = 0, } },
+      messages = { { content = { { "[NvimTree] 5 nodes copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { "[NvimTree] /tmp/nvt_func/data/d2 removed from clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -526,7 +510,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -540,9 +523,8 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*10
+~                             │~                                                |*11
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
 
@@ -572,6 +554,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "2 file(s) already exist. R(ename suffix)/y/n: ", content = { { "" } }, pos = 0, } },
+      messages = { { content = { { "[NvimTree] 5 nodes copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { "[NvimTree] /tmp/nvt_func/data/d2 removed from clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -581,7 +564,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -593,9 +575,8 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*12
+~                             │~                                                |*13
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
 
@@ -632,6 +613,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "2 file(s) already exist. R(ename suffix)/y/n: ", content = { { "" } }, pos = 0, } },
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d2/f2.renamed was properly created" } }, history = true, kind = "echomsg" }, { content = { { "[NvimTree] 5 nodes copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { "[NvimTree] /tmp/nvt_func/data/d2 removed from clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -652,7 +634,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -667,9 +648,8 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*9
+~                             │~                                                |*10
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
     --
@@ -700,6 +680,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "2 file(s) already exist. R(ename suffix)/y/n: ", content = { { "" } }, pos = 0, } },
+      messages = { { content = { { "[NvimTree] 5 nodes copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { "[NvimTree] /tmp/nvt_func/data/d2 removed from clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -708,7 +689,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -720,25 +700,11 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
+~                             │~                                                |*13
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
+      messages = { { content = { { "[NvimTree] Could not copy /tmp/nvt_func/data/d3 - EEXIST: file already exists: /tmp/nvt_func/data/d2/d3", "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
-
-    t.matches("[NvimTree] Could not copy /tmp/nvt_func/data/d3 - EEXIST: file already exists: /tmp/nvt_func/data/d2/d3",
-      n.exec_capture("messages"), true)
 
     na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
     na.path_exists("directory", "/tmp/nvt_func/data/d2/d3")
@@ -773,10 +739,10 @@ t.describe("fs.paste cut", function()
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*12
+~                             │~                                                |*13
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard.                              |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
@@ -816,10 +782,10 @@ NvimTree_1 [-]                 [No Name]                                        
        d3f1                  │~                                                |
   ^     f1                    │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*15
+~                             │~                                                |*16
 NvimTree_1 [-]                 /tmp/nvt_func/data/d3/f1                         |
-[NvimTree] /tmp/nvt_func/data/f1 cut to clipboard.                              |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 cut to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("file", "/tmp/nvt_func/data/d3/f1")
@@ -861,10 +827,10 @@ NvimTree_1 [-]                 /tmp/nvt_func/data/d3/f1                         
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*14
+~                             │~                                                |*15
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard.                              |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
@@ -907,10 +873,10 @@ NvimTree_1 [-]                 [No Name]                                        
        d3f1                  │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*15
+~                             │~                                                |*16
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard.                              |
     ]],
+      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
     na.path_exists("directory", "/tmp/nvt_func/data/d3/d1")
