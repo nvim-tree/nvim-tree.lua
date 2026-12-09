@@ -56,6 +56,7 @@ function M.create_session(opts)
       "--cmd", "set packpath^=" .. nu.env("NVT_FUNC_PACKPATH"),
       "--cmd", "packadd nvim-tree.lua",
       "--cmd", "set messagesopt=wait:10,history:500",
+      "--cmd", "set cmdheight=0",
     }
   })
   local screen = Screen.new(opts.width, opts.height, screen_opts)

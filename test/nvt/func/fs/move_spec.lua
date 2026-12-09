@@ -37,9 +37,8 @@ t.describe("fs.move", function()
        f2                    │~                                                |
     src                     │~                                                |
        f1                    │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-:NvimTreeOpen                                                                   |
     ]],
     })
   end)
@@ -62,9 +61,8 @@ NvimTree_1 [-]                 [No Name]                                        
        f2                    │~                                                |
     src                     │~                                                |
        f1                    │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-:NvimTreeOpen                                                                   |
     ]],
     })
   end)
@@ -88,9 +86,8 @@ NvimTree_1 [-]                 [No Name]                                        
   ^     f1                    │~                                                |
        f2                    │~                                                |
     src                     │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-:NvimTreeOpen                                                                   |
     ]],
     })
 
