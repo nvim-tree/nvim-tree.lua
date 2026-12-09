@@ -44,6 +44,9 @@ local function live_dump()
   ---Render the screen grid for Screen:expect grid with identical lines compressed
   ---@return string[]
   local function render_grid()
+    -- reset the status line to remove unwanted messages that tests shouldn't see
+    vim.api.nvim__redraw({ flush = true, statusline = true, })
+
     local grid = cap_grid()
 
     local ret = {}
@@ -92,9 +95,6 @@ local function live_dump()
   end
 
   local lines = {}
-
-  -- always clear the message area
-  print("")
 
   -- maybe messages
   vim.list_extend(lines, render_messages())
