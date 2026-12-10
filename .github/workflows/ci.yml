@@ -106,7 +106,7 @@ jobs:
     runs-on: ubuntu-latest
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ matrix.luals_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       # TODO functest: reinstate or remove
       cancel-in-progress: false
 
@@ -117,11 +117,11 @@ jobs:
         nvim_version: [ v0.12.7 ]
 
     steps:
-      # TODO use the matrix versions
       - name: set environment variables
         run: |
-          echo "VIMRUNTIME=${HOME}/nvim-v0.12.7/share/nvim/runtime" >> "$GITHUB_ENV"
-          echo "DIR_NVIM_SRC=${HOME}/src/neovim-v0.12.7" >> "$GITHUB_ENV"
+          echo "VIMRUNTIME=$HOME/nvim-${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
+          echo "DIR_NVIM_SRC=$HOME/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
+          env
 
       - name: checkout
         uses: actions/checkout@v7
@@ -150,11 +150,11 @@ jobs:
         nvim_version: [ v0.12.7 ]
 
     steps:
-      # TODO use the matrix versions
       - name: set environment variables
         run: |
-          echo "VIMRUNTIME=${HOME}/nvim-v0.12.7/share/nvim/runtime" >> "$GITHUB_ENV"
-          echo "DIR_NVIM_SRC=${HOME}/src/neovim-v0.12.7" >> "$GITHUB_ENV"
+          echo "VIMRUNTIME=$HOME/nvim-${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
+          echo "DIR_NVIM_SRC=$HOME/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
+          env
 
       - name: checkout
         uses: actions/checkout@v7
