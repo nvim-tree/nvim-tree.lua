@@ -116,11 +116,13 @@ jobs:
         # nvim_version: [ stable, nightly ]
         nvim_version: [ v0.12.7 ]
 
+    env:
+      VIMRUNTIME: /home/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
+      DIR_NVIM_SRC: /home/runner/src/neovim-${{ matrix.nvim_version }}
+
     steps:
-      - name: set environment variables
+      - name: show environment variables
         run: |
-          echo "VIMRUNTIME=$HOME/nvim-${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
-          echo "DIR_NVIM_SRC=$HOME/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
           env
 
       - name: checkout
@@ -148,6 +150,10 @@ jobs:
         # TODO #3410 revert
         # nvim_version: [ stable, nightly ]
         nvim_version: [ v0.12.7 ]
+
+    env:
+      VIMRUNTIME: /Users/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
+      DIR_NVIM_SRC: /Users/runner/src/neovim-${{ matrix.nvim_version }}
 
     steps:
       - name: set environment variables
