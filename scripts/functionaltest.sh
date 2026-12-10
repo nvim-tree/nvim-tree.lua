@@ -58,11 +58,13 @@ dir_src_linked="${NVT_FUNC_PACKPATH}/pack/dist/opt/nvim-tree.lua"
 rc=0
 
 relpath() {
-	if command -v grealpath > /dev/null 2>&1; then
-		grealpath --relative-to "${PWD}" "${1}"
-	else
-		realpath --relative-to "${PWD}" "${1}"
-	fi
+	# TODO reinstate once an xcode-27 mechanism is found
+	printf "%s" "${1}"
+	# if command -v grealpath > /dev/null 2>&1; then
+	# 	grealpath --relative-to "${PWD}" "${1}"
+	# else
+	# 	realpath --relative-to "${PWD}" "${1}"
+	# fi
 }
 
 usage() {
