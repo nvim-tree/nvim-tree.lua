@@ -118,11 +118,10 @@ jobs:
       - name: checkout
         uses: actions/checkout@v7
 
-      # TODO use the matrix versions
       - name: set environment variables
         run: |
-          echo "VIMRUNTIME=${HOME}/nvim-stable/share/nvim/runtime" >> "$GITHUB_ENV"
-          echo "DIR_NVIM_SRC=${HOME}/src/neovim-stable" >> "$GITHUB_ENV"
+          echo "VIMRUNTIME=${HOME}/nvim-${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
+          echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
 
       - name: build Nvim from source
         run: |
@@ -136,19 +135,19 @@ jobs:
   functionaltest-macos:
     runs-on: xcode-27
 
+    concurrency:
+      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
+      # TODO reinstate or remove
+      cancel-in-progress: false
+
     strategy:
       matrix:
         nvim_version: [ stable ]
-
-    concurrency:
-      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
-      cancel-in-progress: false
 
     steps:
       - name: checkout
         uses: actions/checkout@v7
 
-      # TODO use the matrix versions
       - name: set environment variables
         run: |
           echo "VIMRUNTIME=${HOME}/nvim-${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
