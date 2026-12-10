@@ -107,15 +107,12 @@ jobs:
 
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
-      # TODO reinstate or remove
-      cancel-in-progress: false
+      cancel-in-progress: true
 
     strategy:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
-        nvim_version: [ stable ]
-        # TODO #3410 reinstate
-        # nvim_version: [ stable, nightly ]
+        nvim_version: [ stable, nightly ]
 
     steps:
       - name: checkout
