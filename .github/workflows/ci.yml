@@ -146,19 +146,15 @@ jobs:
         nvim_version: [ stable ]
         luals_version: [ 3.15.0 ]
 
-    env:
-      VIMRUNTIME: /Users/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
-      DIR_NVIM_SRC: /Users/runner/src/neovim-${{ matrix.nvim_version }}
-
     steps:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: install lua-language-server ${{ matrix.luals_version }}
+      # TODO use the matrix versions
+      - name: set environment variables
         run: |
-          mkdir -p luals
-          curl -L "https://github.com/LuaLS/lua-language-server/releases/download/${{ matrix.luals_version }}/lua-language-server-${{ matrix.luals_version }}-linux-x64.tar.gz" | tar zx --directory luals
-          echo "luals/bin" >> "$GITHUB_PATH"
+          echo "VIMRUNTIME=${HOME}/nvim-stable/share/nvim/runtime" >> "$GITHUB_ENV"
+          echo "DIR_NVIM_SRC=${HOME}/src/neovim-stable" >> "$GITHUB_ENV"
 
       - name: build Nvim from source
         run: |
