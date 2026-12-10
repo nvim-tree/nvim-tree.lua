@@ -180,20 +180,29 @@ function M.feed_sync(inputs)
   end
 end
 
----Replace /tmp/nvt_func with the resolved nu.root, for expected paths
+local root_expected_pattern = vim.pesc(nu.root_expected)
+local root_expected_grid_pattern = root_expected_pattern .. "(%S*)( *)"
+local root_repl = nu.root:gsub("%%", "%%%%")
+
+---Replace nu.root_expected /tmp/nvt_func with the resolved nu.root, for expected paths
 ---@param str string
 ---@return string
 function M.resolve(str)
-  return (str:gsub("/tmp/nvt_func", function() return nu.root end))
+  if nu.root == nu.root_expected then
+    return str
+  end
+  return (str:gsub(root_expected_pattern, root_repl))
 end
 
 ---As per resolve, for screen grids: the padding following each path is reduced to keep the line width
 ---@param grid string
 ---@return string
 function M.resolve_grid(grid)
-  local delta = #nu.root - #"/tmp/nvt_func"
-  return (grid:gsub("/tmp/nvt_func(%S*)( *)", function(rest, pad)
-    return nu.root .. rest .. pad:sub(delta + 1)
+  if nu.root == nu.root_expected then
+    return grid
+  end
+  return (grid:gsub(root_expected_grid_pattern, function(rest, pad)
+    return nu.root .. rest .. pad:sub(nu.root_delta + 1)
   end))
 end
 
