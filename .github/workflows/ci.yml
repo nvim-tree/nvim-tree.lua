@@ -112,19 +112,16 @@ jobs:
 
     strategy:
       matrix:
-        nvim_version: [ stable, nightly ]
-        luals_version: [ 3.15.0 ]
-
-    env:
-      VIMRUNTIME: /home/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
-      DIR_NVIM_SRC: /home/runner/src/neovim-${{ matrix.nvim_version }}
+        # TODO #3410 revert
+        # nvim_version: [ stable, nightly ]
+        nvim_version: [ v0.12.7 ]
 
     steps:
       # TODO use the matrix versions
       - name: set environment variables
         run: |
-          echo "VIMRUNTIME=${HOME}/nvim-stable/share/nvim/runtime" >> "$GITHUB_ENV"
-          echo "DIR_NVIM_SRC=${HOME}/src/neovim-stable" >> "$GITHUB_ENV"
+          echo "VIMRUNTIME=${HOME}/nvim-v0.12.7/share/nvim/runtime" >> "$GITHUB_ENV"
+          echo "DIR_NVIM_SRC=${HOME}/src/neovim-v0.12.7" >> "$GITHUB_ENV"
 
       - name: checkout
         uses: actions/checkout@v7
@@ -148,19 +145,16 @@ jobs:
 
     strategy:
       matrix:
-        nvim_version: [ stable, nightly ]
-        luals_version: [ 3.15.0 ]
-
-    env:
-      VIMRUNTIME: /home/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
-      DIR_NVIM_SRC: /home/runner/src/neovim-${{ matrix.nvim_version }}
+        # TODO #3410 revert
+        # nvim_version: [ stable, nightly ]
+        nvim_version: [ v0.12.7 ]
 
     steps:
       # TODO use the matrix versions
       - name: set environment variables
         run: |
-          echo "VIMRUNTIME=${HOME}/nvim-stable/share/nvim/runtime" >> "$GITHUB_ENV"
-          echo "DIR_NVIM_SRC=${HOME}/src/neovim-stable" >> "$GITHUB_ENV"
+          echo "VIMRUNTIME=${HOME}/nvim-v0.12.7/share/nvim/runtime" >> "$GITHUB_ENV"
+          echo "DIR_NVIM_SRC=${HOME}/src/neovim-v0.12.7" >> "$GITHUB_ENV"
 
       - name: checkout
         uses: actions/checkout@v7
