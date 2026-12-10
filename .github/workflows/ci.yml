@@ -107,8 +107,7 @@ jobs:
 
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
-      # TODO reinstate or remove
-      cancel-in-progress: false
+      cancel-in-progress: true
 
     strategy:
       matrix:
