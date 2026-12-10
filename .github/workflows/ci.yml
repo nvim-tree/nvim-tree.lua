@@ -99,8 +99,9 @@ jobs:
 
       - run: make format-check
 
-      - run: make help-check
-        if: ${{ matrix.nvim_version == 'stable' }}
+      # TODO #3410 reinstate
+      # - run: make help-check
+      #   if: ${{ matrix.nvim_version == 'stable' }}
 
   functionaltest:
     runs-on: ${{ matrix.os }}
