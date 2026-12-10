@@ -57,14 +57,13 @@ dir_src_linked="${NVT_FUNC_PACKPATH}/pack/dist/opt/nvim-tree.lua"
 # $RC from tests/live, returned after teardown
 rc=0
 
+# print a path relative to $PWD, OS agnostic
+# $1 path
 relpath() {
-	# TODO reinstate once an xcode-27 mechanism is found
-	printf "%s" "${1}"
-	# if command -v grealpath > /dev/null 2>&1; then
-	# 	grealpath --relative-to "${PWD}" "${1}"
-	# else
-	# 	realpath --relative-to "${PWD}" "${1}"
-	# fi
+	case "${1}" in
+		"${PWD}"/*) printf "%s" "${1#"${PWD}"/}" ;;
+		*) printf "%s" "${1}" ;;
+	esac
 }
 
 usage() {
