@@ -106,27 +106,28 @@ jobs:
     runs-on: ubuntu-latest
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
-      # TODO functest: reinstate or remove
-      cancel-in-progress: false
+      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ matrix.luals_version }}-${{ github.head_ref || github.ref_name }}
+      # TODO functest: can we remove this?
+      cancel-in-progress: true
 
     strategy:
       matrix:
-        # TODO #3410 revert
-        # nvim_version: [ stable, nightly ]
-        nvim_version: [ v0.12.7 ]
+        nvim_version: [ stable, nightly ]
+        luals_version: [ 3.15.0 ]
 
     env:
       VIMRUNTIME: /home/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
       DIR_NVIM_SRC: /home/runner/src/neovim-${{ matrix.nvim_version }}
 
     steps:
-      - name: show environment variables
-        run: |
-          env
-
       - name: checkout
         uses: actions/checkout@v7
+
+      - name: install lua-language-server ${{ matrix.luals_version }}
+        run: |
+          mkdir -p luals
+          curl -L "https://github.com/LuaLS/lua-language-server/releases/download/${{ matrix.luals_version }}/lua-language-server-${{ matrix.luals_version }}-linux-x64.tar.gz" | tar zx --directory luals
+          echo "luals/bin" >> "$GITHUB_PATH"
 
       - name: build Nvim from source
         run: |
@@ -140,30 +141,20 @@ jobs:
   functionaltest-macos:
     runs-on: xcode-27
 
-    concurrency:
-      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ matrix.luals_version }}-${{ github.head_ref || github.ref_name }}
-      # TODO functest: reinstate or remove
-      cancel-in-progress: false
-
     strategy:
       matrix:
-        # TODO #3410 revert
-        # nvim_version: [ stable, nightly ]
-        nvim_version: [ v0.12.7 ]
-
-    env:
-      VIMRUNTIME: /Users/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
-      DIR_NVIM_SRC: /Users/runner/src/neovim-${{ matrix.nvim_version }}
+        nvim_version: [ stable ]
+        luals_version: [ 3.15.0 ]
 
     steps:
-      - name: set environment variables
-        run: |
-          echo "VIMRUNTIME=$HOME/nvim-${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
-          echo "DIR_NVIM_SRC=$HOME/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
-          env
-
       - name: checkout
         uses: actions/checkout@v7
+
+      # TODO use the matrix versions
+      - name: set environment variables
+        run: |
+          echo "VIMRUNTIME=${HOME}/nvim-stable/share/nvim/runtime" >> "$GITHUB_ENV"
+          echo "DIR_NVIM_SRC=${HOME}/src/neovim-stable" >> "$GITHUB_ENV"
 
       - name: build Nvim from source
         run: |
