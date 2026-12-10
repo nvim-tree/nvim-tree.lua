@@ -103,46 +103,19 @@ jobs:
         if: ${{ matrix.nvim_version == 'stable' }}
 
   functionaltest:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       # TODO reinstate or remove
       cancel-in-progress: false
 
     strategy:
       matrix:
+        os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ stable ]
-
-    steps:
-      - name: checkout
-        uses: actions/checkout@v7
-
-      - name: set environment variables
-        run: |
-          echo "VIMRUNTIME=${HOME}/nvim-${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
-          echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
-
-      - name: build Nvim from source
-        run: |
-          mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
-          cd "${DIR_NVIM_SRC}"
-          make CMAKE_BUILD_TYPE=Release
-
-      - run: scripts/functionaltest.sh -a
-
-  functionaltest-macos:
-    runs-on: xcode-27
-
-    concurrency:
-      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
-      # TODO reinstate or remove
-      cancel-in-progress: false
-
-    strategy:
-      matrix:
-        nvim_version: [ stable ]
+        # TODO #3410 reinstate
+        # nvim_version: [ stable, nightly ]
 
     steps:
       - name: checkout
