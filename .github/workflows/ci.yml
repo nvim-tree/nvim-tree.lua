@@ -114,19 +114,15 @@ jobs:
         os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ stable, nightly ]
 
-    env:
-      VIMRUNTIME: /home/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
-      DIR_NVIM_SRC: /home/runner/src/neovim-${{ matrix.nvim_version }}
-
     steps:
-      - name: checkout
-        uses: actions/checkout@v7
-
       # TODO use the matrix versions
       - name: set environment variables
         run: |
           echo "VIMRUNTIME=${HOME}/nvim-stable/share/nvim/runtime" >> "$GITHUB_ENV"
           echo "DIR_NVIM_SRC=${HOME}/src/neovim-stable" >> "$GITHUB_ENV"
+
+      - name: checkout
+        uses: actions/checkout@v7
 
       - name: build Nvim from source
         run: |
