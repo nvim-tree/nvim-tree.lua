@@ -146,6 +146,10 @@ jobs:
         nvim_version: [ stable ]
         luals_version: [ 3.15.0 ]
 
+    env:
+      VIMRUNTIME: /home/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
+      DIR_NVIM_SRC: /home/runner/src/neovim-${{ matrix.nvim_version }}
+
     steps:
       - name: checkout
         uses: actions/checkout@v7
