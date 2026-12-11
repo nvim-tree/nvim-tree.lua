@@ -32,21 +32,23 @@ t.describe("node.open.horizontal", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f2                                               |
+  data                        │^f2                                               |
      f1                      │~                                                |
      f2                      │~                                                |
 ~                             │~                                                |*8
 ~                             │f2                                               |
 ~                             │f1                                               |
-~                             │~                                                |*9
+~                             │~                                                |*10
 NvimTree_1 [-]                 f1                                               |
-:NvimTreeOpen                                                                   |
       ]],
     })
   end)
 
 
   t.it("two file windows", function()
+    -- the window picker only prints its prompt when cmdheight > 0
+    n.command("set cmdheight=1")
+
     nf.feed_sync({
       ":e f1<CR>",
       "<C-w><C-v>",
@@ -57,7 +59,7 @@ NvimTree_1 [-]                 f1                                               
 
     screen:expect({
       grid = [[
-{NvimTreeSignColumn:  }{NvimTreeRootFolder:/tmp/nvt_func/data/..}{NvimTreeNormal:       }{NvimTreeWinSeparator:│}f1                      │f1                      |
+{NvimTreeSignColumn:  }{NvimTreeRootFolder:data}{NvimTreeNormal:                        }{NvimTreeWinSeparator:│}f1                      │f1                      |
 {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: f1                      }{NvimTreeWinSeparator:│}{1:~                       }│{1:~                       }|
 {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosedCL:  }{NvimTreeFileIconCL:}{NvimTreeNormalCL: f2                      }{NvimTreeWinSeparator:│}{1:~                       }│{1:~                       }|
 {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                       }│{1:~                       }|*19
@@ -73,7 +75,7 @@ Pick window: ^                                                                  
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │f1                      │^f2                      |
+  data                        │f1                      │^f2                      |
      f1                      │~                       │~                       |
      f2                      │~                       │~                       |
 ~                             │~                       │~                       |*8
@@ -88,11 +90,11 @@ NvimTree_1 [-]                 f1                       f1                      
 
 
   t.it("two file windows window_picker.enable = false", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        actions = { open_file = { window_picker = { enable = false } } },
-      })
-    end)
+    nf.nvt_setup({
+      actions = { open_file = { window_picker = { enable = false } } },
+      renderer = {
+      },
+    })
 
     nf.feed_sync({
       ":e f1<CR>",
@@ -105,15 +107,14 @@ NvimTree_1 [-]                 f1                       f1                      
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f2                      │f1                      |
+  data                        │^f2                      │f1                      |
      f1                      │~                       │~                       |
      f2                      │~                       │~                       |
 ~                             │~                       │~                       |*8
 ~                             │f2                      │~                       |
 ~                             │f1                      │~                       |
-~                             │~                       │~                       |*9
+~                             │~                       │~                       |*10
 NvimTree_1 [-]                 f1                       f1                      |
-:NvimTreeOpen                                                                   |
       ]],
     })
   end)
@@ -130,12 +131,11 @@ NvimTree_1 [-]                 f1                       f1                      
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f2                                               |
+  data                        │^f2                                               |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 f2                                               |
-:only                                                                           |
       ]],
     })
   end)
@@ -154,12 +154,11 @@ NvimTree_1 [-]                 f2                                               
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f2                      │f1                      |
+  data                        │^f2                      │f1                      |
      f1                      │~                       │~                       |
      f2                      │~                       │~                       |
-~                             │~                       │~                       |*19
+~                             │~                       │~                       |*20
 NvimTree_1 [-]                 f2                       f1                      |
-:NvimTreeOpen                                                                   |
       ]],
     })
   end)
@@ -182,15 +181,14 @@ t.describe("node.open.horizontal_no_picker", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f2                      │f1                      |
+  data                        │^f2                      │f1                      |
      f1                      │~                       │~                       |
      f2                      │~                       │~                       |
 ~                             │~                       │~                       |*8
 ~                             │f2                      │~                       |
 ~                             │f1                      │~                       |
-~                             │~                       │~                       |*9
+~                             │~                       │~                       |*10
 NvimTree_1 [-]                 f1                       f1                      |
-:NvimTreeOpen                                                                   |
       ]],
     })
   end)

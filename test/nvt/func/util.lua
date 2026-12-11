@@ -1,6 +1,33 @@
 ---General test utils that to not require test infra, for use by tests and live
 
-local M = {}
+local root_expected = "/tmp/nvt_func"
+local root = (vim.uv.fs_realpath("/tmp") or "/tmp") .. "/nvt_func"
+
+local M = {
+  ---Test instance root directory as written in tests
+  ---@type string
+  root_expected = root_expected,
+
+  ---Test instance root directory, resolved as /tmp may be a symlink e.g. /private/tmp on macOS
+  ---@type string
+  root = root,
+
+  ---Length of root less length of root_expected, 0 when /tmp is not a symlink
+  ---@type integer
+  root_delta = #root - #root_expected,
+
+  ---Default nvim-tree configuration for all functional tests
+  ---Individual test may extend via test.functional.ui.screen.Opts.config
+  ---@type nvim_tree.config
+  default_config = {
+    renderer = {
+      root_folder_label = ":t", -- ensure that a consistently named root directory is shown
+    },
+    git = {
+      enable = false, -- avoid spawning git for every test, enable explicitly for git tests
+    },
+  },
+}
 
 ---Return the value of an environment variable, asserting presence
 ---return @string
@@ -28,7 +55,7 @@ end
 ---@param dir_data? string relative path of data directory to copy for test instance cwd
 ---@return string absolute path
 function M.setup_cwd(dir_data)
-  local cwd = "/tmp/nvt_func"
+  local cwd = M.root
 
   -- always blow away and recreate the cwd of the test instance
   M.sys({ "rm", "-rf", cwd })
@@ -46,6 +73,32 @@ function M.setup_cwd(dir_data)
   end
 
   return cwd
+end
+
+local root_pattern = vim.pesc(root)
+local root_expected_repl = root_expected:gsub("%%", "%%%%")
+
+---Reverse of fixtures resolve: replace root with root_expected
+---@param str string
+---@return string
+function M.unresolve(str)
+  if root == root_expected then
+    return str
+  end
+  return (str:gsub(root_pattern, root_expected_repl))
+end
+
+---Reverse of fixtures resolve_grid: the padding following each path is extended to keep the line width
+---@param grid string
+---@return string
+function M.unresolve_grid(grid)
+  if root == root_expected then
+    return grid
+  end
+  local pad = string.rep(" ", M.root_delta)
+  return (grid:gsub(root_pattern .. "(%S*)", function(rest)
+    return root_expected .. rest .. pad
+  end))
 end
 
 return M

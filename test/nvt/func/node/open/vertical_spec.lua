@@ -1,5 +1,5 @@
 local t = require("test.testutil")
-require("test.functional.testnvim")()
+local n = require("test.functional.testnvim")()
 local nf = require("test.nvt.func.fixtures")
 
 -- 0.12 global compatibility
@@ -25,6 +25,9 @@ end)
 
 t.describe("node.open.vertical", function()
   t.it("two file windows", function()
+    -- the window picker only prints its prompt when cmdheight > 0
+    n.command("set cmdheight=1")
+
     nf.feed_sync({
       ":e f1<CR>",
       "<C-w><C-s>",
@@ -35,7 +38,7 @@ t.describe("node.open.vertical", function()
 
     screen:expect({
       grid = [[
-{NvimTreeSignColumn:  }{NvimTreeRootFolder:/tmp/nvt_func/data/..}{NvimTreeNormal:       }{NvimTreeWinSeparator:│}f1                                               |
+{NvimTreeSignColumn:  }{NvimTreeRootFolder:data}{NvimTreeNormal:                        }{NvimTreeWinSeparator:│}f1                                               |
 {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: f1                      }{NvimTreeWinSeparator:│}{1:~                                                }|
 {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosedCL:  }{NvimTreeFileIconCL:}{NvimTreeNormalCL: f2                      }{NvimTreeWinSeparator:│}{1:~                                                }|
 {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*8
@@ -54,7 +57,7 @@ Pick window: ^                                                                  
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │f1                                               |
+  data                        │f1                                               |
      f1                      │~                                                |
      f2                      │~                                                |
 ~                             │~                                                |*8
@@ -79,12 +82,11 @@ NvimTree_1 [-]                 f2                       f1                      
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │^f1                                               |
+  data                        │^f1                                               |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 f1                                               |
-:only                                                                           |
       ]],
     })
   end)
