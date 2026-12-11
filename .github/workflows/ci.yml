@@ -50,23 +50,27 @@ jobs:
 
     strategy:
       matrix:
-        nvim_version: [ stable, nightly ]
+        nvim_version: [ 0.12.7, stable, nightly ]
         luals_version: [ 3.15.0 ]
         emmyluacodestyle_version: [ 1.6.0 ]
-
-    env:
-      VIMRUNTIME: /home/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
-      DIR_NVIM_SRC: /home/runner/src/neovim-${{ matrix.nvim_version }}
+        include:
+          - nvim_version: "0.12.7"
+            nvim_version_prefix: "v"
 
     steps:
       - name: checkout
         uses: actions/checkout@v7
 
+      - name: set environment variables
+        run: |
+          echo "VIMRUNTIME=${HOME}/nvim-${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
+          echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
+
       - name: install nvim ${{ matrix.nvim_version }}
         uses: rhysd/action-setup-vim@v1
         with:
           neovim: true
-          version: ${{ matrix.nvim_version }}
+          version: ${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}
 
       - name: install lua-language-server ${{ matrix.luals_version }}
         run: |
@@ -83,7 +87,7 @@ jobs:
       - name: build Nvim from source
         run: |
           mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
+          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
           cd "${DIR_NVIM_SRC}"
           make doc
 
@@ -99,39 +103,37 @@ jobs:
 
       - run: make format-check
 
+      # TODO #3410 reinstate stable
       - run: make help-check
 
   functionaltest:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ matrix.luals_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
       matrix:
-        nvim_version: [ stable, nightly ]
-        luals_version: [ 3.15.0 ]
-
-    env:
-      VIMRUNTIME: /home/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
-      DIR_NVIM_SRC: /home/runner/src/neovim-${{ matrix.nvim_version }}
+        os: [ ubuntu-latest, xcode-27 ]
+        nvim_version: [ 0.12.7, stable, nightly ]
+        include:
+          - nvim_version: "0.12.7"
+            nvim_version_prefix: "v"
 
     steps:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: install lua-language-server ${{ matrix.luals_version }}
+      - name: set environment variables
         run: |
-          mkdir -p luals
-          curl -L "https://github.com/LuaLS/lua-language-server/releases/download/${{ matrix.luals_version }}/lua-language-server-${{ matrix.luals_version }}-linux-x64.tar.gz" | tar zx --directory luals
-          echo "luals/bin" >> "$GITHUB_PATH"
+          echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
 
       - name: build Nvim from source
         run: |
           mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
+          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
           cd "${DIR_NVIM_SRC}"
-          make
+          make CMAKE_BUILD_TYPE=Release
 
       - run: scripts/functionaltest.sh -a

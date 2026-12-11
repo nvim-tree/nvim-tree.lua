@@ -14,7 +14,11 @@ local screen
 t.before_each(function()
   screen = nf.create_session({
     data = "test/nvt/func/fs/create_data",
-    screen_opts = { ext_cmdline = true },
+    screen_opts = {
+      ext_cmdline = true,
+      ext_messages = true,
+      ext_linegrid = true,
+    },
   })
 end)
 
@@ -35,20 +39,20 @@ t.describe("fs.create dir", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^  direct                  │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*18
+~                             │~                                                |*19
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/direct/ was properly created                      |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/direct/ was properly created") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/direct")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/direct"))
 
     na.events_received({
-      { event_type = "FolderCreated", payload = { folder_name = "/tmp/nvt_func/data/direct", }, },
+      { event_type = "FolderCreated", payload = { folder_name = nf.resolve("/tmp/nvt_func/data/direct"), }, },
     })
   end)
 
@@ -63,21 +67,21 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^    indirect              │~                                                |
        d1f1                  │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1/indirect/ was properly created                 |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1/indirect/ was properly created") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d1/indirect")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d1/indirect"))
 
     na.events_received({
-      { event_type = "FolderCreated", payload = { folder_name = "/tmp/nvt_func/data/d1/indirect", }, },
+      { event_type = "FolderCreated", payload = { folder_name = nf.resolve("/tmp/nvt_func/data/d1/indirect"), }, },
     })
   end)
 
@@ -102,21 +106,21 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^    indirect              │~                                                |
        d1f1                  │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1/indirect/ was properly created                 |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1/indirect/ was properly created") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d1/indirect")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d1/indirect"))
 
     na.events_received({
-      { event_type = "FolderCreated", payload = { folder_name = "/tmp/nvt_func/data/d1/indirect", }, },
+      { event_type = "FolderCreated", payload = { folder_name = nf.resolve("/tmp/nvt_func/data/d1/indirect"), }, },
     })
   end)
 
@@ -131,23 +135,23 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     direct1                 │~                                                |
   ^    direct2               │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/direct1/direct2/ was properly created             |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/direct1/direct2/ was properly created") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/direct1")
-    na.path_exists("directory", "/tmp/nvt_func/data/direct1/direct2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/direct1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/direct1/direct2"))
 
     na.events_received({
-      { event_type = "FolderCreated", payload = { folder_name = "/tmp/nvt_func/data/direct1", }, },
-      { event_type = "FolderCreated", payload = { folder_name = "/tmp/nvt_func/data/direct1/direct2", }, },
+      { event_type = "FolderCreated", payload = { folder_name = nf.resolve("/tmp/nvt_func/data/direct1"), }, },
+      { event_type = "FolderCreated", payload = { folder_name = nf.resolve("/tmp/nvt_func/data/direct1/direct2"), }, },
     })
   end)
 
@@ -162,24 +166,24 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
       indirect1             │~                                                |
   ^      indirect2           │~                                                |
        d1f1                  │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*16
+~                             │~                                                |*17
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1/indirect1/indirect2/ was properly created      |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1/indirect1/indirect2/ was properly created") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d1/indirect1")
-    na.path_exists("directory", "/tmp/nvt_func/data/d1/indirect1/indirect2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d1/indirect1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d1/indirect1/indirect2"))
 
     na.events_received({
-      { event_type = "FolderCreated", payload = { folder_name = "/tmp/nvt_func/data/d1/indirect1", }, },
-      { event_type = "FolderCreated", payload = { folder_name = "/tmp/nvt_func/data/d1/indirect1/indirect2", }, },
+      { event_type = "FolderCreated", payload = { folder_name = nf.resolve("/tmp/nvt_func/data/d1/indirect1"), }, },
+      { event_type = "FolderCreated", payload = { folder_name = nf.resolve("/tmp/nvt_func/data/d1/indirect1/indirect2"), }, },
     })
   end)
 
@@ -194,13 +198,13 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1/           |
       ]],
+      messages = { { content = { { nf.resolve("[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1/"), "WarningMsg" } }, history = true, kind = "echomsg" } },
     })
 
     na.events_received({})
@@ -217,16 +221,16 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/f1/           |
         ]],
+      messages = { { content = { { nf.resolve("[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/f1/"), "WarningMsg" } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1"))
 
     na.events_received({})
   end)
@@ -242,16 +246,16 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1/d1f1/      |
         ]],
+      messages = { { content = { { nf.resolve("[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1/d1f1/"), "WarningMsg" } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/d1/d1f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d1/d1f1"))
 
     na.events_received({})
   end)
@@ -268,13 +272,13 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Could not create folder /foo                                         |
         ]],
+      messages = { { content = { { "[NvimTree] Could not create folder /foo", "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
 
     na.events_received({})
@@ -292,13 +296,13 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Could not create folder /foo                                         |
         ]],
+      messages = { { content = { { "[NvimTree] Could not create folder /foo", "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
 
     na.events_received({})
@@ -326,21 +330,21 @@ t.describe("fs.create file", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
   ^   direct                  │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*18
+~                             │~                                                |*19
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/direct was properly created                       |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/direct was properly created") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/direct")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/direct"))
 
     na.events_received({
-      { event_type = "WillCreateFile", payload = { fname = "/tmp/nvt_func/data/direct", }, },
-      { event_type = "FileCreated",    payload = { fname = "/tmp/nvt_func/data/direct", }, },
+      { event_type = "WillCreateFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/direct"), }, },
+      { event_type = "FileCreated",    payload = { fname = nf.resolve("/tmp/nvt_func/data/direct"), }, },
     })
   end)
 
@@ -355,22 +359,22 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
        d1f1                  │~                                                |
   ^     indirect              │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1/indirect was properly created                  |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1/indirect was properly created") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/d1/indirect")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d1/indirect"))
 
     na.events_received({
-      { event_type = "WillCreateFile", payload = { fname = "/tmp/nvt_func/data/d1/indirect", }, },
-      { event_type = "FileCreated",    payload = { fname = "/tmp/nvt_func/data/d1/indirect", }, },
+      { event_type = "WillCreateFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/d1/indirect"), }, },
+      { event_type = "FileCreated",    payload = { fname = nf.resolve("/tmp/nvt_func/data/d1/indirect"), }, },
     })
   end)
 
@@ -395,22 +399,22 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
        d1f1                  │~                                                |
   ^     indirect              │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1/indirect was properly created                  |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1/indirect was properly created") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/d1/indirect")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d1/indirect"))
 
     na.events_received({
-      { event_type = "WillCreateFile", payload = { fname = "/tmp/nvt_func/data/d1/indirect", }, },
-      { event_type = "FileCreated",    payload = { fname = "/tmp/nvt_func/data/d1/indirect", }, },
+      { event_type = "WillCreateFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/d1/indirect"), }, },
+      { event_type = "FileCreated",    payload = { fname = nf.resolve("/tmp/nvt_func/data/d1/indirect"), }, },
     })
   end)
 
@@ -425,16 +429,16 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/f1            |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/f1"), "WarningMsg" } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1"))
 
     na.events_received({})
   end)
@@ -450,16 +454,16 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1            |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] Cannot create: path already exists: /tmp/nvt_func/data/d1"), "WarningMsg" } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d1")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d1"))
 
     na.events_received({})
   end)
@@ -475,24 +479,24 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     newdir                  │~                                                |
   ^     newfile               │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/newdir/newfile was properly created               |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/newdir/newfile was properly created") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/newdir")
-    na.path_exists("file",      "/tmp/nvt_func/data/newdir/newfile")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/newdir"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/newdir/newfile"))
 
     na.events_received({
-      { event_type = "FolderCreated",  payload = { folder_name = "/tmp/nvt_func/data/newdir", }, },
-      { event_type = "WillCreateFile", payload = { fname = "/tmp/nvt_func/data/newdir/newfile", }, },
-      { event_type = "FileCreated",    payload = { fname = "/tmp/nvt_func/data/newdir/newfile", }, },
+      { event_type = "FolderCreated",  payload = { folder_name = nf.resolve("/tmp/nvt_func/data/newdir"), }, },
+      { event_type = "WillCreateFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/newdir/newfile"), }, },
+      { event_type = "FileCreated",    payload = { fname = nf.resolve("/tmp/nvt_func/data/newdir/newfile"), }, },
     })
   end)
 
@@ -511,13 +515,13 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Could not create file /foo                                           |
     ]],
+      messages = { { content = { { "[NvimTree] Could not create file /foo", "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
 
     n.feed(
@@ -544,13 +548,13 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] Could not create folder /foo                                         |
     ]],
+      messages = { { content = { { "[NvimTree] Could not create folder /foo", "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
 
     n.feed(
@@ -572,7 +576,7 @@ t.describe("fs.create prompt", function()
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Create ", content = { { "/tmp/nvt_func/data/d1/" } }, pos = 22, } },
+      cmdline = { { prompt = "Create ", content = { { nf.resolve("/tmp/nvt_func/data/d1/") } }, pos = #nf.resolve("/tmp/nvt_func/data/d1/"), } },
     })
   end)
 
@@ -594,7 +598,7 @@ t.describe("fs.create prompt", function()
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Create ", content = { { "/tmp/nvt_func/data/d1/" } }, pos = 22, } },
+      cmdline = { { prompt = "Create ", content = { { nf.resolve("/tmp/nvt_func/data/d1/") } }, pos = #nf.resolve("/tmp/nvt_func/data/d1/"), } },
     })
   end)
 
@@ -608,7 +612,7 @@ t.describe("fs.create prompt", function()
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Create ", content = { { "/tmp/nvt_func/data/" } }, pos = 19, } },
+      cmdline = { { prompt = "Create ", content = { { nf.resolve("/tmp/nvt_func/data/") } }, pos = #nf.resolve("/tmp/nvt_func/data/"), } },
     })
   end)
 
@@ -624,13 +628,14 @@ t.describe("fs.create prompt", function()
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d1                      │~                                                |
      f1                      │~                                                |
-~                             │~                                                |*19
+~                             │~                                                |*20
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
+      cmdline = { { abort = true } },
+      messages = { { content = {}, kind = "empty" } },
     })
   end)
 end)
