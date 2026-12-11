@@ -53,9 +53,8 @@ t.describe("Decorator user", function()
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{UDIconNode:N}{NvimTreeNormal: }{UDName:decorator_overrides_copi}{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: ud_inline.lua           }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: ud_sign_col.lua         }{NvimTreeWinSeparator:│}{1:~                                                }|
-  {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*17
+  {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*18
   {NvimTreeStatusLine:NvimTree_1 [-]                 }{2:[No Name]                                        }|
-  [NvimTree] /tmp/nvt_func/data/decorator_overrides_copied copied to clipboard.   |
       ]],
     })
   end)
@@ -81,9 +80,8 @@ t.describe("Decorator user", function()
   {UDIcon1:1 }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: decorator_overrides_copi}{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: ud_inline.lua           }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: ud_sign_col.lua         }{NvimTreeWinSeparator:│}{1:~                                                }|
-  {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*17
+  {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*18
   {NvimTreeStatusLine:NvimTree_1 [-]                 }{2:[No Name]                                        }|
-  :NvimTreeOpen                                                                   |
       ]],
     })
   end)

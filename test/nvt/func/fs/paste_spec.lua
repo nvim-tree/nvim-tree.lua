@@ -14,7 +14,11 @@ local screen
 t.before_each(function()
   screen = nf.create_session({
     data = "test/nvt/func/fs/paste_data",
-    screen_opts = { ext_cmdline = true },
+    screen_opts = {
+      ext_cmdline = true,
+      ext_messages = true,
+      ext_linegrid = true,
+    },
   })
 
   local Event = require("nvim-tree._meta.api.events").Event
@@ -44,14 +48,14 @@ t.describe("fs.paste copied", function()
   ^     f1                    │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*14
+~                             │~                                                |*15
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.                           |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1")
-    na.path_exists("file", "/tmp/nvt_func/data/d3/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1"))
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d3/f1"))
   end)
 
 
@@ -80,16 +84,16 @@ NvimTree_1 [-]                 [No Name]                                        
   ^     f2                    │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*13
+~                             │~                                                |*14
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] 2 nodes copied to clipboard.                                         |
         ]],
+      messages = { { content = { { "[NvimTree] 2 nodes copied to clipboard." } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1")
-    na.path_exists("file", "/tmp/nvt_func/data/f2")
-    na.path_exists("file", "/tmp/nvt_func/data/d3/f1")
-    na.path_exists("file", "/tmp/nvt_func/data/d3/f2")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1"))
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f2"))
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d3/f1"))
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d3/f2"))
   end)
 
 
@@ -118,17 +122,17 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*11
+~                             │~                                                |*12
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard.                           |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d1/d1f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d1/d1f2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d1/d1f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d1/d1f2"))
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d1")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d1"))
   end)
 
 
@@ -143,7 +147,8 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1" } }, pos = 21, } },
+      cmdline = { { prompt = "Rename to ", content = { { nf.resolve("/tmp/nvt_func/data/d1") } }, pos = #nf.resolve("/tmp/nvt_func/data/d1"), } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -153,7 +158,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -164,19 +168,18 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*13
+~                             │~                                                |*14
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d1/d1f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d1/d1f2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d1/d1f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d1/d1f2"))
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d1_copy")
-    na.path_exists("file",      "/tmp/nvt_func/data/d1_copy/d1f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d1_copy/d1f1")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d1_copy"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d1_copy/d1f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d1_copy/d1f1"))
   end)
 
 
@@ -191,7 +194,8 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1" } }, pos = 21, } },
+      cmdline = { { prompt = "Rename to ", content = { { nf.resolve("/tmp/nvt_func/data/d1") } }, pos = #nf.resolve("/tmp/nvt_func/data/d1"), } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -201,6 +205,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { abort = true } },
+      messages = { { content = {}, kind = "empty" } },
     })
 
     nf.feed_sync({
@@ -224,9 +229,8 @@ NvimTree_1 [-]                 [No Name]                                        
        d3f1                  │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*10
+~                             │~                                                |*11
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
   end)
@@ -243,7 +247,8 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1" } }, pos = 21, } },
+      cmdline = { { prompt = "Rename to ", content = { { nf.resolve("/tmp/nvt_func/data/d1") } }, pos = #nf.resolve("/tmp/nvt_func/data/d1"), } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -252,7 +257,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Overwrite /tmp/nvt_func/data/d2 ? R(ename)/y/n: ", content = { { "" } }, pos = 0, } },
+      cmdline = { { prompt = nf.resolve("Overwrite /tmp/nvt_func/data/d2 ? R(ename)/y/n: "), content = { { "" } }, pos = 0, } },
     })
 
     nf.feed_sync({
@@ -261,7 +266,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -269,29 +273,11 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
+~                             │~                                                |*17
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] Could not copy /tmp/nvt_func/data/d1 - EEXIST: file already exists: /tmp/nvt_func/data/d2"), "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
-
-    t.matches("[NvimTree] Could not copy /tmp/nvt_func/data/d1 - EEXIST: file already exists: /tmp/nvt_func/data/d2",
-      n.exec_capture("messages"), true)
   end)
 
 
@@ -306,7 +292,8 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1" } }, pos = 21, } },
+      cmdline = { { prompt = "Rename to ", content = { { nf.resolve("/tmp/nvt_func/data/d1") } }, pos = #nf.resolve("/tmp/nvt_func/data/d1"), } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -315,7 +302,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Overwrite /tmp/nvt_func/data/d2 ? R(ename)/y/n: ", content = { { "" } }, pos = 0, } },
+      cmdline = { { prompt = nf.resolve("Overwrite /tmp/nvt_func/data/d2 ? R(ename)/y/n: "), content = { { "" } }, pos = 0, } },
     })
 
     nf.feed_sync({
@@ -325,7 +312,6 @@ NvimTree_1 [-]                 [No Name]                                        
     })
 
     screen:expect({
-      cmdline = { { abort = true } },
       grid = [[
   {NvimTreeSignColumn:  }{NvimTreeRootFolderCL:^data}{NvimTreeNormalCL:                        }{NvimTreeWinSeparator:│}                                                 |
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowOpen: }{NvimTreeOpenedFolderIcon:}{NvimTreeNormal: }{NvimTreeOpenedFolderName:d1}{NvimTreeNormal:                      }{NvimTreeWinSeparator:│}{1:~                                                }|
@@ -339,9 +325,8 @@ NvimTree_1 [-]                 [No Name]                                        
   {NvimTreeSignColumn:  }{NvimTreeIndentMarker:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: d3f1                  }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: f1                      }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: f2                      }{NvimTreeWinSeparator:│}{1:~                                                }|
-  {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*10
+  {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*11
   {NvimTreeStatusLine:NvimTree_1 [-]                 }{2:[No Name]                                        }|
-                                                                                  |
     ]],
     })
   end)
@@ -358,7 +343,8 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1" } }, pos = 21, } },
+      cmdline = { { prompt = "Rename to ", content = { { nf.resolve("/tmp/nvt_func/data/d1") } }, pos = #nf.resolve("/tmp/nvt_func/data/d1"), } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -367,7 +353,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Overwrite /tmp/nvt_func/data/d2 ? R(ename)/y/n: ", content = { { "" } }, pos = 0, } },
+      cmdline = { { prompt = nf.resolve("Overwrite /tmp/nvt_func/data/d2 ? R(ename)/y/n: "), content = { { "" } }, pos = 0, } },
     })
 
     nf.feed_sync({
@@ -376,7 +362,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d2" } }, pos = 21, } },
+      cmdline = { { prompt = "Rename to ", content = { { nf.resolve("/tmp/nvt_func/data/d2") } }, pos = #nf.resolve("/tmp/nvt_func/data/d2"), } },
     })
 
     nf.feed_sync({
@@ -386,7 +372,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -397,9 +382,8 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*13
+~                             │~                                                |*14
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
   end)
@@ -434,15 +418,15 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*10
+~                             │~                                                |*11
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.                           |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 copied to clipboard.") } }, history = true, kind = "echomsg" }, { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 copied to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f1")
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d3")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d3/d3f1")
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d3"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d3/d3f1"))
   end)
 
 
@@ -461,6 +445,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "2 file(s) already exist. R(ename suffix)/y/n: ", content = { { "" } }, pos = 0, } },
+      messages = { { content = { { "[NvimTree] 5 nodes copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d2 removed from clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -469,7 +454,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -481,16 +465,15 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*12
+~                             │~                                                |*13
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
 
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f2")
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d3")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d3/d3f1")
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f2"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d3"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d3/d3f1"))
   end)
 
 
@@ -509,6 +492,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "2 file(s) already exist. R(ename suffix)/y/n: ", content = { { "" } }, pos = 0, } },
+      messages = { { content = { { "[NvimTree] 5 nodes copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d2 removed from clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -526,7 +510,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -540,20 +523,19 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*10
+~                             │~                                                |*11
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d3")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d3"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f2"))
 
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f2.renamed")
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d3.renamed")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d3.renamed/d3f1")
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f2.renamed"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d3.renamed"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d3.renamed/d3f1"))
   end)
 
 
@@ -572,6 +554,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "2 file(s) already exist. R(ename suffix)/y/n: ", content = { { "" } }, pos = 0, } },
+      messages = { { content = { { "[NvimTree] 5 nodes copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d2 removed from clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -581,7 +564,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -593,17 +575,16 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*12
+~                             │~                                                |*13
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d3")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d3/d3f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d3"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d3/d3f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f2"))
   end)
 
 
@@ -615,7 +596,7 @@ NvimTree_1 [-]                 [No Name]                                        
       "f2.renamed<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/d2/f2.renamed")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d2/f2.renamed"))
 
     nf.feed_sync({
       "W",
@@ -632,6 +613,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "2 file(s) already exist. R(ename suffix)/y/n: ", content = { { "" } }, pos = 0, } },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d2/f2.renamed was properly created") } }, history = true, kind = "echomsg" }, { content = { { "[NvimTree] 5 nodes copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d2 removed from clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -641,7 +623,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Overwrite /tmp/nvt_func/data/d2/f2.renamed ? R(ename)/y/n: ", content = { { "" } }, pos = 0, } },
+      cmdline = { { prompt = nf.resolve("Overwrite /tmp/nvt_func/data/d2/f2.renamed ? R(ename)/y/n: "), content = { { "" } }, pos = 0, } },
     })
 
     nf.feed_sync({
@@ -652,7 +634,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -667,21 +648,20 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*9
+~                             │~                                                |*10
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
     })
     --
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d3")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d3"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f2"))
 
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f2.renamed")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f2.renamed.again")
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d3.renamed")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d3.renamed/d3f1")
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f2.renamed"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f2.renamed.again"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d3.renamed"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d3.renamed/d3f1"))
   end)
 
 
@@ -700,6 +680,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       cmdline = { { prompt = "2 file(s) already exist. R(ename suffix)/y/n: ", content = { { "" } }, pos = 0, } },
+      messages = { { content = { { "[NvimTree] 5 nodes copied to clipboard." } }, history = true, kind = "echomsg" }, { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d2 removed from clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
     nf.feed_sync({
@@ -708,7 +689,6 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { abort = true } },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -720,30 +700,16 @@ NvimTree_1 [-]                 [No Name]                                        
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
-~                             │~                                                |
+~                             │~                                                |*13
 NvimTree_1 [-]                 [No Name]                                        |
-                                                                                |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] Could not copy /tmp/nvt_func/data/d3 - EEXIST: file already exists: /tmp/nvt_func/data/d2/d3"), "ErrorMsg" } }, history = true, kind = "echoerr" } },
     })
 
-    t.matches("[NvimTree] Could not copy /tmp/nvt_func/data/d3 - EEXIST: file already exists: /tmp/nvt_func/data/d2/d3",
-      n.exec_capture("messages"), true)
-
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d3")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/f2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d3"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/f2"))
   end)
 end)
 
@@ -773,23 +739,23 @@ t.describe("fs.paste cut", function()
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*12
+~                             │~                                                |*13
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard.                              |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d1/d1f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d1/d1f2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d1/d1f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d1/d1f2"))
 
-    na.not_path_exists("/tmp/nvt_func/data/d1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d1"))
 
     na.events_received({ {
       event_type = "NodeRenamed",
       payload = {
-        old_name = "/tmp/nvt_func/data/d1",
-        new_name = "/tmp/nvt_func/data/d2/d1",
+        old_name = nf.resolve("/tmp/nvt_func/data/d1"),
+        new_name = nf.resolve("/tmp/nvt_func/data/d2/d1"),
       },
     }, })
   end)
@@ -808,7 +774,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      grid = [[
+      grid = nf.resolve_grid([[
   data                        │f1                                               |
     d1                      │~                                                |
     d2                      │~                                                |
@@ -816,25 +782,25 @@ NvimTree_1 [-]                 [No Name]                                        
        d3f1                  │~                                                |
   ^     f1                    │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*15
+~                             │~                                                |*16
 NvimTree_1 [-]                 /tmp/nvt_func/data/d3/f1                         |
-[NvimTree] /tmp/nvt_func/data/f1 cut to clipboard.                              |
-    ]],
+    ]]),
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 cut to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/d3/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d3/f1"))
 
-    na.not_path_exists("/tmp/nvt_func/data/f1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
     na.events_received({ {
       event_type = "NodeRenamed",
       payload = {
-        old_name = "/tmp/nvt_func/data/f1",
-        new_name = "/tmp/nvt_func/data/d3/f1",
+        old_name = nf.resolve("/tmp/nvt_func/data/f1"),
+        new_name = nf.resolve("/tmp/nvt_func/data/d3/f1"),
       },
     }, })
 
-    na.buf_exists("/tmp/nvt_func/data/d3/f1")
+    na.buf_exists(nf.resolve("/tmp/nvt_func/data/d3/f1"))
   end)
 
 
@@ -861,23 +827,23 @@ NvimTree_1 [-]                 /tmp/nvt_func/data/d3/f1                         
     d3                      │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*14
+~                             │~                                                |*15
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard.                              |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d1/d1f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d2/d1/d1f2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d1/d1f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d2/d1/d1f2"))
 
-    na.not_path_exists("/tmp/nvt_func/data/d1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d1"))
 
     na.events_received({ {
       event_type = "NodeRenamed",
       payload = {
-        old_name = "/tmp/nvt_func/data/d1",
-        new_name = "/tmp/nvt_func/data/d2/d1",
+        old_name = nf.resolve("/tmp/nvt_func/data/d1"),
+        new_name = nf.resolve("/tmp/nvt_func/data/d2/d1"),
       },
     }, })
   end)
@@ -907,23 +873,23 @@ NvimTree_1 [-]                 [No Name]                                        
        d3f1                  │~                                                |
      f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*15
+~                             │~                                                |*16
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard.                              |
     ]],
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1 cut to clipboard.") } }, history = true, kind = "echomsg" } },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d3/d1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d3/d1/d1f1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d3/d1/d1f2")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d3/d1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d3/d1/d1f1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d3/d1/d1f2"))
 
-    na.not_path_exists("/tmp/nvt_func/data/d1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d1"))
 
     na.events_received({ {
       event_type = "NodeRenamed",
       payload = {
-        old_name = "/tmp/nvt_func/data/d1",
-        new_name = "/tmp/nvt_func/data/d3/d1",
+        old_name = nf.resolve("/tmp/nvt_func/data/d1"),
+        new_name = nf.resolve("/tmp/nvt_func/data/d3/d1"),
       },
     }, })
   end)

@@ -56,6 +56,7 @@ function M.create_session(opts)
       "--cmd", "set packpath^=" .. nu.env("NVT_FUNC_PACKPATH"),
       "--cmd", "packadd nvim-tree.lua",
       "--cmd", "set messagesopt=wait:10,history:500",
+      "--cmd", "set cmdheight=0",
     }
   })
   local screen = Screen.new(opts.width, opts.height, screen_opts)
@@ -177,6 +178,32 @@ function M.feed_sync(inputs)
     -- defer until complete
     M.poke_eventloop(v)
   end
+end
+
+local root_expected_pattern = vim.pesc(nu.root_expected)
+local root_expected_grid_pattern = root_expected_pattern .. "(%S*)( *)"
+local root_repl = nu.root:gsub("%%", "%%%%")
+
+---Replace nu.root_expected /tmp/nvt_func with the resolved nu.root, for expected paths
+---@param str string
+---@return string
+function M.resolve(str)
+  if nu.root == nu.root_expected then
+    return str
+  end
+  return (str:gsub(root_expected_pattern, root_repl))
+end
+
+---As per resolve, for screen grids: the padding following each path is reduced to keep the line width
+---@param grid string
+---@return string
+function M.resolve_grid(grid)
+  if nu.root == nu.root_expected then
+    return grid
+  end
+  return (grid:gsub(root_expected_grid_pattern, function(rest, pad)
+    return nu.root .. rest .. pad:sub(nu.root_delta + 1)
+  end))
 end
 
 ---Maximum time to wait for an instance's main loop to complete, generous for slower environments

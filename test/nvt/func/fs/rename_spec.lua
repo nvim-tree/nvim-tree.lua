@@ -36,8 +36,8 @@ t.describe("fs.rename", function()
       ":NvimTreeFocus<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1")
-    na.buf_exists("/tmp/nvt_func/data/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1"))
+    na.buf_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
     nf.feed_sync({
       "r",
@@ -54,21 +54,21 @@ t.describe("fs.rename", function()
       "<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f3")
-    na.buf_exists("/tmp/nvt_func/data/f3")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f3"))
+    na.buf_exists(nf.resolve("/tmp/nvt_func/data/f3"))
 
-    na.not_path_exists("/tmp/nvt_func/data/f1")
-    na.not_buf_exists("/tmp/nvt_func/data/f1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f1"))
+    na.not_buf_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
     na.events_received({
-      { event_type = "WillRenameNode", payload = { old_name = "/tmp/nvt_func/data/f1", new_name = "/tmp/nvt_func/data/f3", }, },
-      { event_type = "NodeRenamed",    payload = { old_name = "/tmp/nvt_func/data/f1", new_name = "/tmp/nvt_func/data/f3", }, },
+      { event_type = "WillRenameNode", payload = { old_name = nf.resolve("/tmp/nvt_func/data/f1"), new_name = nf.resolve("/tmp/nvt_func/data/f3"), }, },
+      { event_type = "NodeRenamed",    payload = { old_name = nf.resolve("/tmp/nvt_func/data/f1"), new_name = nf.resolve("/tmp/nvt_func/data/f3"), }, },
     })
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f3" } }, history = true, kind = "echomsg" }, },
-      grid = [[
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f3") } }, history = true, kind = "echomsg" }, },
+      grid = nf.resolve_grid([[
   data                        │f1                                               |
     d1                      │~                                                |
     d2                      │~                                                |
@@ -76,7 +76,7 @@ t.describe("fs.rename", function()
   ^   f3                      │~                                                |
 ~                             │~                                                |*18
 NvimTree_1 [-]                 /tmp/nvt_func/data/f3                            |
-      ]],
+      ]]),
     })
   end)
 
@@ -89,8 +89,8 @@ NvimTree_1 [-]                 /tmp/nvt_func/data/f3                            
       ":NvimTreeFocus<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1")
-    na.buf_exists("/tmp/nvt_func/data/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1"))
+    na.buf_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
     nf.feed_sync({
       "r",
@@ -107,18 +107,18 @@ NvimTree_1 [-]                 /tmp/nvt_func/data/f3                            
       "<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1")
-    na.buf_exists("/tmp/nvt_func/data/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1"))
+    na.buf_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
-    na.path_exists("file", "/tmp/nvt_func/data/f2")
-    na.not_buf_exists("/tmp/nvt_func/data/f2")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f2"))
+    na.not_buf_exists(nf.resolve("/tmp/nvt_func/data/f2"))
 
     na.events_received({})
 
     screen:expect({
       attr_ids = {},
       messages = { {
-        content = { { "[NvimTree] Cannot rename /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f2: file already exists", "WarningMsg" } },
+        content = { { nf.resolve("[NvimTree] Cannot rename /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f2: file already exists"), "WarningMsg" } },
         history = true,
         kind = "echomsg"
       } },
@@ -143,8 +143,8 @@ NvimTree_1 [-]                 f1                                               
       ":NvimTreeFocus<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1")
-    na.buf_exists("/tmp/nvt_func/data/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1"))
+    na.buf_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
     nf.feed_sync({
       "r",
@@ -161,22 +161,22 @@ NvimTree_1 [-]                 f1                                               
       "<CR>",
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d1/d1d2")
-    na.path_exists("file",      "/tmp/nvt_func/data/d1/d1d2/fz")
-    na.buf_exists("/tmp/nvt_func/data/d1/d1d2/fz")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d1/d1d2"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d1/d1d2/fz"))
+    na.buf_exists(nf.resolve("/tmp/nvt_func/data/d1/d1d2/fz"))
 
-    na.not_path_exists("/tmp/nvt_func/data/f1")
-    na.not_buf_exists("/tmp/nvt_func/data/f1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f1"))
+    na.not_buf_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
     na.events_received({
-      { event_type = "WillRenameNode", payload = { old_name = "/tmp/nvt_func/data/f1", new_name = "/tmp/nvt_func/data/d1/d1d2/fz", }, },
-      { event_type = "NodeRenamed",    payload = { old_name = "/tmp/nvt_func/data/f1", new_name = "/tmp/nvt_func/data/d1/d1d2/fz", }, },
+      { event_type = "WillRenameNode", payload = { old_name = nf.resolve("/tmp/nvt_func/data/f1"), new_name = nf.resolve("/tmp/nvt_func/data/d1/d1d2/fz"), }, },
+      { event_type = "NodeRenamed",    payload = { old_name = nf.resolve("/tmp/nvt_func/data/f1"), new_name = nf.resolve("/tmp/nvt_func/data/d1/d1d2/fz"), }, },
     })
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/d1/d1d2/fz" } }, history = true, kind = "echomsg", } },
-      grid = [[
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/d1/d1d2/fz") } }, history = true, kind = "echomsg", } },
+      grid = nf.resolve_grid([[
   data                        │f1                                               |
     d1                      │~                                                |
       d1d2                  │~                                                |
@@ -186,7 +186,7 @@ NvimTree_1 [-]                 f1                                               
      f2                      │~                                                |
 ~                             │~                                                |*16
 NvimTree_1 [-]                 /tmp/nvt_func/data/d1/d1d2/fz                    |
-]],
+]]),
     })
   end)
 
@@ -199,8 +199,8 @@ NvimTree_1 [-]                 /tmp/nvt_func/data/d1/d1d2/fz                    
       ":NvimTreeFocus<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1")
-    na.buf_exists("/tmp/nvt_func/data/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1"))
+    na.buf_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
     nf.feed_sync({
       "r",
@@ -216,8 +216,8 @@ NvimTree_1 [-]                 /tmp/nvt_func/data/d1/d1d2/fz                    
       "<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1")
-    na.buf_exists("/tmp/nvt_func/data/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1"))
+    na.buf_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
     na.events_received({})
 
@@ -262,17 +262,17 @@ NvimTree_1 [-]                 f1                                               
       "<CR>",
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d2/d2d1x")
-    na.not_path_exists("/tmp/nvt_func/data/d2/d2d1")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d2/d2d1x"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d2/d2d1"))
 
     na.events_received({
-      { event_type = "WillRenameNode", payload = { old_name = "/tmp/nvt_func/data/d2/d2d1", new_name = "/tmp/nvt_func/data/d2/d2d1x", }, },
-      { event_type = "NodeRenamed",    payload = { old_name = "/tmp/nvt_func/data/d2/d2d1", new_name = "/tmp/nvt_func/data/d2/d2d1x", }, },
+      { event_type = "WillRenameNode", payload = { old_name = nf.resolve("/tmp/nvt_func/data/d2/d2d1"), new_name = nf.resolve("/tmp/nvt_func/data/d2/d2d1x"), }, },
+      { event_type = "NodeRenamed",    payload = { old_name = nf.resolve("/tmp/nvt_func/data/d2/d2d1"), new_name = nf.resolve("/tmp/nvt_func/data/d2/d2d1x"), }, },
     })
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d2/d2d1 -> /tmp/nvt_func/data/d2/d2d1x" } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d2/d2d1 -> /tmp/nvt_func/data/d2/d2d1x") } }, history = true, kind = "echomsg" }, },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -293,7 +293,7 @@ NvimTree_1 [-]                 [No Name]                                        
       "r",
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data"))
 
     na.events_received({})
 
@@ -336,12 +336,12 @@ NvimTree_1 [-]                 [No Name]                                        
       },
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/d1/d1f1.ext")
-    na.path_exists("file", "/tmp/nvt_func/data/d1/f1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d1/d1f1.ext"))
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d1/f1"))
 
     na.events_received({
-      { event_type = "WillRenameNode", payload = { old_name = "/tmp/nvt_func/data/d1/d1f1.ext", new_name = "/tmp/nvt_func/data/d1/f1", }, },
-      { event_type = "NodeRenamed",    payload = { old_name = "/tmp/nvt_func/data/d1/d1f1.ext", new_name = "/tmp/nvt_func/data/d1/f1", }, },
+      { event_type = "WillRenameNode", payload = { old_name = nf.resolve("/tmp/nvt_func/data/d1/d1f1.ext"), new_name = nf.resolve("/tmp/nvt_func/data/d1/f1"), }, },
+      { event_type = "NodeRenamed",    payload = { old_name = nf.resolve("/tmp/nvt_func/data/d1/d1f1.ext"), new_name = nf.resolve("/tmp/nvt_func/data/d1/f1"), }, },
     })
   end)
 end)
@@ -366,17 +366,17 @@ t.describe("fs.rename_basename", function()
       "<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/d1/d1f1x.ext")
-    na.not_path_exists("/tmp/nvt_func/data/d1/d1f1.ext")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d1/d1f1x.ext"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d1/d1f1.ext"))
 
     na.events_received({
-      { event_type = "WillRenameNode", payload = { old_name = "/tmp/nvt_func/data/d1/d1f1.ext", new_name = "/tmp/nvt_func/data/d1/d1f1x.ext", }, },
-      { event_type = "NodeRenamed",    payload = { old_name = "/tmp/nvt_func/data/d1/d1f1.ext", new_name = "/tmp/nvt_func/data/d1/d1f1x.ext", }, },
+      { event_type = "WillRenameNode", payload = { old_name = nf.resolve("/tmp/nvt_func/data/d1/d1f1.ext"), new_name = nf.resolve("/tmp/nvt_func/data/d1/d1f1x.ext"), }, },
+      { event_type = "NodeRenamed",    payload = { old_name = nf.resolve("/tmp/nvt_func/data/d1/d1f1.ext"), new_name = nf.resolve("/tmp/nvt_func/data/d1/d1f1x.ext"), }, },
     })
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1/d1f1.ext -> /tmp/nvt_func/data/d1/d1f1x.ext" } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1/d1f1.ext -> /tmp/nvt_func/data/d1/d1f1x.ext") } }, history = true, kind = "echomsg" }, },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -404,7 +404,7 @@ t.describe("fs.rename_full", function()
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/f1" } }, pos = 21, } },
+      cmdline = { { prompt = "Rename to ", content = { { nf.resolve("/tmp/nvt_func/data/f1") } }, pos = #nf.resolve("/tmp/nvt_func/data/f1"), } },
     })
 
     nf.feed_sync({
@@ -412,17 +412,17 @@ t.describe("fs.rename_full", function()
       "<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1x")
-    na.not_path_exists("/tmp/nvt_func/data/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1x"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
     na.events_received({
-      { event_type = "WillRenameNode", payload = { old_name = "/tmp/nvt_func/data/f1", new_name = "/tmp/nvt_func/data/f1x", }, },
-      { event_type = "NodeRenamed",    payload = { old_name = "/tmp/nvt_func/data/f1", new_name = "/tmp/nvt_func/data/f1x", }, },
+      { event_type = "WillRenameNode", payload = { old_name = nf.resolve("/tmp/nvt_func/data/f1"), new_name = nf.resolve("/tmp/nvt_func/data/f1x"), }, },
+      { event_type = "NodeRenamed",    payload = { old_name = nf.resolve("/tmp/nvt_func/data/f1"), new_name = nf.resolve("/tmp/nvt_func/data/f1x"), }, },
     })
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f1x" } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f1x") } }, history = true, kind = "echomsg" }, },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -459,17 +459,17 @@ t.describe("fs.rename_node", function()
       "<CR>",
     })
 
-    na.path_exists("file", "/tmp/nvt_func/data/f1x")
-    na.not_path_exists("/tmp/nvt_func/data/f1")
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/f1x"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f1"))
 
     na.events_received({
-      { event_type = "WillRenameNode", payload = { old_name = "/tmp/nvt_func/data/f1", new_name = "/tmp/nvt_func/data/f1x", }, },
-      { event_type = "NodeRenamed",    payload = { old_name = "/tmp/nvt_func/data/f1", new_name = "/tmp/nvt_func/data/f1x", }, },
+      { event_type = "WillRenameNode", payload = { old_name = nf.resolve("/tmp/nvt_func/data/f1"), new_name = nf.resolve("/tmp/nvt_func/data/f1x"), }, },
+      { event_type = "NodeRenamed",    payload = { old_name = nf.resolve("/tmp/nvt_func/data/f1"), new_name = nf.resolve("/tmp/nvt_func/data/f1x"), }, },
     })
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f1x" } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f1 -> /tmp/nvt_func/data/f1x") } }, history = true, kind = "echomsg" }, },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |
@@ -496,7 +496,7 @@ t.describe("fs.rename_sub", function()
 
     screen:expect({
       attr_ids = {},
-      cmdline = { { prompt = "Rename to ", content = { { "/tmp/nvt_func/data/d1/" } }, pos = 22, } },
+      cmdline = { { prompt = "Rename to ", content = { { nf.resolve("/tmp/nvt_func/data/d1/") } }, pos = #nf.resolve("/tmp/nvt_func/data/d1/"), } },
     })
 
     nf.feed_sync({
@@ -504,17 +504,17 @@ t.describe("fs.rename_sub", function()
       "<CR>",
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/d1/d1f1.ext")
-    na.path_exists("file", "/tmp/nvt_func/data/d1/x")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d1/d1f1.ext"))
+    na.path_exists("file", nf.resolve("/tmp/nvt_func/data/d1/x"))
 
     na.events_received({
-      { event_type = "WillRenameNode", payload = { old_name = "/tmp/nvt_func/data/d1/d1f1.ext", new_name = "/tmp/nvt_func/data/d1/x", }, },
-      { event_type = "NodeRenamed",    payload = { old_name = "/tmp/nvt_func/data/d1/d1f1.ext", new_name = "/tmp/nvt_func/data/d1/x", }, },
+      { event_type = "WillRenameNode", payload = { old_name = nf.resolve("/tmp/nvt_func/data/d1/d1f1.ext"), new_name = nf.resolve("/tmp/nvt_func/data/d1/x"), }, },
+      { event_type = "NodeRenamed",    payload = { old_name = nf.resolve("/tmp/nvt_func/data/d1/d1f1.ext"), new_name = nf.resolve("/tmp/nvt_func/data/d1/x"), }, },
     })
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d1/d1f1.ext -> /tmp/nvt_func/data/d1/x" } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1/d1f1.ext -> /tmp/nvt_func/data/d1/x") } }, history = true, kind = "echomsg" }, },
       grid = [[
   data                        │                                                 |
     d1                      │~                                                |

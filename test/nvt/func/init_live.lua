@@ -16,6 +16,9 @@ end
 ---messages:
 --- only if messages exist
 --- rendered as a table suitable for Screen:expect messages
+---paths:
+--- resolved test root e.g. /private/tmp/nvt_func is written as /tmp/nvt_func
+--- wrapped in nf.resolve or nf.resolve_grid when present
 local function live_dump()
   local dump_path = "/tmp/nvt_live_dump.txt"
 
@@ -49,11 +52,17 @@ local function live_dump()
 
     local grid = cap_grid()
 
+    local has_root = false
+    for i, line in ipairs(grid) do
+      grid[i] = nu.unresolve_grid(line)
+      has_root = has_root or grid[i]:find(nu.root_expected, 1, true) ~= nil
+    end
+
     local ret = {}
     local n = 0
 
     table.insert(ret, "attr_ids = {},")
-    table.insert(ret, "grid = [[")
+    table.insert(ret, has_root and "grid = nf.resolve_grid([[" or "grid = [[")
 
     for i = 1, #grid + 1 do
       if grid[i - 1] == grid[i] then
@@ -68,7 +77,7 @@ local function live_dump()
       end
     end
 
-    table.insert(ret, "]],")
+    table.insert(ret, has_root and "]])," or "]],")
 
     return ret
   end
@@ -86,7 +95,9 @@ local function live_dump()
     table.insert(rendered, "messages = {")
 
     for m in string.gmatch(out, "[^\n]+") do
-      table.insert(rendered, string.format('{ content = { { "%s" } }, history = true, kind = "echomsg", },', m))
+      m = nu.unresolve(m)
+      local content = string.format(m:find(nu.root_expected, 1, true) and 'nf.resolve("%s")' or '"%s"', m)
+      table.insert(rendered, string.format("{ content = { { %s } }, history = true, kind = \"echomsg\", },", content))
     end
 
     table.insert(rendered, "},")
