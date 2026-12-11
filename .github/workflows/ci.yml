@@ -50,17 +50,21 @@ jobs:
 
     strategy:
       matrix:
-        nvim_version: [ stable, nightly ]
+        nvim_version: [ 0.12.7, stable, nightly ]
         luals_version: [ 3.15.0 ]
         emmyluacodestyle_version: [ 1.6.0 ]
-
-    env:
-      VIMRUNTIME: /home/runner/nvim-${{ matrix.nvim_version }}/share/nvim/runtime
-      DIR_NVIM_SRC: /home/runner/src/neovim-${{ matrix.nvim_version }}
+        include:
+          - nvim_version: "0.12.7"
+            nvim_tgz_prefix: "v"
 
     steps:
       - name: checkout
         uses: actions/checkout@v7
+
+      - name: set environment variables
+        run: |
+          echo "VIMRUNTIME=${HOME}/nvim-${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
+          echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
 
       - name: install nvim ${{ matrix.nvim_version }}
         uses: rhysd/action-setup-vim@v1
@@ -83,7 +87,7 @@ jobs:
       - name: build Nvim from source
         run: |
           mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
+          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_tgz_prefix }}${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
           cd "${DIR_NVIM_SRC}"
           make doc
 
@@ -99,9 +103,9 @@ jobs:
 
       - run: make format-check
 
-      # TODO #3410 reinstate
-      # - run: make help-check
-      #   if: ${{ matrix.nvim_version == 'stable' }}
+      # TODO #3410 reinstate stable
+      - run: make help-check
+        if: ${{ matrix.nvim_version == '0.12.7' }}
 
   functionaltest:
     runs-on: ${{ matrix.os }}
