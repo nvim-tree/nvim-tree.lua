@@ -113,7 +113,7 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
-        nvim_version: [ 0.12.7 ]
+        nvim_version: [ 0.12.7, stable, nightly ]
         # TODO #3410 reinstate
         # nvim_version: [ stable, nightly ]
 
@@ -126,10 +126,13 @@ jobs:
           echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
 
       - name: build Nvim from source
-        # TODO #3410 remove v prefix
         run: |
+          # v is present in version tag names but not inside the archive
+          if [ "$(echo ${{ matrix.nvim_version }} | cut -b 1)" = "0" ]; then
+            TGZ_PREFIX="v"
+          fi
           mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/refs/tags/v${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
+          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${TGZ_PREFIX}${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
           cd "${DIR_NVIM_SRC}"
           make CMAKE_BUILD_TYPE=Release
 
