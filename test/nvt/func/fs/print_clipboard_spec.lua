@@ -57,10 +57,10 @@ t.describe("fs.print_clipboard", function()
     screen:expect({
       attr_ids = {},
       messages = {
-        { content = { { "[NvimTree] /tmp/nvt_func/data/d1/d1f1 copied to clipboard." } }, history = true, kind = "echomsg" },
-        { content = { { "[NvimTree] /tmp/nvt_func/data/d1/d1f2 cut to clipboard." } },    history = true, kind = "echomsg" },
-        { content = { { "[NvimTree] /tmp/nvt_func/data/d2 copied to clipboard." } },      history = true, kind = "echomsg" },
-        { content = { { "[NvimTree] /tmp/nvt_func/data/d3 cut to clipboard." } },         history = true, kind = "echomsg" },
+        { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1/d1f1 copied to clipboard.") } }, history = true, kind = "echomsg" },
+        { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d1/d1f2 cut to clipboard.") } },    history = true, kind = "echomsg" },
+        { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d2 copied to clipboard.") } },      history = true, kind = "echomsg" },
+        { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d3 cut to clipboard.") } },         history = true, kind = "echomsg" },
       },
     })
 
@@ -73,14 +73,14 @@ t.describe("fs.print_clipboard", function()
       messages = { {
         history = true,
         kind = "echomsg",
-        content = { { [[[NvimTree]
+        content = { { nf.resolve([[[NvimTree]
 Cut
  * /tmp/nvt_func/data/d1/d1f2
  * /tmp/nvt_func/data/d3
 Copy
  * /tmp/nvt_func/data/d1/d1f1
  * /tmp/nvt_func/data/d2
-]], } },
+]]), } },
       } },
     })
   end)
