@@ -1,5 +1,4 @@
 local t = require("test.testutil")
-local n = require("test.functional.testnvim")()
 local nf = require("test.nvt.func.fixtures")
 local na = require("test.nvt.func.asserts")
 
@@ -55,9 +54,9 @@ t.describe("fs.remove", function()
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d 2/d 2 f 1 was properly removed." } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d 2/d 2 f 1 was properly removed.") } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │^f 1                                              |
+  data                        │^f 1                                              |
     d 1                     │~                                                |
     d 2                     │~                                                |
     d 2 link ➛ d 2          │~                                                |
@@ -69,26 +68,24 @@ NvimTree_1 [-]                 f 1                                              
       ]],
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/d 2/d 2 f 1")
-    na.not_buf_exists("/tmp/nvt_func/data/d 2/d 2 f 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"))
+    na.not_buf_exists(nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"))
 
     na.events_received({
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/d 2/d 2 f 1", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/d 2/d 2 f 1", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"), }, },
     })
   end)
 
 
   t.it("single file actions.remove_file.close_window = false", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        actions = {
-          remove_file = {
-            close_window = false,
-          },
+    nf.nvt_setup({
+      actions = {
+        remove_file = {
+          close_window = false,
         },
-      })
-    end)
+      },
+    })
 
     nf.feed_sync({
       ":NvimTreeOpen<CR>",
@@ -114,9 +111,9 @@ NvimTree_1 [-]                 f 1                                              
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d 2/d 2 f 1 was properly removed." } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d 2/d 2 f 1 was properly removed.") } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │f 1                     │^f 1                     |
+  data                        │f 1                     │^f 1                     |
     d 1                     │~                       │~                       |
     d 2                     │~                       │~                       |
     d 2 link ➛ d 2          │~                       │~                       |
@@ -128,26 +125,24 @@ NvimTree_1 [-]                 f 1                      f 1                     
       ]],
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/d 2/d 2 f 1")
-    na.not_buf_exists("/tmp/nvt_func/data/d 2/d 2 f 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"))
+    na.not_buf_exists(nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"))
 
     na.events_received({
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/d 2/d 2 f 1", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/d 2/d 2 f 1", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"), }, },
     })
   end)
 
 
   t.it("single file view.float.enable = true single window", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        view = {
-          float = {
-            enable = true,
-          },
+    nf.nvt_setup({
+      view = {
+        float = {
+          enable = true,
         },
-      })
-    end)
+      },
+    })
 
     nf.feed_sync({
       ":e d 1/d 1 d 1/d 1 d 1 f 1<CR>",
@@ -168,33 +163,31 @@ NvimTree_1 [-]                 f 1                      f 1                     
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f 1 was properly removed." } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f 1 was properly removed.") } }, history = true, kind = "echomsg" }, },
       grid = [[
 ^d 1 d 1 f 1                                                                     |
 ~                                                                               |*23
       ]],
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/f 1")
-    na.not_buf_exists("/tmp/nvt_func/data/f 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f 1"))
+    na.not_buf_exists(nf.resolve("/tmp/nvt_func/data/f 1"))
 
     na.events_received({
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/f 1", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/f 1", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
     })
   end)
 
 
   t.it("single file view.float.enable = true multiple windows", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        view = {
-          float = {
-            enable = true,
-          },
+    nf.nvt_setup({
+      view = {
+        float = {
+          enable = true,
         },
-      })
-    end)
+      },
+    })
 
     nf.feed_sync({
       ":e d 1/d 1 d 1/d 1 d 1 f 1<CR>",
@@ -216,34 +209,32 @@ NvimTree_1 [-]                 f 1                      f 1                     
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f 1 was properly removed." } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f 1 was properly removed.") } }, history = true, kind = "echomsg" }, },
       grid = [[
 ^d 1 d 1 f 1                                                                     |
 ~                                                                               |*23
       ]],
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/f 1")
-    na.not_buf_exists("/tmp/nvt_func/data/f 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f 1"))
+    na.not_buf_exists(nf.resolve("/tmp/nvt_func/data/f 1"))
 
     na.events_received({
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/f 1", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/f 1", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
     })
   end)
 
 
   t.it("single file view.float.quit_on_focus_loss = false", function()
-    n.exec_lua(function()
-      require("nvim-tree").setup({
-        view = {
-          float = {
-            enable = true,
-            quit_on_focus_loss = false,
-          },
+    nf.nvt_setup({
+      view = {
+        float = {
+          enable = true,
+          quit_on_focus_loss = false,
         },
-      })
-    end)
+      },
+    })
 
     nf.feed_sync({
       ":e f 1<CR>",
@@ -263,10 +254,10 @@ NvimTree_1 [-]                 f 1                      f 1                     
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f 1 was properly removed." } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f 1 was properly removed.") } }, history = true, kind = "echomsg" }, },
       grid = [[
  ╭──────────────────────────────╮                                               |
-~│  /tmp/nvt_func/data/..       │                                               |
+~│  data                        │                                               |
 ~│    d 1                     │                                               |
 ~│    d 2                     │                                               |
 ~│    d 2 link ➛ d 2          │                                               |
@@ -277,12 +268,12 @@ NvimTree_1 [-]                 f 1                      f 1                     
       ]],
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/f 1")
-    na.not_buf_exists("/tmp/nvt_func/data/f 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f 1"))
+    na.not_buf_exists(nf.resolve("/tmp/nvt_func/data/f 1"))
 
     na.events_received({
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/f 1", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/f 1", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
     })
   end)
 
@@ -307,9 +298,9 @@ NvimTree_1 [-]                 f 1                      f 1                     
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d 2 was properly removed." } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d 2 was properly removed.") } }, history = true, kind = "echomsg" }, },
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d 1                     │~                                                |
       d 1 d 1               │~                                                |
          d 1 d 1 f 1         │~                                                |
@@ -325,10 +316,10 @@ NvimTree_1 [-]                 [No Name]                                        
     ]],
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/d 2")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 2"))
 
     na.events_received({
-      { event_type = "FolderRemoved", payload = { folder_name = "/tmp/nvt_func/data/d 2", }, },
+      { event_type = "FolderRemoved", payload = { folder_name = nf.resolve("/tmp/nvt_func/data/d 2"), }, },
     })
   end)
 
@@ -353,9 +344,9 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/d 1 was properly removed." } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/d 1 was properly removed.") } }, history = true, kind = "echomsg" }, },
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d 2                     │~                                                |
        d 2 f 1               │~                                                |
     d 2 link ➛ d 2          │~                                                |
@@ -369,16 +360,16 @@ NvimTree_1 [-]                 [No Name]                                        
     ]],
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/d 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 1"))
 
-    na.not_path_exists("/tmp/nvt_func/data/d 1/d 1 d 1")
-    na.not_path_exists("/tmp/nvt_func/data/d 1/d 1 d 1/d 1 d 1 f 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 1/d 1 d 1"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 1/d 1 d 1/d 1 d 1 f 1"))
 
-    na.not_path_exists("/tmp/nvt_func/data/d 1/d 1 d 2")
-    na.not_path_exists("/tmp/nvt_func/data/d 1/d 1 d 2/d 1 d 2 f 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 1/d 1 d 2"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 1/d 1 d 2/d 1 d 2 f 1"))
 
     na.events_received({
-      { event_type = "FolderRemoved", payload = { folder_name = "/tmp/nvt_func/data/d 1", }, },
+      { event_type = "FolderRemoved", payload = { folder_name = nf.resolve("/tmp/nvt_func/data/d 1"), }, },
     })
   end)
 
@@ -404,9 +395,9 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] /tmp/nvt_func/data/f 1 link was properly removed." } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] /tmp/nvt_func/data/f 1 link was properly removed.") } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │f 1                                              |
+  data                        │f 1                                              |
     d 1                     │~                                                |
     d 2                     │~                                                |
     d 2 link ➛ d 2          │~                                                |
@@ -417,12 +408,12 @@ NvimTree_1 [-]                 f 1                                              
       ]],
     })
 
-    na.not_path_exists("/tmp/nvt_func/data/f 1 link")
-    na.buf_exists("/tmp/nvt_func/data/f 1") -- buffer is f 1, not f 1 link
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f 1 link"))
+    na.buf_exists(nf.resolve("/tmp/nvt_func/data/f 1")) -- buffer is f 1, not f 1 link
 
     na.events_received({
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/f 1 link", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/f 1 link", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1 link"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1 link"), }, },
     })
   end)
 
@@ -452,7 +443,7 @@ NvimTree_1 [-]                 f 1                                              
       attr_ids = {},
       messages = { { content = { { "[NvimTree] 4 nodes properly removed." } }, history = true, kind = "echomsg" }, },
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d 1                     │~                                                |
     d 2                     │~                                                |
   ^   f 1 link ➛ f 1          │~                                                |
@@ -462,25 +453,25 @@ NvimTree_1 [-]                 [No Name]                                        
     })
 
     na.events_received_unordered({
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/d 2/d 2 f 1", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/d 2/d 2 f 1", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"), }, },
 
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/d 2 link", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/d 2 link", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/d 2 link"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/d 2 link"), }, },
 
-      { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/f 1", }, },
-      { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/f 1", }, },
+      { event_type = "WillRemoveFile", payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
+      { event_type = "FileRemoved",    payload = { fname = nf.resolve("/tmp/nvt_func/data/f 1"), }, },
 
-      { event_type = "FolderRemoved",  payload = { folder_name = "/tmp/nvt_func/data/d 3", }, },
+      { event_type = "FolderRemoved",  payload = { folder_name = nf.resolve("/tmp/nvt_func/data/d 3"), }, },
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d 2")
-    na.path_exists("link",      "/tmp/nvt_func/data/f 1 link")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d 2"))
+    na.path_exists("link",      nf.resolve("/tmp/nvt_func/data/f 1 link"))
 
-    na.not_path_exists("/tmp/nvt_func/data/d 2/d 2 f 1")
-    na.not_path_exists("/tmp/nvt_func/data/d 2 link")
-    na.not_path_exists("/tmp/nvt_func/data/d 3")
-    na.not_path_exists("/tmp/nvt_func/data/f 1")
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 2 link"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/d 3"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/f 1"))
   end)
 
 
@@ -494,7 +485,7 @@ NvimTree_1 [-]                 [No Name]                                        
     screen:expect({
       attr_ids = {},
       grid = [[
-  ^/tmp/nvt_func/data/..       │                                                 |
+  ^data                        │                                                 |
     d 1                     │~                                                |
       d 1 d 1               │~                                                |
          d 1 d 1 f 1         │~                                                |
@@ -513,20 +504,20 @@ NvimTree_1 [-]                 [No Name]                                        
       ]],
     })
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d 1")
-    na.path_exists("directory", "/tmp/nvt_func/data/d 1/d 1 d 1")
-    na.path_exists("file",      "/tmp/nvt_func/data/d 1/d 1 d 1/d 1 d 1 f 1")
-    na.path_exists("directory", "/tmp/nvt_func/data/d 1/d 1 d 2")
-    na.path_exists("file",      "/tmp/nvt_func/data/d 1/d 1 d 2/d 1 d 2 f 1")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d 1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d 1/d 1 d 1"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d 1/d 1 d 1/d 1 d 1 f 1"))
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d 1/d 1 d 2"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d 1/d 1 d 2/d 1 d 2 f 1"))
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d 2")
-    na.path_exists("file",      "/tmp/nvt_func/data/d 2/d 2 f 1")
-    na.path_exists("link",      "/tmp/nvt_func/data/d 2 link")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d 2"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d 2/d 2 f 1"))
+    na.path_exists("link",      nf.resolve("/tmp/nvt_func/data/d 2 link"))
 
-    na.path_exists("directory", "/tmp/nvt_func/data/d 3")
-    na.path_exists("file",      "/tmp/nvt_func/data/d 3/d 3 f 1")
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/d 3"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/d 3/d 3 f 1"))
 
-    na.path_exists("file",      "/tmp/nvt_func/data/f 1")
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/f 1"))
 
     na.events_received({})
   end)

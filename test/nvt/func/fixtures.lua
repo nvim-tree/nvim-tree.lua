@@ -14,6 +14,7 @@ _G.NVT_FUNCTEST_CLIPBOARD_LINES = {}
 ---@alias test.nvt.func.fixtures.HiDefs table<string, vim.api.keyset.highlight>
 
 local M = {
+
   --- Minimal default screen options for create_session, for considerable performance optimisation
   --- Override as needed via test.functional.ui.screen.Opts.screen_opts
   --- @type test.functional.ui.screen.Opts
@@ -27,11 +28,11 @@ local M = {
 
 ---@class (exact) test.nvt.func.fixtures.create_session.Opts
 ---@field data? string relative path of data directory to copy for test instance cwd
----@field config? nvim_tree.config passed to nvim-tree.setup
+---@field config? nvim_tree.config passed to nvim-tree.setup, deep extends nu.default_config
 ---@field width? integer default 80
 ---@field height? integer default 24
 ---@field hi_defs? test.nvt.func.fixtures.HiDefs additional highlight groups to create and add to attr_ids
----@field screen_opts? test.functional.ui.screen.Opts overrides M.default_screen_opts
+---@field screen_opts? test.functional.ui.screen.Opts deep extends M.default_screen_opts
 
 ---Create a new neovim functest session with
 ---- nvim-tree.lua package added
@@ -44,6 +45,7 @@ local M = {
 ---@return test.functional.ui.screen
 function M.create_session(opts)
   opts = opts or {}
+  local config = vim.tbl_deep_extend("force", nu.default_config, opts.config or {})
   opts.width = opts.width or 80
   opts.height = opts.height or 24
   local screen_opts = vim.tbl_deep_extend("force", M.default_screen_opts, opts.screen_opts or {})
@@ -53,6 +55,8 @@ function M.create_session(opts)
     args = {
       "--cmd", "set packpath^=" .. nu.env("NVT_FUNC_PACKPATH"),
       "--cmd", "packadd nvim-tree.lua",
+      "--cmd", "set messagesopt=wait:10,history:500",
+      "--cmd", "set cmdheight=0",
     }
   })
   local screen = Screen.new(opts.width, opts.height, screen_opts)
@@ -71,7 +75,7 @@ function M.create_session(opts)
     vim.api.nvim_set_current_dir(cwd)
 
     -- setup nvim-tree with requested config
-    require("nvim-tree").setup(opts.config)
+    require("nvim-tree").setup(config)
   end, _G._nvim_test_id)
 
   -- create attr_ids for all nvim-tree test highlight groups
@@ -81,6 +85,15 @@ function M.create_session(opts)
   M.use_dummy_clipboard()
 
   return screen
+end
+
+---After create_session, execute nvim_tree.setup again, with different config
+---@param config? nvim_tree.config passed to nvim-tree.setup, deep extends nu.default_config
+function M.nvt_setup(config)
+  local c = vim.tbl_deep_extend("force", nu.default_config, config or {})
+  n.exec_lua(function()
+    require("nvim-tree").setup(c)
+  end)
 end
 
 ---@class (exact) test.nvt.func.fixtures.Event
@@ -163,7 +176,58 @@ function M.feed_sync(inputs)
     n.feed(v)
 
     -- defer until complete
-    n.poke_eventloop()
+    M.poke_eventloop(v)
+  end
+end
+
+local root_expected_pattern = vim.pesc(nu.root_expected)
+local root_expected_grid_pattern = root_expected_pattern .. "(%S*)( *)"
+local root_repl = nu.root:gsub("%%", "%%%%")
+
+---Replace nu.root_expected /tmp/nvt_func with the resolved nu.root, for expected paths
+---@param str string
+---@return string
+function M.resolve(str)
+  if nu.root == nu.root_expected then
+    return str
+  end
+  return (str:gsub(root_expected_pattern, root_repl))
+end
+
+---As per resolve, for screen grids: the padding following each path is reduced to keep the line width
+---@param grid string
+---@return string
+function M.resolve_grid(grid)
+  if nu.root == nu.root_expected then
+    return grid
+  end
+  return (grid:gsub(root_expected_grid_pattern, function(rest, pad)
+    return nu.root .. rest .. pad:sub(nu.root_delta + 1)
+  end))
+end
+
+---Maximum time to wait for an instance's main loop to complete, generous for slower environments
+M.poke_eventloop_timeout_ms = 5000
+
+---poke_eventloop that fails instead of waiting forever when the instance is blocked e.g. by a hit-enter prompt raised from a scheduled callback
+---On timeout <Esc> is sent via the api-fast nvim_input, which is processed even when blocked, until poke_eventloop returns
+---@param what? string input that was fed, for the error message
+function M.poke_eventloop(what)
+  local timed_out = false
+  local timer = assert(vim.uv.new_timer())
+  timer:start(M.poke_eventloop_timeout_ms, 1000, function()
+    timed_out = true
+    n.get_session():notify("nvim_input", "<Esc>")
+  end)
+
+  n.poke_eventloop()
+
+  timer:stop()
+  timer:close()
+
+  if timed_out then
+    error(string.format("instance blocked for more than %dms after %s, check for hit-enter or other prompts",
+      M.poke_eventloop_timeout_ms, vim.inspect(what or "poke_eventloop")), 2)
   end
 end
 
