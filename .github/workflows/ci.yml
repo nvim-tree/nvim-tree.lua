@@ -50,7 +50,7 @@ jobs:
 
     strategy:
       matrix:
-        nvim_version: [ stable, nightly ]
+        nvim_version: [ 0.12.7, stable, nightly ]
         luals_version: [ 3.15.0 ]
         emmyluacodestyle_version: [ 1.6.0 ]
 
@@ -82,8 +82,12 @@ jobs:
 
       - name: build Nvim from source
         run: |
+          # v is present in version tag names but not inside the archive
+          if [ "$(echo ${{ matrix.nvim_version }} | cut -b 1)" = "0" ]; then
+            TGZ_PREFIX="v"
+          fi
           mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
+          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${TGZ_PREFIX}${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
           cd "${DIR_NVIM_SRC}"
           make doc
 
@@ -99,9 +103,9 @@ jobs:
 
       - run: make format-check
 
-      # TODO #3410 reinstate
-      # - run: make help-check
-      #   if: ${{ matrix.nvim_version == 'stable' }}
+      # TODO #3410 run on stable
+      - run: make help-check
+        if: ${{ matrix.nvim_version == '0.12.7' }}
 
   functionaltest:
     runs-on: ${{ matrix.os }}
@@ -114,8 +118,6 @@ jobs:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ 0.12.7, stable, nightly ]
-        # TODO #3410 reinstate
-        # nvim_version: [ stable, nightly ]
 
     steps:
       - name: checkout
