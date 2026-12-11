@@ -40,7 +40,7 @@ markdown-toc -i test/nvt/func/README.md
 - Plan your test (see [Generating Test Data](#generating-test-data))
   - Run the live environment with `-l` e.g. `scripts/functionaltest.sh -l test/nvt/func/fs/paste_data`
   - Execute test actions, note them as `nf.feed_sync` data
-  - Dump the expected screen state with `<leader>u` for use as `screen:expect` `grid`
+  - Dump the expected screen state with `<leader>u` for use as `screen:expect` `grid` and `messages`
 - Build your test
   - Pass your data directory to `nf.create_session` in `before_each`
   - Pass any nvim-tree config to `nf.create_session`
@@ -62,7 +62,7 @@ Test instances have:
 - `$NVIM_TEST=1`
 - `_G._nvim_test_id` set to individual test id `TXX`
 
-Nvim sources are required by lua-language-server for test source (see [Execution](#execution)) one of:
+Nvim sources must be provided at one of these locations, [Execution](#execution) will prompt you with instructions. lua-language-server will add it as a workpsace library.
 
 - `$DIR_NVIM_SRC/test`
 - `/tmp/src/neovim-stable/test`
@@ -77,6 +77,12 @@ nvim-tree specific plumbing and helpers have been added:
 Test instances always execute under the hardcoded `/tmp/nvt_func` directory, so that assertions match that root folder. This directory is removed after test execution.
 
 If a test data directory is passed to `test.nvt.func.fixtures` `create_session`, it will be copied to `/tmp/nvt_func/data` and the test instance will execute in that directory.
+
+`/tmp` may be a symlink e.g. `/private/tmp` on macOS, in which case the instance sees the resolved path `test.nvt.func.util` `root`. Expected paths should be written as `/tmp/nvt_func/...` and wrapped:
+
+- `nf.resolve("/tmp/nvt_func/data/f1")` for strings: messages, events, cmdline, clipboard etc.
+- `#nf.resolve("/tmp/nvt_func/data/f1")` for a cmdline `pos` at the end of a path
+- `nf.resolve_grid([[...]])` for the rare `grid` containing a path e.g. a buffer name in a statusline, which also adjusts the padding following the path
 
 The `nvim-tree.lua` source directory is temporarily linked as `src/nvt/pack/dist/opt/nvim-tree.lua` under the Nvim source.
 
@@ -112,17 +118,19 @@ If a `data` directory is given, it will be recursively copied to cwd `/tmp/nvt_f
 
 Test's `data` directory will be used if present.
 
-- `<Leader>u` to dump the entire screen to `/tmp/nvt_func/dump.txt` and open it
+- `<Leader>u` to dump the entire screen to `/tmp/nvt_live_dump.txt` and open it
 - `<Leader>r` to resize the screen to 80 x 24, to match tests
 - `<Leader>o` to execute `api.tree.open()`
 
 ## Text Only: `attr_ids = {}`
 
 1. Perform the actions to be tested
-2. Dump the screen `<Leader>u` to `/tmp/nvt_func/dump.txt`
+2. Dump the screen `<Leader>u` to `/tmp/nvt_live_dump.txt`
 3. Add the dump to `screen:expect` `grid`, with `attr_ids = {}`
 
 The dump will have `|` appended to each line, with a caret `^` at the cursor position.
+
+Paths under the resolved test root e.g. `/private/tmp/nvt_func` are written as `/tmp/nvt_func` and wrapped in `nf.resolve` / `nf.resolve_grid`, see [Directories](#directories).
 
 ## Text And Highlight
 
@@ -176,19 +184,18 @@ Contents are inserted directly into a text block `grid` e.g.
     screen:expect({
       attr_ids = {},
       grid = [[
-  /tmp/nvt_func/data/..       │                                                 |
+  data                        │                                                 |
     d1                      │~                                                |
     d2                      │~                                                |
   ^   f1                      │~                                                |
      f2                      │~                                                |
-~                             │~                                                |*17
+~                             │~                                                |*18
 NvimTree_1 [-]                 [No Name]                                        |
-[NvimTree] /tmp/nvt_func/data/f1 added to clipboard.                            |
     ]],
     })
 ```
 
-Note the 17 repeated lines suffixed with `*17` which is optional; the entire screen may be inserted.
+Note the 18 repeated lines suffixed with `*18` which is optional; the entire screen may be inserted.
 
 #### Higlighted
 
@@ -207,14 +214,13 @@ Highlighted asserting:
 ```lua
 Snapshot:
 screen:expect([[
-  {NvimTreeSignColumn:  }{NvimTreeRootFolder:/tmp/nvt_func/data/..}{NvimTreeNormal:       }{NvimTreeWinSeparator:│}                                                 |
+  {NvimTreeSignColumn:  }{NvimTreeRootFolder:data}{NvimTreeNormal:                        }{NvimTreeWinSeparator:│}                                                 |
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed: }{NvimTreeClosedFolderIcon:}{NvimTreeNormal: }{NvimTreeFolderName:d1}{NvimTreeNormal:                      }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed: }{NvimTreeClosedFolderIcon:}{NvimTreeNormal: }{NvimTreeFolderName:d2}{NvimTreeNormal:                      }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosedCL:^  }{NvimTreeFileIconCL:}{NvimTreeNormalCL: }{NvimTreeCopiedHLCL:f1}{NvimTreeNormalCL:                      }{NvimTreeWinSeparator:│}{1:~                                                }|
   {NvimTreeSignColumn:  }{NvimTreeFolderArrowClosed:  }{NvimTreeFileIcon:}{NvimTreeNormal: f2                      }{NvimTreeWinSeparator:│}{1:~                                                }|
-  {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*17
+  {NvimTreeEndOfBuffer:~                             }{NvimTreeWinSeparator:│}{1:~                                                }|*18
   {NvimTreeStatusLine:NvimTree_1 [-]                 }{2:[No Name]                                        }|
-  [NvimTree] /tmp/nvt_func/data/f1 added to clipboard.                            |
 ]])
 ```
 
@@ -227,13 +233,15 @@ screen = nf.create_session({}, nil, nil, { ext_cmdline = true })
 ---
 screen:expect({
   attr_ids = {},
-  cmdline = { { prompt = "Create ", content = { { "/tmp/nvt_func/data/" } }, pos = 19, } },
+  cmdline = { { prompt = "Create ", content = { { nf.resolve("/tmp/nvt_func/data/") } }, pos = #nf.resolve("/tmp/nvt_func/data/"), } },
 })
 ```
 
 ## Messages
 
-Messages may be usually be asserted simply via `Screen:expect` `grid`
+Test instances use `cmdheight=0`, so messages are not shown in the `grid`. Use `ext_messages` when messages need to be asserted.
+
+TODO mention live dump and ensure that messages are explained in all places
 
 In the case of complex or multiline messages, `test.functional.ui.screen.Opts` `ext_messages` may be used to capture messages for finer grained assertion. This will:
 

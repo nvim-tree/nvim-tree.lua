@@ -31,11 +31,11 @@ t.describe("fs.copy.absolute_path", function()
       "gy",
     })
 
-    t.eq("/tmp/nvt_func/data/f1", n.fn.getreg("+"))
+    t.eq(nf.resolve("/tmp/nvt_func/data/f1"), n.fn.getreg("+"))
 
     screen:expect({
       attr_ids = {},
-      messages = { { content = { { "[NvimTree] Copied /tmp/nvt_func/data/f1 to system clipboard!" } }, history = true, kind = "echomsg" }, },
+      messages = { { content = { { nf.resolve("[NvimTree] Copied /tmp/nvt_func/data/f1 to system clipboard!") } }, history = true, kind = "echomsg" }, },
     })
   end)
 
@@ -55,11 +55,11 @@ t.describe("fs.copy.absolute_path", function()
       "gy",
     })
 
-    t.eq([[
+    t.eq(nf.resolve([[
 /tmp/nvt_func/data/d1/d1f1
 /tmp/nvt_func/data/d2/
 /tmp/nvt_func/data/d3/
-/tmp/nvt_func/data/f1]], n.fn.getreg("+"))
+/tmp/nvt_func/data/f1]]), n.fn.getreg("+"))
 
     screen:expect({
       attr_ids = {},

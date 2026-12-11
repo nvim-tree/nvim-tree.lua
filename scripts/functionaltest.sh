@@ -57,12 +57,13 @@ dir_src_linked="${NVT_FUNC_PACKPATH}/pack/dist/opt/nvim-tree.lua"
 # $RC from tests/live, returned after teardown
 rc=0
 
+# print a path relative to $PWD, OS agnostic
+# $1 path
 relpath() {
-	if command -v grealpath > /dev/null 2>&1; then
-		grealpath --relative-to "${PWD}" "${1}"
-	else
-		realpath --relative-to "${PWD}" "${1}"
-	fi
+	case "${1}" in
+		"${PWD}"/*) printf "%s" "${1#"${PWD}"/}" ;;
+		*) printf "%s" "${1}" ;;
+	esac
 }
 
 usage() {
@@ -136,7 +137,7 @@ make_functionaltest() {
 
 	setup
 
-	export TEST_FILE="${dir_src_linked}/${1}"
+	export TEST_FILE="${dir_src_linked}/${rel}"
 
 	# append nvim-tree lua/test to package.path, so that tests themselves may access nvim-tree source
 	export TEST_ARGS="${TEST_ARGS} --lpath=${dir_src_linked}/?.lua --lpath=${dir_src_linked}/lua/?.lua --lpath=${dir_src_linked}/lua/?/init.lua"
@@ -146,8 +147,13 @@ make_functionaltest() {
 	# cmake must be run from nvim source root
 	cd "${DIR_NVIM_SRC}"
 
+	# CMAKE_BUILD_TYPE is only applied when the Nvim build is first configured
+	if [ -f "build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "build/CMakeCache.txt"; then
+		printf "\nNvim build is not Release, tests will be slower. To rebuild as Release: rm -rf %s/build\n\n" "${DIR_NVIM_SRC}" 1>&2
+	fi
+
 	# don't exit on failure, just note it
-	make functionaltest || rc=$?
+	make functionaltest CMAKE_BUILD_TYPE=Release || rc=$?
 
 	teardown
 }
