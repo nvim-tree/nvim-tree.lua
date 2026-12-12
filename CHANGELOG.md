@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.1](https://github.com/nvim-tree/nvim-tree.lua/compare/nvim-tree-v1.20.0...nvim-tree-v1.20.1) (2026-12-12)
+
+
+### Performance Improvements
+
+* **#3383:** retrieve executable status from existing fs_stat.mode rather than a subsequent call to fs_access, file links show correct executable status ([#3399](https://github.com/nvim-tree/nvim-tree.lua/issues/3399)) ([63b7330](https://github.com/nvim-tree/nvim-tree.lua/commit/63b7330372413763319678e97cd8fba525d64994))
+
 ## [1.20.0](https://github.com/nvim-tree/nvim-tree.lua/compare/nvim-tree-v1.19.0...nvim-tree-v1.20.0) (2026-11-27)
 
 
