@@ -986,7 +986,7 @@ highlight group is not, hard linking as follows: >
 ==============================================================================
 Config                                                      *nvim-tree-config*
 
-*nvim_tree.config*
+nvim_tree.config                                            *nvim_tree.config*
     Arguments to pass to |nvim-tree-setup|.
 
     When a value is not present/nil, the default will be used.
@@ -1088,7 +1088,7 @@ Config                                                      *nvim-tree-config*
 ==============================================================================
 Config: sort                                           *nvim-tree-config-sort*
 
-*nvim_tree.config.sort*
+nvim_tree.config.sort                                  *nvim_tree.config.sort*
     Sort files within a directory.
 
     {sorter} presets                            *nvim_tree.config.sort.Sorter*
@@ -1126,7 +1126,7 @@ Config: sort                                           *nvim-tree-config-sort*
 ==============================================================================
 Config: view                                           *nvim-tree-config-view*
 
-*nvim_tree.config.view*
+nvim_tree.config.view                                  *nvim_tree.config.view*
     Configures the dimensions and appearance of the nvim-tree window.
 
     The window is "docked" at the left by default, however may be configured
@@ -1172,7 +1172,7 @@ Config: view                                           *nvim-tree-config-view*
       • {width}?                        (`nvim_tree.config.view.width.spec|nvim_tree.config.view.width`)
                                         (default: `30`)
 
-*nvim_tree.config.view.float*
+nvim_tree.config.view.float                      *nvim_tree.config.view.float*
     Configure floating window behaviour
 
     {open_win_config} is passed to |nvim_open_win()|, default: >lua
@@ -1194,7 +1194,7 @@ Config: view                                           *nvim-tree-config-view*
       • {quit_on_focus_loss}?  (`boolean`, default: `true`) Close the floating
                                window when it loses focus.
 
-*nvim_tree.config.view.width*
+nvim_tree.config.view.width                      *nvim_tree.config.view.width*
     Configure dynamic width based on longest line.
 
     Fields: ~
@@ -1210,7 +1210,7 @@ Config: view                                           *nvim-tree-config-view*
 ==============================================================================
 Config: renderer                                   *nvim-tree-config-renderer*
 
-*nvim_tree.config.renderer*
+nvim_tree.config.renderer                          *nvim_tree.config.renderer*
     Controls the appearance of the tree.
 
     {highlight_}                         *nvim_tree.config.renderer.highlight*
@@ -1309,7 +1309,7 @@ Config: renderer                                   *nvim-tree-config-renderer*
                                    arrow followed by the target of the
                                    symlink.
 
-*nvim_tree.config.renderer.hidden_stats*
+nvim_tree.config.renderer.hidden_stats  *nvim_tree.config.renderer.hidden_stats*
     Number of hidden nodes in a directory by reason: the filter that hid the
     node.
 
@@ -1338,7 +1338,7 @@ Config: renderer                                   *nvim-tree-config-renderer*
       • {git}          (`integer`)
       • {live_filter}  (`integer`)
 
-*nvim_tree.config.renderer.icons*
+nvim_tree.config.renderer.icons              *nvim_tree.config.renderer.icons*
     Icons and separators
 
     {_placement}                   *nvim_tree.config.renderer.icons.placement*
@@ -1374,7 +1374,7 @@ Config: renderer                                   *nvim-tree-config-renderer*
       • {web_devicons}?           (`nvim_tree.config.renderer.icons.web_devicons`)
                                   |nvim_tree.config.renderer.icons.web_devicons|
 
-*nvim_tree.config.renderer.icons.glyphs*
+nvim_tree.config.renderer.icons.glyphs  *nvim_tree.config.renderer.icons.glyphs*
     See |nvim-tree-icons-highlighting|.
 
     Glyphs that appear in the sign column must have length <= 2
@@ -1403,7 +1403,7 @@ Config: renderer                                   *nvim-tree-config-renderer*
       • {modified}?  (`string`) (default: `"●"`)
       • {symlink}?   (`string`) (default: `""`)
 
-*nvim_tree.config.renderer.icons.show*
+nvim_tree.config.renderer.icons.show    *nvim_tree.config.renderer.icons.show*
     See |nvim-tree-icons-highlighting|.
 
     Fields: ~
@@ -1419,7 +1419,7 @@ Config: renderer                                   *nvim-tree-config-renderer*
       • {hidden}?        (`boolean`) (default: `false`)
       • {modified}?      (`boolean`) (default: `true`)
 
-*nvim_tree.config.renderer.icons.web_devicons*
+nvim_tree.config.renderer.icons.web_devicons  *nvim_tree.config.renderer.icons.web_devicons*
     Configure optional plugin `nvim-tree/nvim-web-devicons`, see
     |nvim-tree-icons-highlighting|.
 
@@ -1433,7 +1433,7 @@ Config: renderer                                   *nvim-tree-config-renderer*
                    • {color}? (`boolean`) (default: `true`)
                    • {enable}? (`boolean`) (default: `false`)
 
-*nvim_tree.config.renderer.indent_markers*
+nvim_tree.config.renderer.indent_markers  *nvim_tree.config.renderer.indent_markers*
 
     Fields: ~
       • {enable}?         (`boolean`, default: `false`) Display indent markers
@@ -1454,7 +1454,7 @@ Config: renderer                                   *nvim-tree-config-renderer*
 ==============================================================================
 Config: hijack_directories               *nvim-tree-config-hijack-directories*
 
-*nvim_tree.config.hijack_directories*
+nvim_tree.config.hijack_directories      *nvim_tree.config.hijack_directories*
     Hijack directory buffers by replacing the directory buffer with the tree.
 
     Disable this option if you use vim-dirvish or dirbuf.nvim.
@@ -1470,7 +1470,7 @@ Config: hijack_directories               *nvim-tree-config-hijack-directories*
 ==============================================================================
 Config: update_focused_file             *nvim-tree-config-update-focused-file*
 
-*nvim_tree.config.update_focused_file*
+nvim_tree.config.update_focused_file    *nvim_tree.config.update_focused_file*
     Update the focused file on |BufEnter|, uncollapsing folders recursively.
 
     Fields: ~
@@ -1481,7 +1481,7 @@ Config: update_focused_file             *nvim-tree-config-update-focused-file*
       • {update_root}?  (`nvim_tree.config.update_focused_file.update_root`)
                         |nvim_tree.config.update_focused_file.update_root|
 
-*nvim_tree.config.update_focused_file.update_root*
+nvim_tree.config.update_focused_file.update_root  *nvim_tree.config.update_focused_file.update_root*
     Update the root directory of the tree if the file is not under the current
     root directory.
 
@@ -1500,7 +1500,7 @@ Config: update_focused_file             *nvim-tree-config-update-focused-file*
 ==============================================================================
 Config: git                                             *nvim-tree-config-git*
 
-*nvim_tree.config.git*
+nvim_tree.config.git                                    *nvim_tree.config.git*
     Git operations are run in the background thus status may not immediately
     appear.
 
@@ -1532,7 +1532,7 @@ Config: git                                             *nvim-tree-config-git*
 ==============================================================================
 Config: diagnostics                             *nvim-tree-config-diagnostics*
 
-*nvim_tree.config.diagnostics*
+nvim_tree.config.diagnostics                    *nvim_tree.config.diagnostics*
     Integrate with |lsp| or COC diagnostics.
 
     See |nvim-tree-icons-highlighting|.
@@ -1564,7 +1564,7 @@ Config: diagnostics                             *nvim-tree-config-diagnostics*
 ==============================================================================
 Config: modified                                   *nvim-tree-config-modified*
 
-*nvim_tree.config.modified*
+nvim_tree.config.modified                          *nvim_tree.config.modified*
     Indicate which files have unsaved modification. To see modified status in
     the tree you will need:
     • |nvim_tree.config.renderer.icons.show| {modified} OR
@@ -1584,7 +1584,7 @@ Config: modified                                   *nvim-tree-config-modified*
 ==============================================================================
 Config: filters                                     *nvim-tree-config-filters*
 
-*nvim_tree.config.filters*
+nvim_tree.config.filters                            *nvim_tree.config.filters*
     Filters may be applied to the tree to exclude the display of
     file/directories.
 
@@ -1637,7 +1637,7 @@ Config: filters                                     *nvim-tree-config-filters*
 ==============================================================================
 Config: live_filter                             *nvim-tree-config-live-filter*
 
-*nvim_tree.config.live_filter*
+nvim_tree.config.live_filter                    *nvim_tree.config.live_filter*
     Live filter allows you to filter the tree nodes dynamically using
     |regular-expression| matching.
 
@@ -1653,7 +1653,7 @@ Config: live_filter                             *nvim-tree-config-live-filter*
 ==============================================================================
 Config: filesystem_watchers             *nvim-tree-config-filesystem-watchers*
 
-*nvim_tree.config.filesystem_watchers*
+nvim_tree.config.filesystem_watchers    *nvim_tree.config.filesystem_watchers*
     Use file system watchers (libuv `uv_fs_event_t`) to monitor the filesystem
     for changes and update the tree.
 
@@ -1699,7 +1699,7 @@ Config: filesystem_watchers             *nvim-tree-config-filesystem-watchers*
 ==============================================================================
 Config: actions                                     *nvim-tree-config-actions*
 
-*nvim_tree.config.actions*
+nvim_tree.config.actions                            *nvim_tree.config.actions*
 
     Fields: ~
       • {change_dir}?            (`nvim_tree.config.actions.change_dir`)
@@ -1717,7 +1717,7 @@ Config: actions                                     *nvim-tree-config-actions*
                                  stored in registers `+` (system), otherwise,
                                  it will be stored in `1` and `"`
 
-*nvim_tree.config.actions.change_dir*
+nvim_tree.config.actions.change_dir      *nvim_tree.config.actions.change_dir*
     vim |current-directory| behaviour
 
     Fields: ~
@@ -1728,7 +1728,7 @@ Config: actions                                     *nvim-tree-config-actions*
       • {restrict_above_cwd}?  (`boolean`, default: `false`) Restrict changing
                                to a directory above the global cwd.
 
-*nvim_tree.config.actions.expand_all*
+nvim_tree.config.actions.expand_all      *nvim_tree.config.actions.expand_all*
     Configure |nvim_tree.api.tree.expand_all()| and
     |nvim_tree.api.node.expand()|
 
@@ -1742,7 +1742,7 @@ Config: actions                                     *nvim-tree-config-actions*
                                  every folder. Avoids hanging Nvim when
                                  running this action on very large folders.
 
-*nvim_tree.config.actions.file_popup*
+nvim_tree.config.actions.file_popup      *nvim_tree.config.actions.file_popup*
     {file_popup} floating window.
 
     {open_win_config} is passed to |nvim_open_win()|, default: >lua
@@ -1762,7 +1762,7 @@ Config: actions                                     *nvim-tree-config-actions*
       • {open_win_config}?  (`vim.api.keyset.win_config`) (default:
                             `{ col = 1, row = 1, relative = "cursor", border = "shadow", style = "minimal", }`)
 
-*nvim_tree.config.actions.open_file*
+nvim_tree.config.actions.open_file        *nvim_tree.config.actions.open_file*
     Opening files.
 
     Fields: ~
@@ -1775,7 +1775,7 @@ Config: actions                                     *nvim-tree-config-actions*
       • {window_picker}?  (`nvim_tree.config.actions.open_file.window_picker`)
                           |nvim_tree.config.actions.open_file.window_picker|
 
-*nvim_tree.config.actions.open_file.window_picker*
+nvim_tree.config.actions.open_file.window_picker  *nvim_tree.config.actions.open_file.window_picker*
     A window picker will be shown when there are multiple windows available to
     open a file. It will show a single character identifier in each window's
     status line.
@@ -1797,7 +1797,7 @@ Config: actions                                     *nvim-tree-config-actions*
       • {picker}?   (`"default"|(fun(): integer)`, default: `"default"`)
                     Change the default window picker or define your own.
 
-*nvim_tree.config.actions.open_file.window_picker.exclude*
+nvim_tree.config.actions.open_file.window_picker.exclude  *nvim_tree.config.actions.open_file.window_picker.exclude*
     Tables of buffer option names mapped to a list of option values. Windows
     containing matching buffers will not be:
     • available when using a window picker
@@ -1809,7 +1809,7 @@ Config: actions                                     *nvim-tree-config-actions*
       • {filetype}?  (`string[]`) (default:
                      `{ "notify", "lazy", "qf", "diff", "fugitive", "fugitiveblame", }`)
 
-*nvim_tree.config.actions.remove_file*
+nvim_tree.config.actions.remove_file    *nvim_tree.config.actions.remove_file*
     Removing files.
 
     Fields: ~
@@ -1820,7 +1820,7 @@ Config: actions                                     *nvim-tree-config-actions*
 ==============================================================================
 Config: trash                                         *nvim-tree-config-trash*
 
-*nvim_tree.config.trash*
+nvim_tree.config.trash                                *nvim_tree.config.trash*
     Files may be trashed via an external command that must be installed on
     your system.
     • linux: `gio trash`, from linux package `glib2`
@@ -1833,12 +1833,12 @@ Config: trash                                         *nvim-tree-config-trash*
 ==============================================================================
 Config: tab                                             *nvim-tree-config-tab*
 
-*nvim_tree.config.tab*
+nvim_tree.config.tab                                    *nvim_tree.config.tab*
 
     Fields: ~
       • {sync}?  (`nvim_tree.config.tab.sync`) |nvim_tree.config.tab.sync|
 
-*nvim_tree.config.tab.sync*
+nvim_tree.config.tab.sync                          *nvim_tree.config.tab.sync*
 
     Fields: ~
       • {close}?   (`boolean`, default: `false`) Closes the tree across all
@@ -1852,7 +1852,7 @@ Config: tab                                             *nvim-tree-config-tab*
 ==============================================================================
 Config: notify                                       *nvim-tree-config-notify*
 
-*nvim_tree.config.notify*
+nvim_tree.config.notify                              *nvim_tree.config.notify*
     nvim-tree |vim.log.levels|
     • `ERROR`: hard errors e.g. failure to read from the file system.
     • `WARN`: non-fatal errors e.g. unable to system open a file.
@@ -1869,7 +1869,7 @@ Config: notify                                       *nvim-tree-config-notify*
 ==============================================================================
 Config: bookmarks                                 *nvim-tree-config-bookmarks*
 
-*nvim_tree.config.bookmarks*
+nvim_tree.config.bookmarks                        *nvim_tree.config.bookmarks*
     Optionally {persist} bookmarks to a json file:
     • `true` use default: `stdpath("data") .. "/nvim-tree-bookmarks.json"`
     • `false` do not persist
@@ -1881,7 +1881,7 @@ Config: bookmarks                                 *nvim-tree-config-bookmarks*
 ==============================================================================
 Config: help                                           *nvim-tree-config-help*
 
-*nvim_tree.config.help*
+nvim_tree.config.help                                  *nvim_tree.config.help*
     {sort_by}                                  *nvim_tree.config.help.sort_by*
 
     Sort help entries alphabetically by:
@@ -1894,13 +1894,13 @@ Config: help                                           *nvim-tree-config-help*
 ==============================================================================
 Config: ui                                               *nvim-tree-config-ui*
 
-*nvim_tree.config.ui*
+nvim_tree.config.ui                                      *nvim_tree.config.ui*
 
     Fields: ~
       • {confirm}?  (`nvim_tree.config.ui.confirm`)
                     |nvim_tree.config.ui.confirm|
 
-*nvim_tree.config.ui.confirm*
+nvim_tree.config.ui.confirm                      *nvim_tree.config.ui.confirm*
     Confirmation prompts.
 
     Fields: ~
@@ -1912,7 +1912,7 @@ Config: ui                                               *nvim-tree-config-ui*
 ==============================================================================
 Config: experimental                           *nvim-tree-config-experimental*
 
-*nvim_tree.config.experimental*
+nvim_tree.config.experimental                  *nvim_tree.config.experimental*
     Experimental features that may become default or optional functionality.
 
     In the event of a problem please disable the experiment and raise an
@@ -1943,7 +1943,7 @@ Config: experimental                           *nvim-tree-config-experimental*
 ==============================================================================
 Config: log                                             *nvim-tree-config-log*
 
-*nvim_tree.config.log*
+nvim_tree.config.log                                    *nvim_tree.config.log*
     Log to a file `nvim-tree.log` in |stdpath()| `log`, usually
     `${XDG_STATE_HOME}/nvim`
 
@@ -1954,7 +1954,7 @@ Config: log                                             *nvim-tree-config-log*
       • {types}?     (`nvim_tree.config.log.types`)
                      |nvim_tree.config.log.types|
 
-*nvim_tree.config.log.types*
+nvim_tree.config.log.types                        *nvim_tree.config.log.types*
     Specify which information to log.
 
     Fields: ~
@@ -2663,30 +2663,26 @@ expand({node}, {opts})                           *nvim_tree.api.node.expand()*
                   Return `true` if `node` should be expanded.
                   `expansion_count` is the total number of folders expanded.
 
-                              *nvim_tree.api.node.navigate.diagnostics.next()*
-navigate.diagnostics.next({node})
+navigate.diagnostics.next({node})  *nvim_tree.api.node.navigate.diagnostics.next()*
     Navigate to the next item showing diagnostic status.
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                    *nvim_tree.api.node.navigate.diagnostics.next_recursive()*
-navigate.diagnostics.next_recursive({node})
+navigate.diagnostics.next_recursive({node})  *nvim_tree.api.node.navigate.diagnostics.next_recursive()*
     Navigate to the next item showing diagnostic status, recursively. Needs
     |nvim_tree.config.diagnostics| {show_on_dirs}
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                              *nvim_tree.api.node.navigate.diagnostics.prev()*
-navigate.diagnostics.prev({node})
+navigate.diagnostics.prev({node})  *nvim_tree.api.node.navigate.diagnostics.prev()*
     Navigate to the previous item showing diagnostic status.
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                    *nvim_tree.api.node.navigate.diagnostics.prev_recursive()*
-navigate.diagnostics.prev_recursive({node})
+navigate.diagnostics.prev_recursive({node})  *nvim_tree.api.node.navigate.diagnostics.prev_recursive()*
     Navigate to the previous item showing diagnostic status, recursively.
     Needs |nvim_tree.config.diagnostics| {show_on_dirs}
 
@@ -2699,16 +2695,14 @@ navigate.git.next({node})             *nvim_tree.api.node.navigate.git.next()*
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                            *nvim_tree.api.node.navigate.git.next_recursive()*
-navigate.git.next_recursive({node})
+navigate.git.next_recursive({node})  *nvim_tree.api.node.navigate.git.next_recursive()*
     Navigate to the next item showing git status, recursively. Needs
     |nvim_tree.config.git| {show_on_dirs}
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                      *nvim_tree.api.node.navigate.git.next_skip_gitignored()*
-navigate.git.next_skip_gitignored({node})
+navigate.git.next_skip_gitignored({node})  *nvim_tree.api.node.navigate.git.next_skip_gitignored()*
     Navigate to the next item showing git status, skipping `.gitignore`
 
     Parameters: ~
@@ -2720,30 +2714,26 @@ navigate.git.prev({node})             *nvim_tree.api.node.navigate.git.prev()*
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                            *nvim_tree.api.node.navigate.git.prev_recursive()*
-navigate.git.prev_recursive({node})
+navigate.git.prev_recursive({node})  *nvim_tree.api.node.navigate.git.prev_recursive()*
     Navigate to the previous item showing git status, recursively. Needs
     |nvim_tree.config.git| {show_on_dirs}
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                      *nvim_tree.api.node.navigate.git.prev_skip_gitignored()*
-navigate.git.prev_skip_gitignored({node})
+navigate.git.prev_skip_gitignored({node})  *nvim_tree.api.node.navigate.git.prev_skip_gitignored()*
     Navigate to the previous item showing git status, skipping `.gitignore`
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                                   *nvim_tree.api.node.navigate.opened.next()*
-navigate.opened.next({node})
+navigate.opened.next({node})       *nvim_tree.api.node.navigate.opened.next()*
     Navigate to the next |bufloaded()| file.
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                                   *nvim_tree.api.node.navigate.opened.prev()*
-navigate.opened.prev({node})
+navigate.opened.prev({node})       *nvim_tree.api.node.navigate.opened.prev()*
     Navigate to the previous |bufloaded()| file.
 
     Parameters: ~
@@ -2755,36 +2745,31 @@ navigate.parent({node})                 *nvim_tree.api.node.navigate.parent()*
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                                  *nvim_tree.api.node.navigate.parent_close()*
-navigate.parent_close({node})
+navigate.parent_close({node})     *nvim_tree.api.node.navigate.parent_close()*
     Navigate to the parent directory of the node, closing it.
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                                 *nvim_tree.api.node.navigate.sibling.first()*
-navigate.sibling.first({node})
+navigate.sibling.first({node})   *nvim_tree.api.node.navigate.sibling.first()*
     Navigate to the first node in the current node's folder.
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                                  *nvim_tree.api.node.navigate.sibling.last()*
-navigate.sibling.last({node})
+navigate.sibling.last({node})     *nvim_tree.api.node.navigate.sibling.last()*
     Navigate to the last node in the current node's folder.
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                                  *nvim_tree.api.node.navigate.sibling.next()*
-navigate.sibling.next({node})
+navigate.sibling.next({node})     *nvim_tree.api.node.navigate.sibling.next()*
     Navigate to the next node in the current node's folder, wraps.
 
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                                  *nvim_tree.api.node.navigate.sibling.prev()*
-navigate.sibling.prev({node})
+navigate.sibling.prev({node})     *nvim_tree.api.node.navigate.sibling.prev()*
     Navigate to the previous node in the current node's folder, wraps.
 
     Parameters: ~
@@ -2821,8 +2806,7 @@ open.horizontal({node}, {opts})         *nvim_tree.api.node.open.horizontal()*
                 • {quit_on_open}? (`boolean`, default: false) Quits the tree
                   when opening the file.
 
-                              *nvim_tree.api.node.open.horizontal_no_picker()*
-open.horizontal_no_picker({node}, {opts})
+open.horizontal_no_picker({node}, {opts})  *nvim_tree.api.node.open.horizontal_no_picker()*
     Open file in a new horizontal split without using the window picker.
 
     Parameters: ~
@@ -2833,8 +2817,7 @@ open.horizontal_no_picker({node}, {opts})
                 • {quit_on_open}? (`boolean`, default: false) Quits the tree
                   when opening the file.
 
-                                  *nvim_tree.api.node.open.no_window_picker()*
-open.no_window_picker({node}, {opts})
+open.no_window_picker({node}, {opts})  *nvim_tree.api.node.open.no_window_picker()*
     Open file without using the window picker.
 
     Parameters: ~
@@ -2856,8 +2839,7 @@ open.preview({node}, {opts})               *nvim_tree.api.node.open.preview()*
                 • {quit_on_open}? (`boolean`, default: false) Quits the tree
                   when opening the file.
 
-                                 *nvim_tree.api.node.open.preview_no_picker()*
-open.preview_no_picker({node}, {opts})
+open.preview_no_picker({node}, {opts})  *nvim_tree.api.node.open.preview_no_picker()*
     Open file with |'bufhidden'| set to `delete` without using the window
     picker.
 
@@ -2869,8 +2851,7 @@ open.preview_no_picker({node}, {opts})
                 • {quit_on_open}? (`boolean`, default: false) Quits the tree
                   when opening the file.
 
-                               *nvim_tree.api.node.open.replace_tree_buffer()*
-open.replace_tree_buffer({node})
+open.replace_tree_buffer({node})  *nvim_tree.api.node.open.replace_tree_buffer()*
     Open file in place: in the nvim-tree window.
 
     Parameters: ~
@@ -2894,8 +2875,7 @@ open.tab_drop({node})                     *nvim_tree.api.node.open.tab_drop()*
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                                *nvim_tree.api.node.open.toggle_group_empty()*
-open.toggle_group_empty({node})
+open.toggle_group_empty({node})  *nvim_tree.api.node.open.toggle_group_empty()*
     Toggle |nvim_tree.config.renderer| {group_empty} for a directory. Needs
     {group_empty} set.
 
@@ -2913,8 +2893,7 @@ open.vertical({node}, {opts})             *nvim_tree.api.node.open.vertical()*
                 • {quit_on_open}? (`boolean`, default: false) Quits the tree
                   when opening the file.
 
-                                *nvim_tree.api.node.open.vertical_no_picker()*
-open.vertical_no_picker({node}, {opts})
+open.vertical_no_picker({node}, {opts})  *nvim_tree.api.node.open.vertical_no_picker()*
     Open file in a new vertical split without using the window picker.
 
     Parameters: ~
@@ -2960,8 +2939,7 @@ change_root_to_node({node})         *nvim_tree.api.tree.change_root_to_node()*
     Parameters: ~
       • {node}  (`nvim_tree.api.Node?`) directory or file
 
-                                  *nvim_tree.api.tree.change_root_to_parent()*
-change_root_to_parent({node})
+change_root_to_parent({node})     *nvim_tree.api.tree.change_root_to_parent()*
     Change the tree's root to the parent of a node.
 
     Parameters: ~
@@ -3193,7 +3171,7 @@ the meta method `__call` with arguments and return: >lua
 <
 
 
-*nvim_tree.Class*
+nvim_tree.Class                                              *nvim_tree.Class*
 
     Fields: ~
       • {as}         (`fun(self: nvim_tree.Class, class: T): T?`) See
@@ -3292,12 +3270,12 @@ Instances may be provided by API functions for use as a:
 Please do not mutate the contents of any |nvim_tree.api.Node| object.
 
 
-*nvim_tree.api.DirectoryLinkNode*
+nvim_tree.api.DirectoryLinkNode              *nvim_tree.api.DirectoryLinkNode*
     Extends: |nvim_tree.api.DirectoryNode|
 
     Link to a directory containing additional |nvim_tree.api.LinkNode| data
 
-*nvim_tree.api.DirectoryNode*
+nvim_tree.api.DirectoryNode                      *nvim_tree.api.DirectoryNode*
     Extends: |nvim_tree.api.Node|
 
     Single directory which may contain children
@@ -3307,12 +3285,12 @@ Please do not mutate the contents of any |nvim_tree.api.Node| object.
       • {nodes}         (`nvim_tree.api.Node[]`) child nodes
       • {open}          (`boolean`) directory is open
 
-*nvim_tree.api.FileLinkNode*
+nvim_tree.api.FileLinkNode                        *nvim_tree.api.FileLinkNode*
     Extends: |nvim_tree.api.FileNode|
 
     Link to a file containing additional |nvim_tree.api.LinkNode| data
 
-*nvim_tree.api.FileNode*
+nvim_tree.api.FileNode                                *nvim_tree.api.FileNode*
     Extends: |nvim_tree.api.Node|
 
     Single file
@@ -3320,7 +3298,7 @@ Please do not mutate the contents of any |nvim_tree.api.Node| object.
     Fields: ~
       • {extension}  (`string`)
 
-*nvim_tree.api.LinkNode*
+nvim_tree.api.LinkNode                                *nvim_tree.api.LinkNode*
     Extends: |nvim_tree.Class|
 
     Abstract link
@@ -3331,7 +3309,7 @@ Please do not mutate the contents of any |nvim_tree.api.Node| object.
       • {link_to}         (`string`) absolute path of the file or directory
                           linked to
 
-*nvim_tree.api.Node*
+nvim_tree.api.Node                                        *nvim_tree.api.Node*
     Extends: |nvim_tree.Class|
 
     Abstract node
@@ -3350,12 +3328,12 @@ Please do not mutate the contents of any |nvim_tree.api.Node| object.
       • {type}            (`"file"|"directory"|"link"`) |uv.fs_stat()| {type}
       • {uid_node}        (`number`) internal use only
 
-*nvim_tree.api.RootNode*
+nvim_tree.api.RootNode                                *nvim_tree.api.RootNode*
     Extends: |nvim_tree.api.DirectoryNode|
 
     The directory that is the root of the tree
 
-*nvim_tree.git.Status*
+nvim_tree.git.Status                                    *nvim_tree.git.Status*
     Git statuses for a single |nvim_tree.api.Node|.
 
     `nvim_tree.git.XY`: 2 character string, see `man 1 git-status` "Short
@@ -3411,7 +3389,7 @@ Your class may:
   • |nvim_tree.api.Decorator:icons()|
 
 
-*nvim_tree.api.Decorator*
+nvim_tree.api.Decorator                              *nvim_tree.api.Decorator*
     Extends: |nvim_tree.Class|
 
     Decorator interface
@@ -3432,7 +3410,7 @@ Your class may:
       • {icons}            (`fun(self: nvim_tree.api.Decorator, node: nvim_tree.api.Node): nvim_tree.api.highlighted_string[]?`)
                            See |nvim_tree.api.Decorator:icons()|.
 
-*nvim_tree.api.highlighted_string*
+nvim_tree.api.highlighted_string            *nvim_tree.api.highlighted_string*
     Text or glyphs with optional highlight group names to apply to it.
 
     Fields: ~
@@ -3451,8 +3429,7 @@ Decorator:define_sign({icon})          *nvim_tree.api.Decorator:define_sign()*
     Parameters: ~
       • {icon}  (`nvim_tree.api.highlighted_string?`) does nothing if nil
 
-                                   *nvim_tree.api.Decorator:highlight_group()*
-Decorator:highlight_group({node})
+Decorator:highlight_group({node})  *nvim_tree.api.Decorator:highlight_group()*
     One highlight group that applies additively to the {node} name for
     {highlight_range}.
 
