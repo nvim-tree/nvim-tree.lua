@@ -254,10 +254,6 @@ function Explorer:reload(node, project)
     end
 
     local abs = utils.path_join({ cwd, name })
-
-    -- remove once 0.12 is the minimum neovim version
-    -- path incorrectly specified as an integer, fixed upstream for neovim 0.12 https://github.com/neovim/neovim/pull/33872
-    ---@diagnostic disable-next-line: param-type-mismatch
     local stat = vim.uv.fs_lstat(abs)
 
     local filter_reason = self.filters:should_filter_as_reason(abs, stat, filter_status)
@@ -414,10 +410,6 @@ function Explorer:populate_children(handle, cwd, node, project, parent)
 
     if Watcher.is_fs_event_capable(abs) then
       local profile = log.profile_start("populate_children %s", abs)
-
-      -- remove once 0.12 is the minimum neovim version
-      -- path incorrectly specified as an integer, fixed upstream for neovim 0.12 https://github.com/neovim/neovim/pull/33872
-      ---@diagnostic disable-next-line: param-type-mismatch
       local stat = vim.uv.fs_lstat(abs)
 
       local filter_reason = parent.filters:should_filter_as_reason(abs, stat, filter_status)
