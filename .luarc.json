@@ -4,7 +4,7 @@
   "workspace": {
     "library": [
       "$VIMRUNTIME/lua",
-      "${DIR_NVIM_SRC}/test",
+      "$DIR_NVIM_SRC/test",
       "/tmp/src/neovim-stable/test"
     ]
   },
