@@ -101,7 +101,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ env.DIR_NVIM_SRC }}
-          key: ${{ github.job }}-${{ runner.os }}-nvim-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
+          key: ${{ github.job }}-${{ runner.os }}-nvim-git-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
 
       - name: install zig
         if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
@@ -112,8 +112,9 @@ jobs:
       - name: build Nvim from source
         if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
         run: |
-          mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/${{ steps.nvim.outputs.sha }}.tar.gz" | tar zx --strip-components 1 --directory "${DIR_NVIM_SRC}"
+          git init -q "${DIR_NVIM_SRC}"
+          git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim.outputs.sha }}"
+          git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
           cd "${DIR_NVIM_SRC}"
           make doc
 
@@ -158,7 +159,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ env.DIR_NVIM_SRC }}
-          key: ${{ github.job }}-${{ runner.os }}-nvim-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
+          key: ${{ github.job }}-${{ runner.os }}-nvim-git-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
 
       - name: install zig
         if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
@@ -169,8 +170,9 @@ jobs:
       - name: build Nvim from source
         if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
         run: |
-          mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/${{ steps.nvim.outputs.sha }}.tar.gz" | tar zx --strip-components 1 --directory "${DIR_NVIM_SRC}"
+          git init -q "${DIR_NVIM_SRC}"
+          git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim.outputs.sha }}"
+          git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
           cd "${DIR_NVIM_SRC}"
           make CMAKE_BUILD_TYPE=Release
 
