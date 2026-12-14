@@ -89,16 +89,31 @@ jobs:
 
       - run: make format-check
 
+      - name: resolve Nvim ${{ matrix.nvim_version }} commit
+        id: nvim
+        run: |
+          sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ matrix.nvim_version }}" "refs/tags/${{ matrix.nvim_version }}^{}" | tail -1 | cut -f1)"
+          test -n "${sha}"
+          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+
+      - name: cache Nvim build
+        id: cache-nvim
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.DIR_NVIM_SRC }}
+          key: ${{ github.job }}-${{ runner.os }}-nvim-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
+
       - name: install zig
-        if: ${{ matrix.nvim_version == 'nightly' }}
+        if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
         uses: mlugg/setup-zig@v2
         with:
           version: 0.17.1
 
       - name: build Nvim from source
+        if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
         run: |
           mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
+          curl -L "https://github.com/neovim/neovim/archive/${{ steps.nvim.outputs.sha }}.tar.gz" | tar zx --strip-components 1 --directory "${DIR_NVIM_SRC}"
           cd "${DIR_NVIM_SRC}"
           make doc
 
@@ -131,16 +146,31 @@ jobs:
         run: |
           echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
 
+      - name: resolve Nvim ${{ matrix.nvim_version }} commit
+        id: nvim
+        run: |
+          sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}" "refs/tags/${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}^{}" | tail -1 | cut -f1)"
+          test -n "${sha}"
+          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+
+      - name: cache Nvim build
+        id: cache-nvim
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.DIR_NVIM_SRC }}
+          key: ${{ github.job }}-${{ runner.os }}-nvim-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
+
       - name: install zig
-        if: ${{ matrix.nvim_version == 'nightly' }}
+        if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
         uses: mlugg/setup-zig@v2
         with:
           version: 0.17.1
 
       - name: build Nvim from source
+        if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
         run: |
           mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
+          curl -L "https://github.com/neovim/neovim/archive/${{ steps.nvim.outputs.sha }}.tar.gz" | tar zx --strip-components 1 --directory "${DIR_NVIM_SRC}"
           cd "${DIR_NVIM_SRC}"
           make CMAKE_BUILD_TYPE=Release
 
