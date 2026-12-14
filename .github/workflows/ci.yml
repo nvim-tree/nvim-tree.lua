@@ -109,7 +109,6 @@ jobs:
 
       - run: make format-check
 
-      # TODO #3410 reinstate stable
       - run: make help-check
 
   functionaltest:
@@ -134,6 +133,12 @@ jobs:
       - name: set environment variables
         run: |
           echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
+
+      - name: install zig
+        if: ${{ matrix.nvim_version == 'nightly' }}
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
 
       - name: build Nvim from source
         run: |
