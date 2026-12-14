@@ -92,7 +92,7 @@ jobs:
         if: ${{ matrix.nvim_version == 'nightly' }}
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.17
+          version: 0.17.1
 
       - name: build Nvim from source
         run: |
