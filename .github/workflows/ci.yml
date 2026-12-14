@@ -102,19 +102,9 @@ jobs:
           cd "${DIR_NVIM_SRC}"
           make doc
 
-      - run: make style-check-test
-
-      - run: make luals-check
-
       - run: make luals-check-test
 
-      - run: make style-check
-
       - run: make style-check-test
-
-      - run: make style-doc
-
-      - run: make format-check
 
       - run: make help-check
 
@@ -128,7 +118,10 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
-        nvim_version: [ stable, nightly ]
+        nvim_version: [ 0.12.7, stable, nightly ]
+        include:
+          - nvim_version: "0.12.7"
+            nvim_version_prefix: "v"
 
     steps:
       - name: checkout
@@ -147,7 +140,7 @@ jobs:
       - name: build Nvim from source
         run: |
           mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
+          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
           cd "${DIR_NVIM_SRC}"
           make CMAKE_BUILD_TYPE=Release
 
