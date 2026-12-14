@@ -118,10 +118,7 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
-        nvim_version: [ 0.12.7, stable, nightly ]
-        include:
-          - nvim_version: "0.12.7"
-            nvim_version_prefix: "v"
+        nvim_version: [ stable, nightly ]
 
     steps:
       - name: checkout
@@ -140,7 +137,7 @@ jobs:
       - name: build Nvim from source
         run: |
           mkdir -p "${DIR_NVIM_SRC}"
-          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
+          curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
           cd "${DIR_NVIM_SRC}"
           make CMAKE_BUILD_TYPE=Release
 
