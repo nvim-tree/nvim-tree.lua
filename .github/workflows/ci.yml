@@ -81,10 +81,6 @@ jobs:
           curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ matrix.emmyluacodestyle_version }}/linux-x64.tar.gz" | tar zx --directory EmmyLuaCodeStyle
           echo "EmmyLuaCodeStyle/linux-x64/bin" >> "$GITHUB_PATH"
 
-      - run: make luals-check
-
-      - run: make luals-check-test
-
       - run: make style-check
 
       - run: make style-check-test
@@ -105,6 +101,10 @@ jobs:
           curl -L "https://github.com/neovim/neovim/archive/refs/tags/${{ matrix.nvim_version }}.tar.gz" | tar zx --directory "${DIR_NVIM_SRC}/.."
           cd "${DIR_NVIM_SRC}"
           make doc
+
+      - run: make luals-check
+
+      - run: make luals-check-test
 
       - run: make help-check
 
