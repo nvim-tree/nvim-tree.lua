@@ -81,9 +81,9 @@ jobs:
           curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ matrix.emmyluacodestyle_version }}/linux-x64.tar.gz" | tar zx --directory EmmyLuaCodeStyle
           echo "EmmyLuaCodeStyle/linux-x64/bin" >> "$GITHUB_PATH"
 
-      - run: make style-check
+      - run: make luals-check
 
-      - run: make style-check-test
+      - run: make style-check
 
       - run: make style-doc
 
@@ -102,9 +102,9 @@ jobs:
           cd "${DIR_NVIM_SRC}"
           make doc
 
-      - run: make luals-check
-
       - run: make luals-check-test
+
+      - run: make style-check-test
 
       - run: make help-check
 
