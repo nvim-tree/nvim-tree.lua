@@ -84,7 +84,14 @@ end
 function M.line(typ, fmt, ...)
   if M.enabled(typ) then
     local time = vim.uv.clock_gettime("realtime")
-    M.raw(typ, string.format("[%s.%03d] [%s] %s\n", os.date("%Y-%m-%d %H.%M.%S", time and time.sec), time and time.nsec / 1000000 or 0, typ, (fmt or "???")), ...)
+    M.raw(typ,
+      string.format(
+        "[%s.%03d] [%s] %s\n",
+        os.date("%Y-%m-%d %H.%M.%S", time and time.sec),
+        time and time.nsec / 1000000 or 0,
+        typ,
+        (fmt or "???")),
+      ...)
   end
 end
 
