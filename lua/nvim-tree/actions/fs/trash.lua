@@ -66,7 +66,8 @@ function M.remove(node)
         return
       end
       events._dispatch_folder_removed(node.absolute_path)
-      if not config.g.filesystem_watchers.enable and explorer then
+      -- reload regardless of watchers, as they may not deliver events in time e.g. macOS
+      if explorer then
         explorer:reload_explorer()
       end
     end)
@@ -79,7 +80,8 @@ function M.remove(node)
       end
       events._dispatch_file_removed(node.absolute_path)
       clear_buffer(node.absolute_path)
-      if not config.g.filesystem_watchers.enable and explorer then
+      -- reload regardless of watchers, as they may not deliver events in time e.g. macOS
+      if explorer then
         explorer:reload_explorer()
       end
     end)

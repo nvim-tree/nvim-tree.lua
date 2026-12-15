@@ -164,9 +164,8 @@ local function prompt_to_rename(node, modifier)
     local full_new_path = prepend .. new_file_path .. append
 
     M.rename(node, full_new_path)
-    if not config.g.filesystem_watchers.enable then
-      explorer:reload_explorer()
-    end
+    -- reload regardless of watchers, as they may not deliver events in time e.g. macOS
+    explorer:reload_explorer()
 
     find_file(utils.path_remove_trailing(full_new_path))
   end)

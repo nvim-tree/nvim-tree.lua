@@ -138,7 +138,8 @@ local function remove_one(node)
       notify.info(notify.render_path(node.absolute_path) .. " was properly removed.")
     end
     local explorer = core.get_explorer()
-    if not config.g.filesystem_watchers.enable and explorer then
+    -- reload regardless of watchers, as they may not deliver events in time e.g. macOS
+    if explorer then
       explorer:reload_explorer()
     end
   end
@@ -178,7 +179,8 @@ local function remove_many(nodes)
       notify.info(string.format("%d nodes properly removed.", removed))
     end
     local explorer = core.get_explorer()
-    if not config.g.filesystem_watchers.enable and explorer then
+    -- reload regardless of watchers, as they may not deliver events in time e.g. macOS
+    if explorer then
       explorer:reload_explorer()
     end
   end
