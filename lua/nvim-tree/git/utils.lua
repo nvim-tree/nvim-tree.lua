@@ -115,6 +115,20 @@ local function nil_insert(t, k)
   return t
 end
 
+---Parent directory, using the same separators as toplevel
+---@param path string absolute
+---@return string
+local function parent_dir(path)
+  local parent = vim.fn.fnamemodify(path, ":h")
+
+  -- fnamemodify may return forward slashes on windows, depending on nvim version and 'shellslash'
+  if vim.fn.has("win32") == 1 then
+    parent = parent:gsub("/", "\\")
+  end
+
+  return parent
+end
+
 ---@param project_files nvim_tree.git.ProjectFiles
 ---@param cwd string|nil
 ---@return nvim_tree.git.ProjectDirs
@@ -125,7 +139,7 @@ function M.project_files_to_project_dirs(project_files, cwd)
   project_dirs.direct = {}
   for p, s in pairs(project_files) do
     if s ~= "!!" then
-      local modified = vim.fn.fnamemodify(p, ":h")
+      local modified = parent_dir(p)
       project_dirs.direct[modified] = nil_insert(project_dirs.direct[modified], s)
     end
   end
@@ -134,8 +148,13 @@ function M.project_files_to_project_dirs(project_files, cwd)
   for dirname, statuses in pairs(project_dirs.direct) do
     for s, _ in pairs(statuses) do
       local modified = dirname
-      while modified ~= cwd and modified ~= "/" do
-        modified = vim.fn.fnamemodify(modified, ":h")
+      while modified ~= cwd do
+        local parent = parent_dir(modified)
+        if parent == modified then
+          -- filesystem root: "/", "C:\\" etc.
+          break
+        end
+        modified = parent
         project_dirs.indirect[modified] = nil_insert(project_dirs.indirect[modified], s)
       end
     end
