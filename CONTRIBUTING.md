@@ -23,7 +23,7 @@ markdown-toc --maxdepth=2 -i CONTRIBUTING.md
 - [:help Documentation](#help-documentation)
   * [Generated Content](#generated-content)
   * [Updating And Generating](#updating-and-generating)
-  * [Checking And Linting](#checking-and-linting)
+  * [Checking](#checking)
 - [Windows](#windows)
 - [Pull Request](#pull-request)
   * [Subject](#subject)
@@ -233,8 +233,6 @@ Available types:
 * revert: Reverts a previous commit
 
 If in doubt, look at previous commits.
-
-See also [The Conventional Commits ultimate cheatsheet](https://gist.github.com/gabrielecanepa/fa6cca1a8ae96f77896fe70ddee65527)
 
 # AI Usage Policy: Highly Discouraged
 
