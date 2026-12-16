@@ -15,11 +15,12 @@ fi
 . scripts/check-nvim-src.sh
 
 # test instances --listen in $XDG_RUNTIME_DIR when set, otherwise under $TMPDIR which make functionaltest points at the Nvim build
-if [ -n "${XDG_RUNTIME_DIR}" ]; then
-	sock_path="${XDG_RUNTIME_DIR}/T999.9999999.9"
-else
-	sock_path="${DIR_NVIM_SRC}/build/Xtest_tmpdir/nvim.${USER}/XXXXXX/T999.9999999.9"
+# use a short one when unset e.g. macOS, so that the Nvim source may be anywhere
+if [ -z "${XDG_RUNTIME_DIR}" ]; then
+	export XDG_RUNTIME_DIR="/tmp/nvt_run.$(id -u)"
+	mkdir -p -m 700 "${XDG_RUNTIME_DIR}"
 fi
+sock_path="${XDG_RUNTIME_DIR}/T999.9999999.9"
 if [ "${#sock_path}" -gt 103 ]; then
 	cat << EOM 1>&2
 
@@ -30,7 +31,7 @@ Test instance socket path is too long:
 is ${#sock_path} chars, unix socket paths are limited to 103 on macOS and 107 on linux.
 Tests would fail with "failed to get color map" / "Failed to --listen".
 
-Please move the Nvim source somewhere shorter e.g. /tmp/src/neovim-stable or set a short \$XDG_RUNTIME_DIR
+Please set a shorter \$XDG_RUNTIME_DIR
 
 EOM
 	exit 1
