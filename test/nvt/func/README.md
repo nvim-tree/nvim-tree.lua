@@ -65,7 +65,9 @@ Test instances have:
 Nvim sources must be provided at one of these locations, [Execution](#execution) will prompt you with instructions. lua-language-server will add it as a workpsace library.
 
 - `$DIR_NVIM_SRC/test`
-- `/tmp/src/neovim-stable/test`
+- `deps/neovim-stable/test` (default, ignored by git)
+
+Fetch with a shallow clone rather than a tarball: without `.git` every Nvim build regenerates its version and relinks `nvim`, which is slow.
 
 nvim-tree specific plumbing and helpers have been added:
 
@@ -101,6 +103,8 @@ The test harness `scripts/functionaltest.sh` is used to run one or many tests or
 See `scripts/functionaltest.sh -h`
 
 You will be prompted with instructions on fetching and using the Nvim sources.
+
+Test instance sockets are created in `$XDG_RUNTIME_DIR`, which is set to `/tmp/nvt_run.<uid>` when unset e.g. on macOS, as unix socket paths are limited to 103 characters.
 
 `scripts/functionaltest.sh -a` executes all tests
 
