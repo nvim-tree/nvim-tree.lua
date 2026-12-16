@@ -6,7 +6,7 @@ on:
     branches: [master]
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 0' # weekly on sundays
+    - cron: '17 2 * * *' # daily at a less busy time
 
 permissions:
   contents: read
