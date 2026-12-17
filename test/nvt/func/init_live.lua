@@ -12,10 +12,15 @@ end
 local notifications = {}
 
 local notify = vim.notify
-vim.notify = function(msg, level, opts)
+
+---@param msg string
+---@param level integer?
+---@param opts table?
+local function notify_record(msg, level, opts)
   table.insert(notifications, { msg = msg, level = level })
-  return notify(msg, level, opts)
+  notify(msg, level, opts)
 end
+vim.notify = notify_record
 
 ---dump the screen to /tmp/nvt_live_dump.txt: <Leader>u
 ---grid:
