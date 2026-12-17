@@ -61,9 +61,7 @@ help-check: help-update
 
 TEST_FILE ?= test
 TEST_FILTER ?=
-
-# TODO what is this? new in 0.13
-#  -X"$(abspath .deps/xdg)"
+DIR_NVIM_SRC ?= $(CURDIR)/deps/neovim-stable
 
 test:
 	VIMRUNTIME="$(DIR_NVIM_SRC)/runtime" \
