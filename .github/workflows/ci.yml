@@ -179,4 +179,3 @@ jobs:
       - run: scripts/functionaltest.sh -a
 
       - run: make test
-        if: ${{ matrix.nvim_version != '0.12.7' }}

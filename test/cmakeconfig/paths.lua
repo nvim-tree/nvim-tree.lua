@@ -3,4 +3,8 @@
 -- 0.13+ gracefully handles its absence and falls back
 
 -- copied from testutil.lua 0.13+
-return { test_build_dir = vim.fs.dirname(vim.fs.dirname(vim.v.progpath)) }
+local ret = { test_build_dir = vim.fs.dirname(vim.fs.dirname(vim.v.progpath)) }
+
+print("\n\ntest.cmakeconfig.paths: " .. vim.inspect(ret) .. "\n\n")
+
+return ret
