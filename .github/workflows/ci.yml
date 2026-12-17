@@ -127,10 +127,10 @@ jobs:
   functionaltest:
     runs-on: ${{ matrix.os }}
 
-    # TODO dev-test-plugin reinstate before merge
-    # concurrency:
-    #   group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
-    #   cancel-in-progress: true
+    concurrency:
+      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
+      # TODO dev-test-plugin reinstate before merge
+      # cancel-in-progress: true
 
     strategy:
       matrix:
