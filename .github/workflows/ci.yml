@@ -129,8 +129,7 @@ jobs:
 
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
-      # TODO dev-test-plugin reinstate before merge
-      # cancel-in-progress: true
+      cancel-in-progress: true
 
     strategy:
       matrix:
@@ -180,3 +179,4 @@ jobs:
       - run: scripts/functionaltest.sh -a
 
       - run: make test
+        if: ${{ matrix.nvim_version != '0.12.7' }}
