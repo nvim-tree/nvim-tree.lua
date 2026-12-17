@@ -12,7 +12,6 @@ end
 local notifications = {}
 
 local notify = vim.notify
----@diagnostic disable-next-line: duplicate-set-field
 vim.notify = function(msg, level, opts)
   table.insert(notifications, { msg = msg, level = level })
   return notify(msg, level, opts)
