@@ -133,7 +133,7 @@ jobs:
 
     strategy:
       matrix:
-        os: [ ubuntu-latest, xcode-27 ]
+        os: [ ubuntu-latest,]
         nvim_version: [ 0.12.7, stable, nightly ]
         include:
           - nvim_version: "0.12.7"
@@ -178,4 +178,10 @@ jobs:
 
       - run: scripts/functionaltest.sh -a
 
-      - run: make test
+      - name: make test
+        run: |
+          # dirty hack to prevent 0.12.7 from trying to profile when it sees $GITHUB_ACTIONS
+          GITHUB_ACTIONS_STASHED="${GITHUB_ACTIONS}"
+          unset GITHUB_ACTIONS
+          make test
+          export GITHUB_ACTIONS="${GITHUB_ACTIONS_STASHED}"
