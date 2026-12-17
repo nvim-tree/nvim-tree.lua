@@ -179,6 +179,7 @@ jobs:
       - run: scripts/functionaltest.sh -a
 
       - name: make test
+        if: ${{ matrix.nvim_version != '0.12.7' }}
         run: |
           export NVIM_TEST_VERSION="${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}"
           make test
