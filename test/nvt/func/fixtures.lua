@@ -70,7 +70,6 @@ function M.create_session(opts)
         end
       end
     end
-
   else
     args = {
       "--cmd", "set messagesopt=wait:10,history:500",
