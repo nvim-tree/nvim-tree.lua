@@ -59,6 +59,11 @@ function M.create_session(opts)
       "--cmd", "set messagesopt=wait:10,history:500",
       "--cmd", "set cmdheight=0",
     }
+  else
+    args = {
+      "--cmd", "set messagesopt=wait:10,history:500",
+      "--cmd", "set cmdheight=0",
+    }
 
     -- 0.12 hack: replace hardcoded &rtp under cwd with VIMRUNTIME, see testnvim.lua 0.13+
     -- calling clear with args_rm isn't viable as it will change the order and doesn't seem to be able to remove a single --cmd
@@ -70,11 +75,6 @@ function M.create_session(opts)
         end
       end
     end
-  else
-    args = {
-      "--cmd", "set messagesopt=wait:10,history:500",
-      "--cmd", "set cmdheight=0",
-    }
   end
   n.clear({
     args = args,
