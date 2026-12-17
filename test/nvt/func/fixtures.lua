@@ -50,27 +50,27 @@ function M.create_session(opts)
   opts.height = opts.height or 24
   local screen_opts = vim.tbl_deep_extend("force", M.default_screen_opts, opts.screen_opts or {})
 
-  -- 0.12 hack: replace hardcoded &rtp under cwd with VIMRUNTIME, see testnvim.lua 0.13+
-  -- calling clear with args_rm isn't viable as it will change the order and doesn't seem to be able to remove a single --cmd
-  -- this is fragile, however we don't expect 0.12 to change
-  if vim.fn.has("nvim-0.13") == 0 then
-    for i, arg in ipairs(n.nvim_argv) do
-      if arg == 'lua dofile("runtime/colors/vim.lua")' then
-        n.nvim_argv[i] = ("lua dofile(%q)"):format(vim.fs.joinpath(vim.env.VIMRUNTIME, "colors/vim.lua"))
-      end
-    end
-  end
-
   -- instantiate a new session (nvim instance) and its screen
   local args
   if os.getenv("NVT_FUNC_PACKPATH") then
-    -- TODO dev-test-plugin remove with functionaltest.sh
     args = {
       "--cmd", "set packpath^=" .. nu.env("NVT_FUNC_PACKPATH"),
       "--cmd", "packadd nvim-tree.lua",
       "--cmd", "set messagesopt=wait:10,history:500",
       "--cmd", "set cmdheight=0",
     }
+
+    -- 0.12 hack: replace hardcoded &rtp under cwd with VIMRUNTIME, see testnvim.lua 0.13+
+    -- calling clear with args_rm isn't viable as it will change the order and doesn't seem to be able to remove a single --cmd
+    -- this is fragile, however we don't expect 0.12 to change
+    if vim.fn and vim.fn.has("nvim-0.13") == 0 then
+      for i, arg in ipairs(n.nvim_argv) do
+        if arg == 'lua dofile("runtime/colors/vim.lua")' then
+          n.nvim_argv[i] = ("lua dofile(%q)"):format(vim.fs.joinpath(vim.env.VIMRUNTIME, "colors/vim.lua"))
+        end
+      end
+    end
+
   else
     args = {
       "--cmd", "set messagesopt=wait:10,history:500",
