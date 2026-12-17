@@ -133,7 +133,7 @@ jobs:
 
     strategy:
       matrix:
-        os: [ ubuntu-latest,]
+        os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ 0.12.7, stable, nightly ]
         include:
           - nvim_version: "0.12.7"
