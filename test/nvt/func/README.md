@@ -59,7 +59,6 @@ Nvim's functional test framework is used. Useful references:
 
 Test instances have:
 
-- `$NVIM_TEST=1`
 - `_G._nvim_test_id` set to individual test id `TXX`
 
 Nvim sources must be provided at one of these locations, [Execution](#execution) will prompt you with instructions. lua-language-server will add it as a workpsace library.

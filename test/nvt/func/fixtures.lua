@@ -51,13 +51,23 @@ function M.create_session(opts)
   local screen_opts = vim.tbl_deep_extend("force", M.default_screen_opts, opts.screen_opts or {})
 
   -- instantiate a new session (nvim instance) and its screen
-  n.clear({
+  local args
+  if os.getenv("NVT_FUNC_PACKPATH") then
+    -- TODO dev-test-plugin remove with functionaltest.sh
     args = {
       "--cmd", "set packpath^=" .. nu.env("NVT_FUNC_PACKPATH"),
       "--cmd", "packadd nvim-tree.lua",
       "--cmd", "set messagesopt=wait:10,history:500",
       "--cmd", "set cmdheight=0",
     }
+  else
+    args = {
+      "--cmd", "set messagesopt=wait:10,history:500",
+      "--cmd", "set cmdheight=0",
+    }
+  end
+  n.clear({
+    args = args,
   })
   local screen = Screen.new(opts.width, opts.height, screen_opts)
 
@@ -75,6 +85,7 @@ function M.create_session(opts)
     vim.api.nvim_set_current_dir(cwd)
 
     -- setup nvim-tree with requested config
+    require("nvim-tree.commands").setup()
     require("nvim-tree").setup(config)
   end, _G._nvim_test_id)
 

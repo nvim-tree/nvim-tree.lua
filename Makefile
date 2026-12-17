@@ -69,7 +69,7 @@ help-check: help-update
 #  TODO:
 #  - https://github.com/neovim/neovim/issues/34592
 
-NVIM_PRG ?= nvim
+NVIM_PRG = $(DIR_NVIM_SRC)/build/bin/nvim
 TEST_FILE ?= test
 TEST_FILTER ?=
 # Git ref of the harness modules: should match $(NVIM_PRG).
@@ -99,7 +99,9 @@ $(TEST_DEPS):
 
 # LUA_PATH: `exec_lua` requires test modules in the Nvim under test.
 test: $(TEST_DEPS)
-	NVIM_LOG_FILE="$(abspath .deps/nvim.log)" LUA_PATH="$(abspath $(TEST_DEPS))/?.lua;;" \
+	VIMRUNTIME="$(DIR_NVIM_SRC)/runtime" \
+	NVIM_LOG_FILE="$(abspath .deps/nvim.log)" \
+	LUA_PATH="./?.lua;$(CURDIR)/lua/?.lua;$(CURDIR)/lua/?/init.lua;$(abspath $(TEST_DEPS))/?.lua;" \
 		"$(NVIM_PRG)" --clean -l "$(TEST_DEPS)/test/runner.lua" -X"$(abspath .deps/xdg)" -v \
 		--helper="$(TEST_DEPS)/test/functional/preload.lua" \
 		$(if $(TEST_FILTER),--filter="$(TEST_FILTER)") "$(TEST_FILE)"

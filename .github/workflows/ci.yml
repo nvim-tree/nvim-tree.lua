@@ -177,3 +177,8 @@ jobs:
           make CMAKE_BUILD_TYPE=Release
 
       - run: scripts/functionaltest.sh -a
+
+      - name: make test
+        run: |
+          export NVIM_TEST_VERSION="${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}"
+          make test

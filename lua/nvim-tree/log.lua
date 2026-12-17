@@ -139,7 +139,7 @@ end
 function M.start()
   if config.g.log and config.g.log.enable and config.g.log.types then
     types = config.g.log.types
-    if os.getenv("NVIM_TEST") ~= "1" then
+    if _G._nvim_test_id then
       file_path = string.format("%s/nvim-tree.log", vim.fn.stdpath("log"))
     else
       if _G._nvim_test_id then
