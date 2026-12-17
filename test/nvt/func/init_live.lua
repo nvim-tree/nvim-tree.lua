@@ -7,6 +7,21 @@ local function screen_setup()
   vim.o.cmdheight = 0
 end
 
+---nvim-tree messages as sent to vim.notify, for the dump
+---@type { msg: string, level: integer? }[]
+local notifications = {}
+
+local notify = vim.notify
+
+---@param msg string
+---@param level integer?
+---@param opts table?
+local function notify_record(msg, level, opts)
+  table.insert(notifications, { msg = msg, level = level })
+  notify(msg, level, opts)
+end
+vim.notify = notify_record
+
 ---dump the screen to /tmp/nvt_live_dump.txt: <Leader>u
 ---grid:
 --- always present, suitable for Screen:expect grid
@@ -16,6 +31,7 @@ end
 ---messages:
 --- only if messages exist
 --- rendered as a table suitable for Screen:expect messages
+--- captured from vim.notify with their level, multiline messages as a long string
 ---paths:
 --- resolved test root e.g. /private/tmp/nvt_func is written as /tmp/nvt_func
 --- wrapped in nf.resolve or nf.resolve_grid when present
@@ -87,17 +103,40 @@ local function live_dump()
   local function render_messages()
     local rendered = {}
 
-    local out = vim.api.nvim_exec2("silent messages", { output = true }).output
-    if not out or #out == 0 then
+    if #notifications == 0 then
       return rendered
     end
 
     table.insert(rendered, "messages = {")
 
-    for m in string.gmatch(out, "[^\n]+") do
-      m = nu.unresolve(m)
-      local content = string.format(m:find(nu.root_expected, 1, true) and 'nf.resolve("%s")' or '"%s"', m)
-      table.insert(rendered, string.format("{ content = { { %s } }, history = true, kind = \"echomsg\", },", content))
+    for _, notification in ipairs(notifications) do
+      local msg = nu.unresolve(notification.msg)
+
+      -- multiline messages as a long string, with enough = to not be closed early
+      local text
+      if msg:find("\n", 1, true) then
+        local eq = ""
+        while msg:find("]" .. eq .. "]", 1, true) do
+          eq = eq .. "="
+        end
+        text = "[" .. eq .. "[" .. (msg:sub(1, 1) == "\n" and "\n" or "") .. msg .. "]" .. eq .. "]"
+      else
+        text = string.format("%q", msg)
+      end
+
+      if msg:find(nu.root_expected, 1, true) then
+        text = "nf.resolve(" .. text .. ")"
+      end
+
+      -- as per the default vim.notify
+      local hl, kind = "", "echomsg"
+      if notification.level == vim.log.levels.WARN then
+        hl = ', "WarningMsg"'
+      elseif notification.level == vim.log.levels.ERROR then
+        hl, kind = ', "ErrorMsg"', "echoerr"
+      end
+
+      table.insert(rendered, string.format('{ content = { { %s%s } }, history = true, kind = "%s", },', text, hl, kind))
     end
 
     table.insert(rendered, "},")
@@ -113,8 +152,12 @@ local function live_dump()
   -- always grid
   vim.list_extend(lines, render_grid())
 
-  -- dump to file
-  vim.fn.writefile(lines, dump_path)
+  -- dump to file, writefile needs multiline messages split
+  local file_lines = {}
+  for _, line in ipairs(lines) do
+    vim.list_extend(file_lines, vim.split(line, "\n", { plain = true }))
+  end
+  vim.fn.writefile(file_lines, dump_path)
   vim.api.nvim_command("echo 'dumped screen to " .. dump_path .. "'")
 
   -- try to open it
