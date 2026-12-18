@@ -59,17 +59,5 @@ help-update:
 help-check: help-update
 	git diff --exit-code doc/nvim-tree-lua.txt
 
-TEST_FILE ?= test
-TEST_FILTER ?=
-DIR_NVIM_SRC ?= $(CURDIR)/deps/neovim-stable
-
-test:
-	VIMRUNTIME="$(DIR_NVIM_SRC)/runtime" \
-	NVIM_LOG_FILE="$(abspath /tmp/nvim.log)" \
-	LUA_PATH="./?.lua;$(CURDIR)/lua/?.lua;$(CURDIR)/lua/?/init.lua;$(DIR_NVIM_SRC)/?.lua;" \
-		"$(DIR_NVIM_SRC)/build/bin/nvim" --clean -l "$(DIR_NVIM_SRC)/test/runner.lua" -v \
-		--helper="$(DIR_NVIM_SRC)/test/functional/preload.lua" \
-		$(if $(TEST_FILTER),--filter="$(TEST_FILTER)") "$(TEST_FILE)"
-
-.PHONY: all lint style check luacheck style-check style-check-test style-doc luals-check luals-check-test format-fix format-check help-update help-check test
+.PHONY: all lint style check luacheck style-check style-check-test style-doc luals-check luals-check-test format-fix format-check help-update help-check
 

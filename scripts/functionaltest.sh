@@ -14,6 +14,8 @@ fi
 # define $DIR_NVIM_SRC
 . scripts/check-nvim-src.sh
 
+# TODO dev-test-plugin create a single build function for live and test
+
 # test instances --listen in $XDG_RUNTIME_DIR when set, otherwise under $TMPDIR which make functionaltest points at the Nvim build
 # use a short one when unset e.g. macOS, so that the Nvim source may be anywhere
 if [ -z "${XDG_RUNTIME_DIR}" ]; then
@@ -34,29 +36,11 @@ Tests would fail with "failed to get color map" / "Failed to --listen".
 Please set a shorter \$XDG_RUNTIME_DIR
 
 EOM
-	exit 1
+exit 1
 fi
-
-# absolute path of nvim-tree source
-export NVT_DIR_SRC="${PWD}"
-
-# parent directory under which nvim-tree is linked under Nvim source
-# uses src (not test or runtime) to prevent luals from finding it 
-# src can be found in build/Xtest_xdg, which contains only links to runtime, src and test
-# pack/dist/opt is added underneath to satisfy :packadd convention
-export NVT_FUNC_PACKPATH="${DIR_NVIM_SRC}/src/nvt"
-
-# used by make functionaltest; underneath Nvim source
-export TEST_FILE=
 
 # optional argument of -l
 NVT_DIR_LIVE=
-
-# absolute link to nvim-tree source root under Nvim source
-dir_src_linked="${NVT_FUNC_PACKPATH}/pack/dist/opt/nvim-tree.lua"
-
-# $RC from tests/live, returned after teardown
-rc=0
 
 # print a path relative to $PWD, OS agnostic
 # $1 path
@@ -77,28 +61,12 @@ usage() {
 	echo "        -h  Show this help"
 }
 
-# before all tests: links nvim-tree under Nvim source
-setup() {
-	teardown
-
-	# nvim-tree source link
-	mkdir -p "$(dirname "${dir_src_linked}")"
-	ln -s "${PWD}" "${dir_src_linked}"
-}
-
-# after all tests: remove links and test instance directory
-teardown() {
-	# nvim-tree source link
-	rm -f  "${dir_src_linked}"
-
-	# test/live instance cwd
-	rm -rf "/tmp/nvt_func"
-}
-
 # start a live Nvim session for generating test data
 # nvim startup loosely copied from testnvim.lua
 # $1: optional $NVT_DIR_LIVE
 live() {
+	# TODO dev-test-plugin make this work
+
 	if [ -n "${1}" ]; then
 		rel="$(relpath "${1}")"
 		if [ ! -d "${rel}" ]; then
@@ -121,42 +89,50 @@ live() {
 		--cmd "comclear | mapclear | mapclear!" \
 		--cmd "set packpath^=${NVT_FUNC_PACKPATH}" \
 		--cmd "lua dofile('${VIMRUNTIME}/colors/vim.lua')" \
-		--cmd "packadd nvim-tree.lua" \
-		|| rc=$?
+		--cmd "packadd nvim-tree.lua"
 
-	teardown
+		# TODO dev-test-plugin some teardown might be necessary
 }
 
-# execute make functionaltest, exporting necessary TEST_* variables
+# execute a functional test as per :help dev-test-plugin
 # $1: TEST_FILE relative path
-make_functionaltest() {
-	rel="$(relpath "${1}")"
-	if [ ! -f "${rel}" ] && [ ! -d "${rel}" ]; then
+functionaltest() {
+	TEST_FILE="$(relpath "${1}")"
+	if [ ! -f "${TEST_FILE}" ] && [ ! -d "${TEST_FILE}" ]; then
 		printf "%s inexistent\n" "${1}" 1>&2
 		exit 1
 	fi
 
-	setup
-
-	export TEST_FILE="${dir_src_linked}/${rel}"
-
-	# append nvim-tree lua/test to package.path, so that tests themselves may access nvim-tree source
-	export TEST_ARGS="${TEST_ARGS} --lpath=${dir_src_linked}/?.lua --lpath=${dir_src_linked}/lua/?.lua --lpath=${dir_src_linked}/lua/?/init.lua"
-
-	# export TEST_COLORS=false
-
-	# cmake must be run from nvim source root
-	cd "${DIR_NVIM_SRC}"
+	export NVIM_PRG="${DIR_NVIM_SRC}/build/bin/nvim"
 
 	# CMAKE_BUILD_TYPE is only applied when the Nvim build is first configured
-	if [ -f "build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "build/CMakeCache.txt"; then
+	if [ -f "${DIR_NVIM_SRC}/build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "${DIR_NVIM_SRC}/build/CMakeCache.txt"; then
 		printf "\nNvim build is not Release, tests will be slower. To rebuild as Release: rm -rf %s/build\n\n" "${DIR_NVIM_SRC}" 1>&2
 	fi
 
-	# don't exit on failure, just note it
-	make functionaltest CMAKE_BUILD_TYPE=Release || rc=$?
+	# build Nvim only if needed
+	if [ ! -f "${NVIM_PRG}" ]; then
+		cd "${DIR_NVIM_SRC}"
+		make CMAKE_BUILD_TYPE=Release
+		cd -
+	fi
 
-	teardown
+	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
+
+	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
+
+	LUA_PATH="${PWD}/lua/?.lua;${PWD}/lua/?/init.lua;" # nvim-tree sources
+	LUA_PATH="${LUA_PATH};${DIR_NVIM_SRC}/?.lua;"      # Nvim sources
+	LUA_PATH="${LUA_PATH};./?.lua;"                    # cwd for tests executing lua
+	export LUA_PATH
+
+	# TODO dev-test-plugin what is -X"$(abspath .deps/xdg)" for?
+
+	"${NVIM_PRG}" \
+		--clean  \
+		-l "${DIR_NVIM_SRC}/test/runner.lua" \
+		--helper="${DIR_NVIM_SRC}/test/functional/preload.lua" \
+		"${TEST_FILE}"
 }
 
 if [ ${#} -lt 1 ]; then
@@ -166,7 +142,7 @@ fi
 while getopts "ahlt:" o; do
 	case "${o}" in
 		a)
-			make_functionaltest "test/nvt/func"
+			functionaltest "test/nvt/func"
 			;;
 		h)
 			usage
@@ -177,7 +153,7 @@ while getopts "ahlt:" o; do
 			live "${1}"
 			;;
 		t)
-			make_functionaltest "${OPTARG}"
+			functionaltest "${OPTARG}"
 			;;
 		*)
 			usage >&2
@@ -185,5 +161,3 @@ while getopts "ahlt:" o; do
 			;;
 	esac
 done
-
-exit "${rc}"

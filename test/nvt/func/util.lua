@@ -63,19 +63,12 @@ function M.setup_cwd(dir_data)
 
   -- if data is present, recursively copy it and use that as cwd
   if dir_data then
-    local abs_dir_data
-    if os.getenv("NVT_DIR_SRC") then
-      -- TODO dev-test-plugin remove with functionaltest.sh
-      abs_dir_data = M.env("NVT_DIR_SRC") .. "/" .. dir_data
-    else
-      abs_dir_data = "./" .. dir_data
-    end
-    local stat, err = vim.uv.fs_stat(abs_dir_data)
+    local stat, err = vim.uv.fs_stat(dir_data)
     assert(not err,                           err)
-    assert(stat and stat.type == "directory", abs_dir_data .. " not a directory")
+    assert(stat and stat.type == "directory", dir_data .. " not a directory")
 
     cwd = cwd .. "/data"
-    M.sys({ "cp", "-p", "-R", abs_dir_data, cwd })
+    M.sys({ "cp", "-p", "-R", dir_data, cwd })
   end
 
   return cwd
