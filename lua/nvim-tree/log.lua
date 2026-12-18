@@ -140,13 +140,9 @@ function M.start()
   if config.g.log and config.g.log.enable and config.g.log.types then
     types = config.g.log.types
     if _G._nvim_test_id then
-      file_path = string.format("%s/nvim-tree.log", vim.fn.stdpath("log"))
+      file_path = "/tmp/nvt_test." .. _G._nvim_test_id .. ".log"
     else
-      if _G._nvim_test_id then
-        file_path = "/tmp/nvt_test." .. _G._nvim_test_id .. ".log"
-      else
-        file_path = "/tmp/nvt_test.log"
-      end
+      file_path = string.format("%s/nvim-tree.log", vim.fn.stdpath("log"))
     end
     if config.g.log.truncate then
       os.remove(file_path)
