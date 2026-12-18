@@ -54,19 +54,15 @@ usage() {
 	echo "        -h  Show this help"
 }
 
-# before all tests: check for release build type, make Nvim if necessary, set common environment variables
+# before all tests: check for release build type, build Nvim, set common environment variables
 setup() {
 	# CMAKE_BUILD_TYPE is only applied when the Nvim build is first configured
 	if [ -f "${DIR_NVIM_SRC}/build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "${DIR_NVIM_SRC}/build/CMakeCache.txt"; then
 		printf "\nNvim build is not Release, tests will be slower. To rebuild as Release: rm -rf %s/build\n\n" "${DIR_NVIM_SRC}" 1>&2
 	fi
 
-	# build Nvim only if needed
-	if [ ! -f "${DIR_NVIM_SRC}/build/bin/nvim" ]; then
-		cd "${DIR_NVIM_SRC}"
-		make CMAKE_BUILD_TYPE=Release
-		cd -
-	fi
+	# (re)build Nvim
+	make -C "${DIR_NVIM_SRC}" CMAKE_BUILD_TYPE=Release
 
 	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
 
