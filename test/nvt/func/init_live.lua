@@ -177,6 +177,7 @@ vim.api.nvim_set_current_dir(cwd)
 local config = vim.tbl_deep_extend("force", nu.default_config, {
   -- add test specific setup here
 })
+require("nvim-tree.commands").setup()
 require("nvim-tree").setup(config)
 
 -- mappings

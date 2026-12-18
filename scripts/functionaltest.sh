@@ -59,7 +59,7 @@ usage() {
 	echo "        -h  Show this help"
 }
 
-# before all tests: check for release build type and make Nvim if necessary
+# before all tests: check for release build type, make Nvim if necessary, set common environment variables
 setup() {
 	# CMAKE_BUILD_TYPE is only applied when the Nvim build is first configured
 	if [ -f "${DIR_NVIM_SRC}/build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "${DIR_NVIM_SRC}/build/CMakeCache.txt"; then
@@ -72,13 +72,27 @@ setup() {
 		make CMAKE_BUILD_TYPE=Release
 		cd -
 	fi
+
+	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
+
+	# applies to runner, instances and live
+	LUA_PATH="${PWD}/lua/?.lua;${PWD}/lua/?/init.lua;" # nvim-tree sources
+	LUA_PATH="${LUA_PATH};${DIR_NVIM_SRC}/?.lua;"      # Nvim sources
+	LUA_PATH="${LUA_PATH};./?.lua;"                    # cwd for tests executing lua
+	export LUA_PATH
+
+	# only used when CMAKE_BUILD_TYPE=Debug
+	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
 }
 
 # start a live Nvim session for generating test data
 # nvim startup loosely copied from testnvim.lua
 # $1: optional $NVT_DIR_LIVE
 live() {
-	# TODO dev-test-plugin make this work
+	setup
+
+	# lazily remove any previous data
+	rm -rf "/tmp/nvt_func"
 
 	if [ -n "${1}" ]; then
 		rel="$(relpath "${1}")"
@@ -89,10 +103,6 @@ live() {
 		export NVT_DIR_LIVE="${rel}"
 	fi
 
-	setup
-
-	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
-
 	"${DIR_NVIM_SRC}/build/bin/nvim" \
 		--clean \
 		--noplugin \
@@ -100,11 +110,7 @@ live() {
 		-i NONE \
 		--cmd "set shortmess+=IS background=light noswapfile noautoindent startofline laststatus=1 undodir=. directory=. viewdir=. backupdir=. belloff= wildoptions-=pum joinspaces noshowcmd noruler nomore redrawdebug=invalid shada=!,'100,<50,s10,h statusline=%<%f\ %{%nvim_eval_statusline('%h%w%m%r',\ {'maxwidth':\ 30}).width\ >\ 0\ ?\ '%h%w%m%r\ '\ :\ ''%}%=%{%\ &showcmdloc\ ==\ 'statusline'\ ?\ '%-10.S\ '\ :\ ''\ %}%{%\ exists('b:keymap_name')\ ?\ '<'..b:keymap_name..'>\ '\ :\ ''\ %}%{%\ &ruler\ ?\ (\ &rulerformat\ ==\ ''\ ?\ '%-14.(%l,%c%V%)\ %P'\ :\ &rulerformat\ )\ :\ ''\ %}" \
 		--cmd "comclear | mapclear | mapclear!" \
-		--cmd "set packpath^=${NVT_FUNC_PACKPATH}" \
-		--cmd "lua dofile('${VIMRUNTIME}/colors/vim.lua')" \
-		--cmd "packadd nvim-tree.lua"
-
-		# TODO dev-test-plugin some teardown might be necessary
+		--cmd "lua dofile('${VIMRUNTIME}/colors/vim.lua')"
 }
 
 # execute a functional test as per :help dev-test-plugin
@@ -117,17 +123,6 @@ functionaltest() {
 		printf "%s inexistent\n" "${1}" 1>&2
 		exit 1
 	fi
-
-	# applies to runner and instances
-	LUA_PATH="${PWD}/lua/?.lua;${PWD}/lua/?/init.lua;" # nvim-tree sources
-	LUA_PATH="${LUA_PATH};${DIR_NVIM_SRC}/?.lua;"      # Nvim sources
-	LUA_PATH="${LUA_PATH};./?.lua;"                    # cwd for tests executing lua
-	export LUA_PATH
-
-	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
-
-	# only used when CMAKE_BUILD_TYPE=Debug
-	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
 
 	# do not enable any profiling, it is Nvim CI specific
 	unset GITHUB_ACTIONS
