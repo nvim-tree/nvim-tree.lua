@@ -122,11 +122,10 @@ functionaltest() {
 	# do not enable any profiling, it is Nvim CI specific
 	unset GITHUB_ACTIONS
 
-	# TODO dev-test-plugin plugin_test.mk: what is -X"$(abspath .deps/xdg)" for?
-
 	"${DIR_NVIM_SRC}/build/bin/nvim" \
 		--clean  \
 		-l "${DIR_NVIM_SRC}/test/runner.lua" \
+		-X"/tmp/nvt_func_xdg" \
 		--helper="${PWD}/test/nvt/func/helper.lua" \
 		"${TEST_FILE}"
 }
