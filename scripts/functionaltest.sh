@@ -126,6 +126,7 @@ functionaltest() {
 
 	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
 
+	# only used when CMAKE_BUILD_TYPE=Debug
 	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
 
 	# do not enable any profiling, it is Nvim CI specific

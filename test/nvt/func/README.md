@@ -100,7 +100,7 @@ nvim-tree sources are available on `$LUA_PATH` for use by the runner and the `&r
 
 When `log.enable` is set, individual test logs will be persistently located at `/tmp/nvt_test.TXX.log`, as `stdpath("log")` is removed after test execution.
 
-Test runner logs will always be appended to `/tmp/nvt_test.runner.log`
+Test runner logs will be appended to `/tmp/nvt_test.runner.log` only when built with `CMAKE_BUILD_TYPE=Debug`
 
 ## Execution
 
