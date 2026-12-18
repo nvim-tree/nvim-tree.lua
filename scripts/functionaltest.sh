@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-# Nvim func test driver, see test/func/README.md and :help dev-test-plugin 
+# Nvim func test driver, see test/func/README.md and :help dev-test-plugin
 
 set -e
 
@@ -12,8 +12,8 @@ fi
 # define $DIR_NVIM_SRC
 . scripts/check-nvim-src.sh
 
-# test instances --listen in $XDG_RUNTIME_DIR when set, otherwise under $TMPDIR which make functionaltest points at the Nvim build
-# use a short one when unset e.g. macOS, so that the Nvim source may be anywhere
+# test instances --listen in $XDG_RUNTIME_DIR when set, otherwise under $TMPDIR which may be defaulted to a long directory
+# use a short $XDG_RUNTIME_DIR when unset e.g. macOS
 if [ -z "${XDG_RUNTIME_DIR}" ]; then
 	export XDG_RUNTIME_DIR="/tmp/nvt_run.$(id -u)"
 	mkdir -p -m 700 "${XDG_RUNTIME_DIR}"
@@ -32,7 +32,7 @@ Tests would fail with "failed to get color map" / "Failed to --listen".
 Please set a shorter \$XDG_RUNTIME_DIR
 
 EOM
-exit 1
+	exit 1
 fi
 
 # print a path relative to $PWD, OS agnostic
