@@ -124,13 +124,12 @@ functionaltest() {
 	LUA_PATH="${LUA_PATH};./?.lua;"                    # cwd for tests executing lua
 	export LUA_PATH
 
-	# let the test runner pick its own VIMRUNTIME
-	unset VIMRUNTIME
+	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
+
+	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
 
 	# do not enable any profiling, it is Nvim CI specific
 	unset GITHUB_ACTIONS
-
-	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
 
 	# TODO dev-test-plugin plugin_test.mk: what is -X"$(abspath .deps/xdg)" for?
 
