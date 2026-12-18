@@ -14,8 +14,6 @@ fi
 # define $DIR_NVIM_SRC
 . scripts/check-nvim-src.sh
 
-# TODO dev-test-plugin create a single build function for live and test
-
 # test instances --listen in $XDG_RUNTIME_DIR when set, otherwise under $TMPDIR which make functionaltest points at the Nvim build
 # use a short one when unset e.g. macOS, so that the Nvim source may be anywhere
 if [ -z "${XDG_RUNTIME_DIR}" ]; then
@@ -61,6 +59,21 @@ usage() {
 	echo "        -h  Show this help"
 }
 
+# before all tests: check for release build type and make Nvim if necessary
+setup() {
+	# CMAKE_BUILD_TYPE is only applied when the Nvim build is first configured
+	if [ -f "${DIR_NVIM_SRC}/build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "${DIR_NVIM_SRC}/build/CMakeCache.txt"; then
+		printf "\nNvim build is not Release, tests will be slower. To rebuild as Release: rm -rf %s/build\n\n" "${DIR_NVIM_SRC}" 1>&2
+	fi
+
+	# build Nvim only if needed
+	if [ ! -f "${DIR_NVIM_SRC}/build/bin/nvim" ]; then
+		cd "${DIR_NVIM_SRC}"
+		make CMAKE_BUILD_TYPE=Release
+		cd -
+	fi
+}
+
 # start a live Nvim session for generating test data
 # nvim startup loosely copied from testnvim.lua
 # $1: optional $NVT_DIR_LIVE
@@ -97,41 +110,31 @@ live() {
 # execute a functional test as per :help dev-test-plugin
 # $1: TEST_FILE relative path
 functionaltest() {
+	setup
+
 	TEST_FILE="$(relpath "${1}")"
 	if [ ! -f "${TEST_FILE}" ] && [ ! -d "${TEST_FILE}" ]; then
 		printf "%s inexistent\n" "${1}" 1>&2
 		exit 1
 	fi
 
-	export NVIM_PRG="${DIR_NVIM_SRC}/build/bin/nvim"
-
-	# CMAKE_BUILD_TYPE is only applied when the Nvim build is first configured
-	if [ -f "${DIR_NVIM_SRC}/build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "${DIR_NVIM_SRC}/build/CMakeCache.txt"; then
-		printf "\nNvim build is not Release, tests will be slower. To rebuild as Release: rm -rf %s/build\n\n" "${DIR_NVIM_SRC}" 1>&2
-	fi
-
-	# build Nvim only if needed
-	if [ ! -f "${NVIM_PRG}" ]; then
-		cd "${DIR_NVIM_SRC}"
-		make CMAKE_BUILD_TYPE=Release
-		cd -
-	fi
-
-	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
-
-	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
-
+	# applies to runner and instances
 	LUA_PATH="${PWD}/lua/?.lua;${PWD}/lua/?/init.lua;" # nvim-tree sources
 	LUA_PATH="${LUA_PATH};${DIR_NVIM_SRC}/?.lua;"      # Nvim sources
 	LUA_PATH="${LUA_PATH};./?.lua;"                    # cwd for tests executing lua
 	export LUA_PATH
 
-	# TODO dev-test-plugin what is -X"$(abspath .deps/xdg)" for?
-	
-	# do not enable any profiling, it is Nvim CI specific
-    unset GITHUB_ACTIONS
+	# let the test runner pick its own VIMRUNTIME
+	unset VIMRUNTIME
 
-	"${NVIM_PRG}" \
+	# do not enable any profiling, it is Nvim CI specific
+	unset GITHUB_ACTIONS
+
+	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
+
+	# TODO dev-test-plugin plugin_test.mk: what is -X"$(abspath .deps/xdg)" for?
+
+	"${DIR_NVIM_SRC}/build/bin/nvim" \
 		--clean  \
 		-l "${DIR_NVIM_SRC}/test/runner.lua" \
 		--helper="${DIR_NVIM_SRC}/test/functional/preload.lua" \

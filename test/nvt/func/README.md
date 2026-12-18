@@ -211,7 +211,7 @@ Note the 18 repeated lines suffixed with `*18` which is optional; the entire scr
 
 It is impractical to generate the `grid` manually, due to the number of `attr_ids` that must be specified, combined and turned on and off. It also has a great performance impact.
 
-Test instances have alternate, simple `NvimTree*` highlight groups defined to allow unambiguous testing, see `appearance/init.lua` definitions when `$NVIM_TEST=1`
+Test instances have alternate, simple `NvimTree*` highlight groups defined to allow unambiguous testing, see `appearance/init.lua` `highlight_test` definitions.
 
 Test specific highlight groups may be added via `nf.create_session` `test.nvt.func.fixtures.HiDefs`
 
