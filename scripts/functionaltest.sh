@@ -127,7 +127,7 @@ functionaltest() {
 	"${DIR_NVIM_SRC}/build/bin/nvim" \
 		--clean  \
 		-l "${DIR_NVIM_SRC}/test/runner.lua" \
-		--helper="${DIR_NVIM_SRC}/test/functional/preload.lua" \
+		--helper="${PWD}/test/nvt/func/helper.lua" \
 		"${TEST_FILE}"
 }
 
