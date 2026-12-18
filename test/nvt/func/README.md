@@ -87,7 +87,7 @@ If a test data directory is passed to `test.nvt.func.fixtures` `create_session`,
 - `#nf.resolve("/tmp/nvt_func/data/f1")` for a cmdline `pos` at the end of a path
 - `nf.resolve_grid([[...]])` for the rare `grid` containing a path e.g. a buffer name in a statusline, which also adjusts the padding following the path
 
-Test instances will run with `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` and `$XDG_STATE_HOME` under `/tmp/nvt_func_xdg`
+Test instances will run with `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` and `$XDG_STATE_HOME` under `/tmp/nvt_func_xdg`
 
 ### Test Runner
 

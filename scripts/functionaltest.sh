@@ -78,6 +78,13 @@ setup() {
 
 	# only used when CMAKE_BUILD_TYPE=Debug
 	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
+
+	# don't use the user's home
+	# we can't use the -X runner option as it's not present in 0.12
+	export XDG_CACHE_HOME="/tmp/nvt_func_xdg/cache"
+	export XDG_CONFIG_HOME="/tmp/nvt_func_xdg/config"
+	export XDG_DATA_HOME="/tmp/nvt_func_xdg/data"
+	export XDG_STATE_HOME="/tmp/nvt_func_xdg/state"
 }
 
 # start a live Nvim session for generating test data
@@ -125,7 +132,6 @@ functionaltest() {
 	"${DIR_NVIM_SRC}/build/bin/nvim" \
 		--clean  \
 		-l "${DIR_NVIM_SRC}/test/runner.lua" \
-		-X"/tmp/nvt_func_xdg" \
 		--helper="${PWD}/test/nvt/func/helper.lua" \
 		"${TEST_FILE}"
 }
