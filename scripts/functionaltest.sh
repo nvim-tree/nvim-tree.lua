@@ -66,11 +66,9 @@ setup() {
 
 	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
 
+	# nvim-tree sources, nvim sources and luajit defaults
 	# applies to runner, instances and live
-	LUA_PATH="${PWD}/lua/?.lua;${PWD}/lua/?/init.lua;" # nvim-tree sources
-	LUA_PATH="${LUA_PATH};${DIR_NVIM_SRC}/?.lua;"      # Nvim sources
-	LUA_PATH="${LUA_PATH};./?.lua;"                    # cwd for tests executing lua
-	export LUA_PATH
+	export LUA_PATH="${PWD}/lua/?.lua;${PWD}/lua/?/init.lua;${DIR_NVIM_SRC}/?.lua;;"
 
 	# only used when CMAKE_BUILD_TYPE=Debug
 	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
