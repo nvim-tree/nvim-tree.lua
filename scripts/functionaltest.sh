@@ -1,8 +1,6 @@
 #!/usr/bin/env sh
 
-# Nvim func test driver, see test/func/README.md
-# exits with number of tests failed
-# this will be eventually be shipped as part of the vim runtime https://github.com/neovim/neovim/issues/34592
+# Nvim func test driver, see test/func/README.md and :help dev-test-plugin 
 
 set -e
 
@@ -37,9 +35,6 @@ EOM
 exit 1
 fi
 
-# optional argument of -l
-NVT_DIR_LIVE=
-
 # print a path relative to $PWD, OS agnostic
 # $1 path
 relpath() {
@@ -54,7 +49,7 @@ usage() {
 	echo
 	echo "    OPTION:"
 	echo "        -a  Execute all tests"
-	echo "        -t  Executes single test file or all under directory, passed as TEST_FILE to Nvim make functionaltest"
+	echo "        -t  Executes single test file or all under directory"
 	echo "        -l  Live environment, optionally using a data directory"
 	echo "        -h  Show this help"
 }
@@ -87,7 +82,7 @@ setup() {
 
 # start a live Nvim session for generating test data
 # nvim startup loosely copied from testnvim.lua
-# $1: optional $NVT_DIR_LIVE
+# $1: optional -l data directory
 live() {
 	setup
 

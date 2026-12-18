@@ -54,7 +54,7 @@ markdown-toc -i test/nvt/func/README.md
 
 Nvim's functional test framework is used. Useful references:
 
-- `:help dev_test-plugin`
+- `:help dev-test-plugin`
 - [`test/functional/ui/screen.lua`](https://github.com/neovim/neovim/blob/master/test/functional/ui/screen.lua)
 
 Test instances have:
@@ -128,7 +128,7 @@ If a `data` directory is given, it will be recursively copied to cwd `/tmp/nvt_f
 
 Test's `data` directory will be used if present.
 
-- `<Leader>u` to dump the entire screen to `/tmp/nvt_live_dump.txt` and open it
+- `<Leader>u` to dump the entire screen to `/tmp/nvt_live_dump.txt` and `vim.ui.open` it
 - `<Leader>r` to resize the screen to 80 x 24, to match tests
 - `<Leader>o` to execute `api.tree.open()`
 
