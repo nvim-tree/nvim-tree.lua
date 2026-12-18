@@ -177,11 +177,3 @@ jobs:
           make CMAKE_BUILD_TYPE=Release
 
       - run: scripts/functionaltest.sh -a
-
-      - name: make test
-        run: |
-          # dirty hack to prevent 0.12.7 from trying to profile when it sees $GITHUB_ACTIONS
-          GITHUB_ACTIONS_STASHED="${GITHUB_ACTIONS}"
-          unset GITHUB_ACTIONS
-          make test
-          export GITHUB_ACTIONS="${GITHUB_ACTIONS_STASHED}"

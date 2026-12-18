@@ -127,6 +127,9 @@ functionaltest() {
 	export LUA_PATH
 
 	# TODO dev-test-plugin what is -X"$(abspath .deps/xdg)" for?
+	
+	# do not enable any profiling, it is Nvim CI specific
+    unset GITHUB_ACTIONS
 
 	"${NVIM_PRG}" \
 		--clean  \
