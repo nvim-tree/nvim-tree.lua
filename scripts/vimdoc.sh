@@ -23,12 +23,6 @@ fi
 # define $DIR_NVIM_SRC
 . scripts/check-nvim-src.sh
 
-# don't use user's local nvim config e.g. treesitter parsers
-export XDG_CACHE_HOME=
-export XDG_CONFIG_HOME=
-export XDG_DATA_HOME=
-export XDG_STATE_HOME=
-
 cleanup() {
 	# remove source link
 	rm -fv "${DIR_NVIM_SRC}/runtime/lua/nvim_tree"
@@ -78,10 +72,9 @@ if [ "${1}" = "doc" ]; then
 	cp -v "scripts/vimdoc_config.lua" "${DIR_NVIM_SRC}/src/gen"
 fi
 
-# run from within Nvim source
-cd "${DIR_NVIM_SRC}"
-make "${1}"
-cd -
+# Nvim doc target will generate our help
+make -C "${DIR_NVIM_SRC}" CMAKE_BUILD_TYPE=Release doc
+
 
 # copy the generated help out
 cp -v "${DIR_NVIM_SRC}/runtime/doc/nvim-tree-lua.txt" "doc"
