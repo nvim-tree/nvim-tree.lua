@@ -170,14 +170,17 @@ screen_setup()
 -- use dark background for readability under dark and light
 vim.o.background = "dark"
 
--- test instance cwd
+-- add nvim-tree as a plugin on &runtimepath and start it
+vim.opt.runtimepath:prepend(vim.fn.getcwd())
+vim.cmd.runtime("plugin/nvim-tree.lua")
+
+-- change to test instance cwd
 local cwd = nu.setup_cwd(os.getenv("NVT_DIR_LIVE"))
 vim.api.nvim_set_current_dir(cwd)
 
 local config = vim.tbl_deep_extend("force", nu.default_config, {
   -- add test specific setup here
 })
-require("nvim-tree.commands").setup()
 require("nvim-tree").setup(config)
 
 -- mappings
