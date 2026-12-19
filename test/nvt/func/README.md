@@ -54,12 +54,11 @@ markdown-toc -i test/nvt/func/README.md
 
 Nvim's functional test framework is used. Useful references:
 
-- `:help dev_test`
+- `:help dev-test-plugin`
 - [`test/functional/ui/screen.lua`](https://github.com/neovim/neovim/blob/master/test/functional/ui/screen.lua)
 
 Test instances have:
 
-- `$NVIM_TEST=1`
 - `_G._nvim_test_id` set to individual test id `TXX`
 
 Nvim sources must be provided at one of these locations, [Execution](#execution) will prompt you with instructions. lua-language-server will add it as a workpsace library.
@@ -76,7 +75,9 @@ nvim-tree specific plumbing and helpers have been added:
 
 ## Directories
 
-Test instances always execute under the hardcoded `/tmp/nvt_func` directory, so that assertions match that root folder. This directory is removed after test execution.
+### Test Instances
+
+Test instances always execute under the hardcoded `/tmp/nvt_func` directory, so that assertions match that root folder. Removed before each test and after successful test execution.
 
 If a test data directory is passed to `test.nvt.func.fixtures` `create_session`, it will be copied to `/tmp/nvt_func/data` and the test instance will execute in that directory.
 
@@ -86,15 +87,24 @@ If a test data directory is passed to `test.nvt.func.fixtures` `create_session`,
 - `#nf.resolve("/tmp/nvt_func/data/f1")` for a cmdline `pos` at the end of a path
 - `nf.resolve_grid([[...]])` for the rare `grid` containing a path e.g. a buffer name in a statusline, which also adjusts the padding following the path
 
-The `nvim-tree.lua` source directory is temporarily linked as `src/nvt/pack/dist/opt/nvim-tree.lua` under the Nvim source.
+Test instances will run with `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` and `$XDG_STATE_HOME` under `/tmp/nvt_func_xdg`. Removed before test run and after successful test execution.
 
-When running functional tests, a temporary `build/Xtest_xdg` directory is created, which contains only links to `runtime`, `src` and `test`, hence we link in a directory that is available at test time.
+### Test Runner
 
-`src` is used instead of `test` to prevent the lua-language-server from finding it during test execution.
+The test runner will be executed from the current directory.
+
+nvim-tree sources are available on the `&runtimepath` of both the runner and instances.
+
+It will run with Nvim sources on `$LUA_PATH`, one of:
+
+- `$DIR_NVIM_SRC`
+- `deps/neovim-stable`
 
 ### Logs
 
-When `log.enable` is set, individual test logs will be persistently located at `/tmp/nvt_test.TXX.log`, as `stdpath("log")` is removed after test execution.
+When `log.enable` is set, individual test logs will be persistently located at `/tmp/nvt_test.TXX.log`, not `stdpath("log")`
+
+Test runner logs will be appended to `/tmp/nvt_test.runner.log` only when Nvim is built with `CMAKE_BUILD_TYPE=Debug`. Removed before test run and after successful test execution.
 
 ## Execution
 
@@ -122,7 +132,7 @@ If a `data` directory is given, it will be recursively copied to cwd `/tmp/nvt_f
 
 Test's `data` directory will be used if present.
 
-- `<Leader>u` to dump the entire screen to `/tmp/nvt_live_dump.txt` and open it
+- `<Leader>u` to dump the entire screen to `/tmp/nvt_live_dump.txt` and `vim.ui.open` it
 - `<Leader>r` to resize the screen to 80 x 24, to match tests
 - `<Leader>o` to execute `api.tree.open()`
 
@@ -205,7 +215,7 @@ Note the 18 repeated lines suffixed with `*18` which is optional; the entire scr
 
 It is impractical to generate the `grid` manually, due to the number of `attr_ids` that must be specified, combined and turned on and off. It also has a great performance impact.
 
-Test instances have alternate, simple `NvimTree*` highlight groups defined to allow unambiguous testing, see `appearance/init.lua` definitions when `$NVIM_TEST=1`
+Test instances have alternate, simple `NvimTree*` highlight groups defined to allow unambiguous testing, see `appearance/init.lua` `highlight_test` definitions.
 
 Test specific highlight groups may be added via `nf.create_session` `test.nvt.func.fixtures.HiDefs`
 
@@ -244,8 +254,6 @@ screen:expect({
 ## Messages
 
 Test instances use `cmdheight=0`, so messages are not shown in the `grid`. Use `ext_messages` when messages need to be asserted.
-
-TODO mention live dump and ensure that messages are explained in all places
 
 In the case of complex or multiline messages, `test.functional.ui.screen.Opts` `ext_messages` may be used to capture messages for finer grained assertion. This will:
 
