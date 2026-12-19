@@ -242,17 +242,17 @@ function M.require_testutil()
 
   if vim.fn.has("nvim-0.13") == 0 then
     -- fenv of the caller
-    local fenv = getfenv(2)
+    local fenv    = getfenv(2)
 
     -- overwrite all with the newly injected globals
-    t.after_each = fenv.after_each
+    t.after_each  = fenv.after_each
     t.before_each = fenv.before_each
-    t.describe = fenv.describe
-    t.finally = fenv.finally
-    t.it = fenv.it
-    t.pending = fenv.pending
-    t.setup = fenv.setup
-    t.teardown = fenv.teardown
+    t.describe    = fenv.describe
+    t.finally     = fenv.finally
+    t.it          = fenv.it
+    t.pending     = fenv.pending
+    t.setup       = fenv.setup
+    t.teardown    = fenv.teardown
   end
 
   return t
