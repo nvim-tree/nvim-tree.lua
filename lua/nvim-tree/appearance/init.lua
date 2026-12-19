@@ -267,7 +267,7 @@ end
 
 ---Create all highlight groups and links. Idempotent.
 function M.highlight()
-  if os.getenv("NVIM_TEST") == "1" then
+  if _G._nvim_test_id then
     highlight_test()
   else
     highlight_main()

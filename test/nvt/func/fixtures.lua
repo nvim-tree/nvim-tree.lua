@@ -53,12 +53,11 @@ function M.create_session(opts)
   -- instantiate a new session (nvim instance) and its screen
   n.clear({
     args = {
-      "--cmd", "set packpath^=" .. nu.env("NVT_FUNC_PACKPATH"),
-      "--cmd", "packadd nvim-tree.lua",
       "--cmd", "set messagesopt=wait:10,history:500",
       "--cmd", "set cmdheight=0",
-    }
+    },
   })
+
   local screen = Screen.new(opts.width, opts.height, screen_opts)
 
   -- create the test instance cwd
@@ -70,6 +69,10 @@ function M.create_session(opts)
     _G.NVT_FUNCTEST_EVENTS = {}
     _G.NVT_FUNCTEST_CLIPBOARD_LINES = {}
     _G._nvim_test_id = nvim_test_id -- used for log file name
+
+    -- add nvim-tree as a plugin on &runtimepath and start it
+    vim.opt.runtimepath:prepend(vim.fn.getcwd())
+    vim.cmd.runtime("plugin/nvim-tree.lua")
 
     -- test intance dir
     vim.api.nvim_set_current_dir(cwd)

@@ -1,8 +1,6 @@
 #!/usr/bin/env sh
 
-# Nvim func test driver, see test/func/README.md
-# exits with number of tests failed
-# this will be eventually be shipped as part of the vim runtime https://github.com/neovim/neovim/issues/34592
+# Nvim func test driver, see test/func/README.md and :help dev-test-plugin
 
 set -e
 
@@ -11,11 +9,14 @@ if [ ! -d "test/nvt/func" ]; then
 	exit 1
 fi
 
+# $RC from tests/live, returned after teardown
+rc=0
+
 # define $DIR_NVIM_SRC
 . scripts/check-nvim-src.sh
 
-# test instances --listen in $XDG_RUNTIME_DIR when set, otherwise under $TMPDIR which make functionaltest points at the Nvim build
-# use a short one when unset e.g. macOS, so that the Nvim source may be anywhere
+# test instances --listen in $XDG_RUNTIME_DIR when set, otherwise under $TMPDIR which may be defaulted to a long directory
+# use a short $XDG_RUNTIME_DIR when unset e.g. macOS
 if [ -z "${XDG_RUNTIME_DIR}" ]; then
 	export XDG_RUNTIME_DIR="/tmp/nvt_run.$(id -u)"
 	mkdir -p -m 700 "${XDG_RUNTIME_DIR}"
@@ -37,27 +38,6 @@ EOM
 	exit 1
 fi
 
-# absolute path of nvim-tree source
-export NVT_DIR_SRC="${PWD}"
-
-# parent directory under which nvim-tree is linked under Nvim source
-# uses src (not test or runtime) to prevent luals from finding it 
-# src can be found in build/Xtest_xdg, which contains only links to runtime, src and test
-# pack/dist/opt is added underneath to satisfy :packadd convention
-export NVT_FUNC_PACKPATH="${DIR_NVIM_SRC}/src/nvt"
-
-# used by make functionaltest; underneath Nvim source
-export TEST_FILE=
-
-# optional argument of -l
-NVT_DIR_LIVE=
-
-# absolute link to nvim-tree source root under Nvim source
-dir_src_linked="${NVT_FUNC_PACKPATH}/pack/dist/opt/nvim-tree.lua"
-
-# $RC from tests/live, returned after teardown
-rc=0
-
 # print a path relative to $PWD, OS agnostic
 # $1 path
 relpath() {
@@ -72,33 +52,54 @@ usage() {
 	echo
 	echo "    OPTION:"
 	echo "        -a  Execute all tests"
-	echo "        -t  Executes single test file or all under directory, passed as TEST_FILE to Nvim make functionaltest"
+	echo "        -t  Executes single test file or all under directory"
 	echo "        -l  Live environment, optionally using a data directory"
 	echo "        -h  Show this help"
 }
 
-# before all tests: links nvim-tree under Nvim source
+# before all tests: check for release build type, build Nvim, set common environment variables
 setup() {
 	teardown
 
-	# nvim-tree source link
-	mkdir -p "$(dirname "${dir_src_linked}")"
-	ln -s "${PWD}" "${dir_src_linked}"
+	# CMAKE_BUILD_TYPE is only applied when the Nvim build is first configured
+	if [ -f "${DIR_NVIM_SRC}/build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "${DIR_NVIM_SRC}/build/CMakeCache.txt"; then
+		printf "\nNvim build is not Release, tests will be slower. To rebuild as Release: rm -rf %s/build\n\n" "${DIR_NVIM_SRC}" 1>&2
+	fi
+
+	# (re)build Nvim
+	make -C "${DIR_NVIM_SRC}" CMAKE_BUILD_TYPE=Release
+
+	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
+
+	# Nvim sources and luajit defaults
+	export LUA_PATH="${DIR_NVIM_SRC}/?.lua;;"
+
+	# only used when CMAKE_BUILD_TYPE=Debug
+	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
+
+	# don't use the user's home
+	# we can't use the -X runner option as it's not present in 0.12
+	export XDG_CACHE_HOME="/tmp/nvt_func_xdg/cache"
+	export XDG_CONFIG_HOME="/tmp/nvt_func_xdg/config"
+	export XDG_DATA_HOME="/tmp/nvt_func_xdg/data"
+	export XDG_STATE_HOME="/tmp/nvt_func_xdg/state"
 }
 
-# after all tests: remove links and test instance directory
+# cleanup on successful execution or before setup
 teardown() {
-	# nvim-tree source link
-	rm -f  "${dir_src_linked}"
-
-	# test/live instance cwd
-	rm -rf "/tmp/nvt_func"
+	if [ ${rc} = 0 ]; then
+		rm -rf "/tmp/nvt_func"
+		rm -rf "/tmp/nvt_func_xdg"
+		rm -f "/tmp/nvt_test.runner.log"
+	fi
 }
 
 # start a live Nvim session for generating test data
 # nvim startup loosely copied from testnvim.lua
-# $1: optional $NVT_DIR_LIVE
+# $1: optional -l data directory
 live() {
+	setup
+
 	if [ -n "${1}" ]; then
 		rel="$(relpath "${1}")"
 		if [ ! -d "${rel}" ]; then
@@ -108,53 +109,39 @@ live() {
 		export NVT_DIR_LIVE="${rel}"
 	fi
 
-	setup
-
-	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
-
 	"${DIR_NVIM_SRC}/build/bin/nvim" \
 		--clean \
 		--noplugin \
 		-u "test/nvt/func/init_live.lua" \
 		-i NONE \
-		--cmd "set shortmess+=IS background=light noswapfile noautoindent startofline laststatus=1 undodir=. directory=. viewdir=. backupdir=. belloff= wildoptions-=pum joinspaces noshowcmd noruler nomore redrawdebug=invalid shada=!,'100,<50,s10,h statusline=%<%f\ %{%nvim_eval_statusline('%h%w%m%r',\ {'maxwidth':\ 30}).width\ >\ 0\ ?\ '%h%w%m%r\ '\ :\ ''%}%=%{%\ &showcmdloc\ ==\ 'statusline'\ ?\ '%-10.S\ '\ :\ ''\ %}%{%\ exists('b:keymap_name')\ ?\ '<'..b:keymap_name..'>\ '\ :\ ''\ %}%{%\ &ruler\ ?\ (\ &rulerformat\ ==\ ''\ ?\ '%-14.(%l,%c%V%)\ %P'\ :\ &rulerformat\ )\ :\ ''\ %}" \
+		--cmd "set shortmess+=IS background=light noswapfile noautoindent startofline laststatus=1 undodir=. directory=. viewdir=. backupdir=. belloff= wildoptions-=pum joinspaces noshowcmd noruler nomore redrawdebug=invalid shada=!,'100,<50,s10,h statusline=%<%f\ %{%nvim_eval_statusline('%h%w%m%r',\ {'maxwidth':\ 30}).width\ >\ 0\ ?\ '%h%w%m%r\ '\ :\ ''%}%=%{%\ &showcmdloc\ ==\ 'statusline'\ ?\ '%-10.S\ '\ :\ ''\ %}%{%\ exists('b:keymap_name')\ ?\ '<'..b:keymap_name..'>\ '\ :\ ''\ %}%{%\ &ruler\ ?\ &rulerformat\ :\ ''\ %} rulerformat=%18(%l,%c%V%=%P%)" \
 		--cmd "comclear | mapclear | mapclear!" \
-		--cmd "set packpath^=${NVT_FUNC_PACKPATH}" \
 		--cmd "lua dofile('${VIMRUNTIME}/colors/vim.lua')" \
-		--cmd "packadd nvim-tree.lua" \
 		|| rc=$?
 
 	teardown
 }
 
-# execute make functionaltest, exporting necessary TEST_* variables
+# execute a functional test as per :help dev-test-plugin
 # $1: TEST_FILE relative path
-make_functionaltest() {
-	rel="$(relpath "${1}")"
-	if [ ! -f "${rel}" ] && [ ! -d "${rel}" ]; then
+functionaltest() {
+	setup
+
+	TEST_FILE="$(relpath "${1}")"
+	if [ ! -f "${TEST_FILE}" ] && [ ! -d "${TEST_FILE}" ]; then
 		printf "%s inexistent\n" "${1}" 1>&2
 		exit 1
 	fi
 
-	setup
+	# do not enable any profiling, it is Nvim CI specific
+	unset GITHUB_ACTIONS
 
-	export TEST_FILE="${dir_src_linked}/${rel}"
-
-	# append nvim-tree lua/test to package.path, so that tests themselves may access nvim-tree source
-	export TEST_ARGS="${TEST_ARGS} --lpath=${dir_src_linked}/?.lua --lpath=${dir_src_linked}/lua/?.lua --lpath=${dir_src_linked}/lua/?/init.lua"
-
-	# export TEST_COLORS=false
-
-	# cmake must be run from nvim source root
-	cd "${DIR_NVIM_SRC}"
-
-	# CMAKE_BUILD_TYPE is only applied when the Nvim build is first configured
-	if [ -f "build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "build/CMakeCache.txt"; then
-		printf "\nNvim build is not Release, tests will be slower. To rebuild as Release: rm -rf %s/build\n\n" "${DIR_NVIM_SRC}" 1>&2
-	fi
-
-	# don't exit on failure, just note it
-	make functionaltest CMAKE_BUILD_TYPE=Release || rc=$?
+	"${DIR_NVIM_SRC}/build/bin/nvim" \
+		--clean  \
+		-l "${DIR_NVIM_SRC}/test/runner.lua" \
+		--helper="${PWD}/test/nvt/func/helper.lua" \
+		"${TEST_FILE}" \
+		|| rc=$?
 
 	teardown
 }
@@ -166,7 +153,7 @@ fi
 while getopts "ahlt:" o; do
 	case "${o}" in
 		a)
-			make_functionaltest "test/nvt/func"
+			functionaltest "test/nvt/func"
 			;;
 		h)
 			usage
@@ -177,7 +164,7 @@ while getopts "ahlt:" o; do
 			live "${1}"
 			;;
 		t)
-			make_functionaltest "${OPTARG}"
+			functionaltest "${OPTARG}"
 			;;
 		*)
 			usage >&2

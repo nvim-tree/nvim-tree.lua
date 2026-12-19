@@ -37,18 +37,12 @@ function M.env(name)
   return val
 end
 
----Execute vim.system and waits
----Assers RC=0 only for nvim > 0.12
+---Execute vim.system and blocks until completion
+---Asserts RC == 0
 ---@param cmd string[] Command to execute
 function M.sys(cmd)
-  if vim.system then
-    local out = vim.system(cmd):wait()
-    assert(out.code == 0, vim.inspect(out))
-  else
-    -- vim.system and n.system are not available for neovim 0.12 func tests
-    -- this will fail silently
-    require("test.functional.testnvim")().fn.system(cmd)
-  end
+  local out = vim.system(cmd):wait()
+  assert(out.code == 0, vim.inspect(out))
 end
 
 ---Create /tmp/nvt_func or populated /tmp/nvt_func/data
@@ -63,13 +57,12 @@ function M.setup_cwd(dir_data)
 
   -- if data is present, recursively copy it and use that as cwd
   if dir_data then
-    local abs_dir_data = M.env("NVT_DIR_SRC") .. "/" .. dir_data
-    local stat, err = vim.uv.fs_stat(abs_dir_data)
+    local stat, err = vim.uv.fs_stat(dir_data)
     assert(not err,                           err)
-    assert(stat and stat.type == "directory", abs_dir_data .. " not a directory")
+    assert(stat and stat.type == "directory", dir_data .. " not a directory")
 
     cwd = cwd .. "/data"
-    M.sys({ "cp", "-p", "-R", abs_dir_data, cwd })
+    M.sys({ "cp", "-p", "-R", dir_data, cwd })
   end
 
   return cwd
