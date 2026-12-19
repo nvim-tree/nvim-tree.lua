@@ -9,6 +9,9 @@ if [ ! -d "test/nvt/func" ]; then
 	exit 1
 fi
 
+# $RC from tests/live, returned after teardown
+rc=0
+
 # define $DIR_NVIM_SRC
 . scripts/check-nvim-src.sh
 
@@ -56,6 +59,8 @@ usage() {
 
 # before all tests: check for release build type, build Nvim, set common environment variables
 setup() {
+	teardown
+
 	# CMAKE_BUILD_TYPE is only applied when the Nvim build is first configured
 	if [ -f "${DIR_NVIM_SRC}/build/CMakeCache.txt" ] && ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "${DIR_NVIM_SRC}/build/CMakeCache.txt"; then
 		printf "\nNvim build is not Release, tests will be slower. To rebuild as Release: rm -rf %s/build\n\n" "${DIR_NVIM_SRC}" 1>&2
@@ -81,14 +86,20 @@ setup() {
 	export XDG_STATE_HOME="/tmp/nvt_func_xdg/state"
 }
 
+# cleanup on successful execution or before setup
+teardown() {
+	if [ ${rc} = 0 ]; then
+		rm -rf "/tmp/nvt_func"
+		rm -rf "/tmp/nvt_func_xdg"
+		rm -f "/tmp/nvt_test.runner.log"
+	fi
+}
+
 # start a live Nvim session for generating test data
 # nvim startup loosely copied from testnvim.lua
 # $1: optional -l data directory
 live() {
 	setup
-
-	# lazily remove any previous data
-	rm -rf "/tmp/nvt_func"
 
 	if [ -n "${1}" ]; then
 		rel="$(relpath "${1}")"
@@ -106,7 +117,10 @@ live() {
 		-i NONE \
 		--cmd "set shortmess+=IS background=light noswapfile noautoindent startofline laststatus=1 undodir=. directory=. viewdir=. backupdir=. belloff= wildoptions-=pum joinspaces noshowcmd noruler nomore redrawdebug=invalid shada=!,'100,<50,s10,h statusline=%<%f\ %{%nvim_eval_statusline('%h%w%m%r',\ {'maxwidth':\ 30}).width\ >\ 0\ ?\ '%h%w%m%r\ '\ :\ ''%}%=%{%\ &showcmdloc\ ==\ 'statusline'\ ?\ '%-10.S\ '\ :\ ''\ %}%{%\ exists('b:keymap_name')\ ?\ '<'..b:keymap_name..'>\ '\ :\ ''\ %}%{%\ &ruler\ ?\ &rulerformat\ :\ ''\ %} rulerformat=%18(%l,%c%V%=%P%)" \
 		--cmd "comclear | mapclear | mapclear!" \
-		--cmd "lua dofile('${VIMRUNTIME}/colors/vim.lua')"
+		--cmd "lua dofile('${VIMRUNTIME}/colors/vim.lua')" \
+		|| rc=$?
+
+	teardown
 }
 
 # execute a functional test as per :help dev-test-plugin
@@ -127,7 +141,10 @@ functionaltest() {
 		--clean  \
 		-l "${DIR_NVIM_SRC}/test/runner.lua" \
 		--helper="${PWD}/test/nvt/func/helper.lua" \
-		"${TEST_FILE}"
+		"${TEST_FILE}" \
+		|| rc=$?
+
+	teardown
 }
 
 if [ ${#} -lt 1 ]; then
@@ -156,3 +173,5 @@ while getopts "ahlt:" o; do
 			;;
 	esac
 done
+
+exit "${rc}"

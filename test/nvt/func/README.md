@@ -77,7 +77,7 @@ nvim-tree specific plumbing and helpers have been added:
 
 ### Test Instances
 
-Test instances always execute under the hardcoded `/tmp/nvt_func` directory, so that assertions match that root folder. This directory is removed after test execution.
+Test instances always execute under the hardcoded `/tmp/nvt_func` directory, so that assertions match that root folder. Removed before each test and after successful test execution.
 
 If a test data directory is passed to `test.nvt.func.fixtures` `create_session`, it will be copied to `/tmp/nvt_func/data` and the test instance will execute in that directory.
 
@@ -87,7 +87,7 @@ If a test data directory is passed to `test.nvt.func.fixtures` `create_session`,
 - `#nf.resolve("/tmp/nvt_func/data/f1")` for a cmdline `pos` at the end of a path
 - `nf.resolve_grid([[...]])` for the rare `grid` containing a path e.g. a buffer name in a statusline, which also adjusts the padding following the path
 
-Test instances will run with `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` and `$XDG_STATE_HOME` under `/tmp/nvt_func_xdg`
+Test instances will run with `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` and `$XDG_STATE_HOME` under `/tmp/nvt_func_xdg`. Removed before test run and after successful test execution.
 
 ### Test Runner
 
@@ -100,9 +100,9 @@ nvim-tree sources are available on `$LUA_PATH` for use by the runner and the `&r
 
 ### Logs
 
-When `log.enable` is set, individual test logs will be persistently located at `/tmp/nvt_test.TXX.log`, as `stdpath("log")` is removed after test execution.
+When `log.enable` is set, individual test logs will be persistently located at `/tmp/nvt_test.TXX.log`, not `stdpath("log")`
 
-Test runner logs will be appended to `/tmp/nvt_test.runner.log` only when built with `CMAKE_BUILD_TYPE=Debug`
+Test runner logs will be appended to `/tmp/nvt_test.runner.log` only when Nvim is built with `CMAKE_BUILD_TYPE=Debug`. Removed before test run and after successful test execution.
 
 ## Execution
 
