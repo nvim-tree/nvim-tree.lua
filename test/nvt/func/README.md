@@ -91,12 +91,14 @@ Test instances will run with `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`, `$XDG_DATA_H
 
 ### Test Runner
 
-The test runner will be executed from the current directory. It will run with Nvim sources at one of:
+The test runner will be executed from the current directory.
+
+nvim-tree sources are available on the `&runtimepath` of both the runner and instances.
+
+It will run with Nvim sources on `$LUA_PATH`, one of:
 
 - `$DIR_NVIM_SRC`
 - `deps/neovim-stable`
-
-nvim-tree sources are available on `$LUA_PATH` for use by the runner and the `&runtimepath` of instances.
 
 ### Logs
 
