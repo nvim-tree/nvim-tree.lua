@@ -38,17 +38,11 @@ function M.env(name)
 end
 
 ---Execute vim.system and waits
----Assers RC=0 only for nvim > 0.12
+---Asserts RC=0
 ---@param cmd string[] Command to execute
 function M.sys(cmd)
-  if vim.system then
-    local out = vim.system(cmd):wait()
-    assert(out.code == 0, vim.inspect(out))
-  else
-    -- vim.system and n.system are not available for neovim 0.12 func tests
-    -- this will fail silently
-    require("test.functional.testnvim")().fn.system(cmd)
-  end
+  local out = vim.system(cmd):wait()
+  assert(out.code == 0, vim.inspect(out))
 end
 
 ---Create /tmp/nvt_func or populated /tmp/nvt_func/data
