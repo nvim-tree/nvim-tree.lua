@@ -2,6 +2,7 @@ local n = require("test.functional.testnvim")()
 local nf = require("test.nvt.func.fixtures")
 local t = nf.require_testutil()
 
+
 t.before_each(function()
   nf.create_session({
     data = "test/nvt/func/tree/get_nodes_data",
