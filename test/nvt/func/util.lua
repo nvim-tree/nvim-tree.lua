@@ -37,8 +37,8 @@ function M.env(name)
   return val
 end
 
----Execute vim.system and waits
----Asserts RC=0
+---Execute vim.system and blocks until completion
+---Asserts RC == 0
 ---@param cmd string[] Command to execute
 function M.sys(cmd)
   local out = vim.system(cmd):wait()
