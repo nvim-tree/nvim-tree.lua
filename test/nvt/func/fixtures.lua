@@ -234,9 +234,10 @@ function M.poke_eventloop(what)
   end
 end
 
----Requires test.testutils
+---Requires test.testutil
+---Must be called at the top level of the spec file: with the other requires
 ---0.12 only: hydrates missing functions with globals injected into fenv of the spec file
----@return table test.testutil
+---@return test.testutil
 function M.require_testutil()
   local t = require("test.testutil")
 
