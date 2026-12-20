@@ -1,11 +1,7 @@
-local t = require("test.testutil")
 require("test.functional.testnvim")()
 local nf = require("test.nvt.func.fixtures")
+local t = nf.require_testutil()
 local na = require("test.nvt.func.asserts")
-
--- 0.12 global compatibility
----@diagnostic disable-next-line: inject-field, undefined-global
-t.describe, t.it, t.before_each = t.describe or describe, t.it or it, t.before_each or before_each
 
 
 --- @type test.functional.ui.screen
