@@ -234,4 +234,29 @@ function M.poke_eventloop(what)
   end
 end
 
+---Requires test.testutil
+---Must be called at the top level of the spec file: with the other requires
+---0.12 only: hydrates missing functions with globals injected into fenv of the spec file
+---@return test.testutil
+function M.require_testutil()
+  local t = require("test.testutil")
+
+  if vim.fn.has("nvim-0.13") == 0 then
+    -- fenv of the caller
+    local fenv    = getfenv(2)
+
+    -- overwrite all with the newly injected globals
+    t.after_each  = fenv.after_each
+    t.before_each = fenv.before_each
+    t.describe    = fenv.describe
+    t.finally     = fenv.finally
+    t.it          = fenv.it
+    t.pending     = fenv.pending
+    t.setup       = fenv.setup
+    t.teardown    = fenv.teardown
+  end
+
+  return t
+end
+
 return M
