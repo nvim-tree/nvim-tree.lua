@@ -124,11 +124,42 @@ NvimTree_1 [-]                 [No Name]                                        
     t.eq(expected, actual)
   end)
 
+  t.it("load ok bad path", function()
+    -- bad path
+    nf.nvt_setup({
+      bookmarks = {
+        persist = "/invalid/path",
+      }
+    })
+
+    nf.feed_sync({
+      ":NvimTreeOpen<CR>",
+    })
+
+    -- failure to load is not reported
+    screen:expect({
+      attr_ids = {},
+      grid = [[
+  ^data                        │                                                 |
+    d1                      │~                                                |
+     f1                      │~                                                |
+~                             │~                                                |*20
+NvimTree_1 [-]                 [No Name]                                        |
+]],
+    })
+
+    -- persistence should not be disabled
+    local config = n.exec_lua(function()
+      return require("nvim-tree.api").config.global()
+    end)
+    t.eq(config.bookmarks.persist, "/invalid/path", "config.bookmarks.persist was changed")
+  end)
+
   t.it("save fail bad path", function()
     -- bad path
     nf.nvt_setup({
       bookmarks = {
-        persist = "/foo/bar/baz",
+        persist = "/invalid/path",
       }
     })
 
@@ -140,7 +171,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
     screen:expect({
       messages = {
-        { content = { { "[NvimTree] Invalid bookmarks.persist, disabling persistence: /foo/bar/baz: No such file or directory", "WarningMsg" } }, history = true, kind = "echomsg", },
+        { content = { { "[NvimTree] Invalid bookmarks.persist, disabling persistence: /invalid/path: No such file or directory", "WarningMsg" } }, history = true, kind = "echomsg", },
       },
       attr_ids = {},
       grid = [[
@@ -159,14 +190,61 @@ NvimTree_1 [-]                 [No Name]                                        
     t.eq(config.bookmarks.persist, false, "config.bookmarks.persist was not disabled")
   end)
 
-  t.pending("load fail bad path", function()
-    -- nop
-    --   or
-    -- notify.warn(string.format("Failed to load bookmarks: %s", loaded_marks))
-  end)
+  t.it("load fail bad data", function()
+    local bad_json = "[bad json("
 
-  t.pending("load fail bad data", function()
-    -- notify.warn(string.format("Failed to load bookmarks: %s", loaded_marks))
+    -- create a bad marks file
+    nu.write_file(marks_json, bad_json)
+
+    nf.feed_sync({
+      ":NvimTreeOpen<CR>",
+    })
+
+    -- error is reported
+    screen:expect({
+      messages = {
+        { content = { { "[NvimTree] Failed to load bookmarks: .../test-neovim-functionaltest/lua/nvim-tree/marks/init.lua:50: Expected value but found invalid token at character 2", "WarningMsg" } }, history = true, kind = "echomsg", },
+      },
+      attr_ids = {},
+      grid = [[
+  ^data                        │                                                 |
+    d1                      │~                                                |
+     f1                      │~                                                |
+     marks.json              │~                                                |
+~                             │~                                                |*19
+NvimTree_1 [-]                 [No Name]                                        |
+]],
+    })
+
+    t.eq(bad_json, nu.read_file(marks_json), "marks file changed")
+
+    -- create a mark
+    nf.feed_sync({
+      ":NvimTreeOpen<CR>",
+      "<down>",
+      "m",
+    })
+
+    screen:expect({
+      messages = {
+      },
+      attr_ids = {},
+      grid = [[
+  data                        │                                                 |
+󰆤 ^  d1                      │~                                                |
+     f1                      │~                                                |
+     marks.json              │~                                                |
+~                             │~                                                |*19
+NvimTree_1 [-]                 [No Name]                                        |
+]],
+    })
+
+    -- file is overwritten with good data
+    local actual = vim.json.decode(nu.read_file(marks_json))
+    local expected = {
+      nf.resolve("/tmp/nvt_func/data/d1"),
+    }
+    t.eq(expected, actual)
   end)
 end)
 
