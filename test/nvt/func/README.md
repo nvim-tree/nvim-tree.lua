@@ -290,9 +290,9 @@ na.events_received({
 
 # Productivity Tips
 
-## Data Above To Spec
+## Data Dirs Next To Spec
 
-Sort just functional tests so that the data and spec are together in the tree:
+Sort just the functional tests so that the data and spec are together in the tree:
 
 ```lua
 sorter = function(nodes)

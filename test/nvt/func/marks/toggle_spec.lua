@@ -9,6 +9,9 @@ t.before_each(function()
   screen = nf.create_session({
     data = "test/nvt/func/marks/toggle_data",
   })
+
+  -- git doesn't track empty directories
+  vim.fn.mkdir(nf.resolve("/tmp/nvt_func/data/d3"))
 end)
 
 

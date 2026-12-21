@@ -94,7 +94,7 @@ function M.unresolve_grid(grid)
   end))
 end
 
----Return the contents of a file
+---Return the contents of a file, assert fail on any error
 ---@param path string absolute
 ---@return any
 function M.read_file(path)
@@ -108,7 +108,7 @@ function M.read_file(path)
   return content
 end
 
----Write to a file
+---Write to a file, assert fail on any error
 ---@param path string absolute
 ---@param content? any
 function M.write_file(path, content)
