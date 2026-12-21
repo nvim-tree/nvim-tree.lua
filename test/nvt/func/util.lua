@@ -94,4 +94,30 @@ function M.unresolve_grid(grid)
   end))
 end
 
+---Return the contents of a file
+---@param path string absolute
+---@return any
+function M.read_file(path)
+  local file, errmsg = io.open(path, "r")
+  assert(file and not errmsg, errmsg)
+
+  local content = file:read("*all")
+
+  file:close()
+
+  return content
+end
+
+---Write to a file
+---@param path string absolute
+---@param content? any
+function M.write_file(path, content)
+  local file, errmsg = io.open(path, "w")
+  assert(file and not errmsg, errmsg)
+
+  file:write(content)
+
+  file:close()
+end
+
 return M
