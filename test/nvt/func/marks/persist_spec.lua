@@ -1,3 +1,4 @@
+local n = require("test.functional.testnvim")()
 local nf = require("test.nvt.func.fixtures")
 local t = nf.require_testutil()
 local nu = require("test.nvt.func.util")
@@ -123,12 +124,39 @@ NvimTree_1 [-]                 [No Name]                                        
     t.eq(expected, actual)
   end)
 
-  t.pending("save fail", function()
-    -- notify.warn(string.format("Invalid bookmarks.persist, disabling persistence: %s", errmsg))
-    -- opts.bookmarks.persist = false
-  end)
+  t.it("save fail bad path", function()
+    -- bad path
+    nf.nvt_setup({
+      bookmarks = {
+        persist = "/foo/bar/baz",
+      }
+    })
 
-  t.pending("save fail bad path", function()
+    nf.feed_sync({
+      ":NvimTreeOpen<CR>",
+      "<down>",
+      "m",
+    })
+
+    screen:expect({
+      messages = {
+        { content = { { "[NvimTree] Invalid bookmarks.persist, disabling persistence: /foo/bar/baz: No such file or directory", "WarningMsg" } }, history = true, kind = "echomsg", },
+      },
+      attr_ids = {},
+      grid = [[
+  data                        │                                                 |
+󰆤 ^  d1                      │~                                                |
+     f1                      │~                                                |
+~                             │~                                                |*20
+NvimTree_1 [-]                 [No Name]                                        |
+]],
+    })
+
+    -- persistence should be disabled
+    local config = n.exec_lua(function()
+      return require("nvim-tree.api").config.global()
+    end)
+    t.eq(config.bookmarks.persist, false, "config.bookmarks.persist was not disabled")
   end)
 
   t.pending("load fail bad path", function()
