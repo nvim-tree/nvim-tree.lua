@@ -203,7 +203,7 @@ NvimTree_1 [-]                 [No Name]                                        
     -- error is reported
     screen:expect({
       messages = {
-        { content = { { "[NvimTree] Failed to load bookmarks: .../test-neovim-functionaltest/lua/nvim-tree/marks/init.lua:50: Expected value but found invalid token at character 2", "WarningMsg" } }, history = true, kind = "echomsg", },
+        { content = { { "[NvimTree] Failed to load bookmarks: Expected value but found invalid token at character 2", "WarningMsg" } }, history = true, kind = "echomsg", },
       },
       attr_ids = {},
       grid = [[
