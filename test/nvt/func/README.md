@@ -287,3 +287,21 @@ na.events_received({
   { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/d 1/d 1 f 1", }, },
 })
 ```
+
+# Productivity Tips
+
+## Data Dirs Next To Spec
+
+Sort just the functional tests so that the data and spec are together in the tree:
+
+```lua
+sorter = function(nodes)
+  if #nodes > 0 and nodes[1].absolute_path:find("test/nvt/func", 1, true) then
+    table.sort(nodes, function(a, b)
+      return a.name <= b.name
+    end)
+  else
+    return "name"
+  end
+end,
+

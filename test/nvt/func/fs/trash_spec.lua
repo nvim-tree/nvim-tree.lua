@@ -8,11 +8,8 @@ local na = require("test.nvt.func.asserts")
 local screen
 
 
----@param config nvim_tree.config
----@return test.functional.ui.screen
-local function create_trash_session(config)
+t.before_each(function()
   screen = nf.create_session({
-    config = config,
     data = "test/nvt/func/fs/trash_data",
     screen_opts = {
       ext_messages = true,
@@ -25,14 +22,12 @@ local function create_trash_session(config)
   nf.event_subscribe(Event.FileRemoved)
   nf.event_subscribe(Event.WillRemoveFile)
   nf.event_subscribe(Event.FolderRemoved)
-
-  return screen
-end
+end)
 
 
 t.describe("fs.trash", function()
   t.it("single file buffer deleted", function()
-    screen = create_trash_session({
+    nf.nvt_setup({
       trash = {
         cmd = "rm -rf ",
       }
@@ -80,7 +75,7 @@ t.describe("fs.trash", function()
 
 
   t.it("single dir", function()
-    screen = create_trash_session({
+    nf.nvt_setup({
       trash = {
         cmd = "rm -rf ",
       }
@@ -125,7 +120,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
 
   t.it("many", function()
-    screen = create_trash_session({
+    nf.nvt_setup({
       trash = {
         cmd = "rm -rf ",
       }
@@ -179,7 +174,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
 
   t.it("invalid trash.cmd", function()
-    screen = create_trash_session({
+    nf.nvt_setup({
       trash = {
         cmd = "foobarbaz",
       }
@@ -224,7 +219,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
 
   t.it("ignore root", function()
-    screen = create_trash_session({})
+    nf.nvt_setup({})
 
     nf.feed_sync({
       ":NvimTreeOpen<CR>",
@@ -255,7 +250,7 @@ NvimTree_1 [-]                 [No Name]                                        
 
 
   t.it("many multiple failures", function()
-    screen = create_trash_session({
+    nf.nvt_setup({
       trash = {
         -- fails unless nf.resolve("/tmp/nvt_func/data/f 1"), prints identical error message as vim.fn.jobstart completion time is nondeterministic
         cmd = "./trash_fail.sh",
