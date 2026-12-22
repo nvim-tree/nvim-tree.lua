@@ -144,13 +144,15 @@ local function live_dump()
     return rendered
   end
 
-  local lines = {}
+  local lines = { "screen:expect({" }
 
   -- maybe messages
   vim.list_extend(lines, render_messages())
 
   -- always grid
   vim.list_extend(lines, render_grid())
+
+  table.insert(lines, "})")
 
   -- dump to file, writefile needs multiline messages split
   local file_lines = {}
@@ -178,8 +180,13 @@ vim.cmd.runtime("plugin/nvim-tree.lua")
 local cwd = nu.setup_cwd(os.getenv("NVT_DIR_LIVE"))
 vim.api.nvim_set_current_dir(cwd)
 
+nu.write_file("marks.json", "[invalid json(")
+
 local config = vim.tbl_deep_extend("force", nu.default_config, {
   -- add test specific setup here
+  bookmarks = {
+    persist = "/tmp/nvt_func/data/marks.json",
+  }
 })
 require("nvim-tree").setup(config)
 

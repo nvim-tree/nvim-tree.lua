@@ -216,7 +216,7 @@ NvimTree_1 [-]                 [No Name]                                        
 ]],
     })
 
-    t.eq(bad_json, nu.read_file(marks_json), "marks file changed")
+    t.eq(bad_json, nu.read_file(marks_json), "bad marks file changed")
 
     -- create a mark
     nf.feed_sync({
@@ -244,7 +244,7 @@ NvimTree_1 [-]                 [No Name]                                        
     local expected = {
       nf.resolve("/tmp/nvt_func/data/d1"),
     }
-    t.eq(expected, actual)
+    t.eq(expected, actual, "marks file not overwritten")
   end)
 end)
 
