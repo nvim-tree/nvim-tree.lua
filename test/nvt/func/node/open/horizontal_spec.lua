@@ -44,6 +44,11 @@ NvimTree_1 [-]                 f1                                               
     -- the window picker only prints its prompt when cmdheight > 0
     n.command("set cmdheight=1")
 
+    -- user's stl fillchars to temporarily remove
+    n.exec_lua(function()
+      vim.o.fillchars = "stl:S,stlnc:N,wbr:W"
+    end)
+
     nf.feed_sync({
       ":e f1<CR>",
       "<C-w><C-v>",
@@ -67,6 +72,7 @@ Pick window: ^                                                                  
       "b",
     })
 
+    -- fillchars back
     screen:expect({
       attr_ids = {},
       grid = [[
@@ -74,13 +80,19 @@ Pick window: ^                                                                  
      f1                      │~                       │~                       |
      f2                      │~                       │~                       |
 ~                             │~                       │~                       |*8
-~                             │~                       │f2                      |
+~                             │~                       │f2 SSSSSSSSSSSSSSSSSSSSS|
 ~                             │~                       │f1                      |
 ~                             │~                       │~                       |*9
-NvimTree_1 [-]                 f1                       f1                      |
+NvimTree_1 [-] NNNNNNNNNNNNNNNNf1 NNNNNNNNNNNNNNNNNNNNNNf1 NNNNNNNNNNNNNNNNNNNNN|
                                                                                 |
-      ]],
+]],
     })
+
+    -- fillchars should be identical
+    local fillchars = n.exec_lua(function()
+      return vim.o.fillchars
+    end)
+    t.eq(fillchars, "stl:S,stlnc:N,wbr:W", "fillchars has not been properly restored")
   end)
 
 
