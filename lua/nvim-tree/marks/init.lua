@@ -47,7 +47,11 @@ local function load_bookmarks(opts)
     local content = file:read("*all")
     file:close()
     if content and content ~= "" then
-      local data = vim.json.decode(content)
+      local ok, data = pcall(vim.json.decode, content)
+      if not ok then
+        notify.warn(string.format("Failed to load bookmarks from %s: %s", storepath, data))
+        return {}
+      end
       local marks = {}
       for _, path in ipairs(data) do
         -- Store as boolean initially; will be lazily resolved to node on first access
