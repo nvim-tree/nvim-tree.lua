@@ -49,7 +49,7 @@ local function load_bookmarks(opts)
     if content and content ~= "" then
       local ok, data = pcall(vim.json.decode, content)
       if not ok then
-        notify.warn(string.format("Failed to load bookmarks: %s", data))
+        notify.warn(string.format("Failed to load bookmarks from %s: %s", storepath, data))
         return {}
       end
       local marks = {}

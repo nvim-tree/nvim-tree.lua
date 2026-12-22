@@ -180,13 +180,8 @@ vim.cmd.runtime("plugin/nvim-tree.lua")
 local cwd = nu.setup_cwd(os.getenv("NVT_DIR_LIVE"))
 vim.api.nvim_set_current_dir(cwd)
 
-nu.write_file("marks.json", "[invalid json(")
-
 local config = vim.tbl_deep_extend("force", nu.default_config, {
   -- add test specific setup here
-  bookmarks = {
-    persist = "/tmp/nvt_func/data/marks.json",
-  }
 })
 require("nvim-tree").setup(config)
 

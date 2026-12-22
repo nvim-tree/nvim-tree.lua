@@ -203,7 +203,7 @@ NvimTree_1 [-]                 [No Name]                                        
     -- error is reported
     screen:expect({
       messages = {
-        { content = { { "[NvimTree] Failed to load bookmarks: Expected value but found invalid token at character 2", "WarningMsg" } }, history = true, kind = "echomsg", },
+        { content = { { nf.resolve("[NvimTree] Failed to load bookmarks from /tmp/nvt_func/data/marks.json: Expected value but found invalid token at character 2"), "WarningMsg" } }, history = true, kind = "echomsg", },
       },
       attr_ids = {},
       grid = [[
