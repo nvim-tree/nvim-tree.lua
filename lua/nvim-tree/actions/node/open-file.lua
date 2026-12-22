@@ -78,14 +78,18 @@ local function pick_win_id()
   local win_map = {}
   local laststatus = vim.o.laststatus
   vim.o.laststatus = 2
-
-  -- maybe remove stl fillchars, restored afterwards
   local fillchars = vim.opt.fillchars:get()
-  if type(fillchars) == "table" then
-    local fillchars_no_stl = vim.deepcopy(fillchars)
-    fillchars_no_stl.stl = nil
-    fillchars_no_stl.stlnc = nil
-    vim.opt.fillchars = fillchars_no_stl
+  local stl = fillchars and fillchars.stl
+  local stlnc = fillchars and fillchars.stlnc
+  fillchars.stl = nil
+  fillchars.stlnc = nil
+
+  --- TODO see #3357 - Option:remove and Option:append should be used instead of directly assigning to the Option
+  ---@diagnostic disable-next-line: assign-type-mismatch
+  vim.opt.fillchars = fillchars
+  if fillchars then
+    fillchars.stl = stl
+    fillchars.stlnc = stlnc
   end
 
   local tabpage = vim.api.nvim_get_current_tabpage()
@@ -157,11 +161,7 @@ local function pick_win_id()
   end
 
   vim.o.laststatus = laststatus
-
-  -- restore fillchars to original value if we modified it
-  if type(fillchars) == "table" then
-    vim.opt.fillchars = fillchars
-  end
+  vim.opt.fillchars = fillchars
 
   if not vim.tbl_contains(vim.split(config.g.actions.open_file.window_picker.chars, ""), resp) then
     return
