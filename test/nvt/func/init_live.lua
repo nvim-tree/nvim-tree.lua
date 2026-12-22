@@ -144,13 +144,15 @@ local function live_dump()
     return rendered
   end
 
-  local lines = {}
+  local lines = { "screen:expect({" }
 
   -- maybe messages
   vim.list_extend(lines, render_messages())
 
   -- always grid
   vim.list_extend(lines, render_grid())
+
+  table.insert(lines, "})")
 
   -- dump to file, writefile needs multiline messages split
   local file_lines = {}

@@ -76,13 +76,6 @@ setup() {
 
 	# only used when CMAKE_BUILD_TYPE=Debug
 	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
-
-	# don't use the user's home
-	# we can't use the -X runner option as it's not present in 0.12
-	export XDG_CACHE_HOME="/tmp/nvt_func_xdg/cache"
-	export XDG_CONFIG_HOME="/tmp/nvt_func_xdg/config"
-	export XDG_DATA_HOME="/tmp/nvt_func_xdg/data"
-	export XDG_STATE_HOME="/tmp/nvt_func_xdg/state"
 }
 
 # cleanup on successful execution or before setup
@@ -135,6 +128,13 @@ functionaltest() {
 
 	# do not enable any profiling, it is Nvim CI specific
 	unset GITHUB_ACTIONS
+
+	# don't use the user's home
+	# we can't use the -X runner option as it's not present in 0.12
+	export XDG_CACHE_HOME="/tmp/nvt_func_xdg/cache"
+	export XDG_CONFIG_HOME="/tmp/nvt_func_xdg/config"
+	export XDG_DATA_HOME="/tmp/nvt_func_xdg/data"
+	export XDG_STATE_HOME="/tmp/nvt_func_xdg/state"
 
 	"${DIR_NVIM_SRC}/build/bin/nvim" \
 		--clean  \
