@@ -72,25 +72,21 @@ local function pick_win_id()
     return nil
   end
 
+  -- vim.opt is a table<string,vim.Option>, however we know eventignore is a vim.Option, so cast it for the benefit of the language server
+  local fillchars_option = vim.opt.fillchars
+  ---@cast fillchars_option vim.Option
+
   local i = 1
   local win_opts_selectable = {}
   local win_opts_unselectable = {}
   local win_map = {}
   local laststatus = vim.o.laststatus
   vim.o.laststatus = 2
-  local fillchars = vim.opt.fillchars:get()
-  local stl = fillchars and fillchars.stl
-  local stlnc = fillchars and fillchars.stlnc
-  fillchars.stl = nil
-  fillchars.stlnc = nil
 
-  --- TODO see #3357 - Option:remove and Option:append should be used instead of directly assigning to the Option
-  ---@diagnostic disable-next-line: assign-type-mismatch
-  vim.opt.fillchars = fillchars
-  if fillchars then
-    fillchars.stl = stl
-    fillchars.stlnc = stlnc
-  end
+  -- remove stl* from fillchars, noting current for restoration afterwards
+  local fillchars = fillchars_option:get()
+  fillchars_option:remove("stl")
+  fillchars_option:remove("stlnc")
 
   local tabpage = vim.api.nvim_get_current_tabpage()
   local win_ids = vim.api.nvim_tabpage_list_wins(tabpage)
@@ -259,8 +255,12 @@ end
 -- This is only to avoid the BufEnter for nvim-tree to trigger
 -- which would cause find-file to run on an invalid file.
 local function set_current_win_no_autocmd(winid, autocmd)
-  local eventignore = vim.opt.eventignore:get()
-  vim.opt.eventignore:append(autocmd)
+  -- vim.opt is a table<string,vim.Option>, however we know eventignore is a vim.Option, so cast it for the benefit of the language server
+  local eventignore_option = vim.opt.eventignore
+  ---@cast eventignore_option vim.Option
+
+  local eventignore = eventignore_option:get()
+  eventignore_option:append(autocmd)
   vim.api.nvim_set_current_win(winid)
   vim.opt.eventignore = eventignore
 end
