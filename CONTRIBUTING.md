@@ -125,9 +125,11 @@ Suppressions are permitted only in the following cases:
 - neovim API metadata incorrect, awaiting upstream fix
 - classic class framework
 
-# Backwards Compatibility
+# vim.api
 
-Whenever new neovim API is introduced, please ensure that it is available in older versions. See `:help deprecated.txt` and `$VIMRUNTIME/lua/vim/_meta/api.lua`
+## Backwards Compatibility
+
+Whenever new neovim API usage is introduced to nvim-tree, please ensure that it is available in older versions. See `:help deprecated.txt` and `$VIMRUNTIME/lua/vim/_meta/api.lua`
 
 See `nvim-tree.setup` for the oldest supported version of neovim. If the API is not availble in that version, a backwards compatibility shim must be used e.g.
 
@@ -136,6 +138,22 @@ if vim.fn.has("nvim-0.11") == 1 and vim.hl and vim.hl.range then
   vim.hl.range(0, ns_id, details.hl_group, { 0, col }, { 0, details.end_col, }, {})
 else
   vim.api.nvim_buf_add_highlight(0, ns_id, details.hl_group, 0, col, details.end_col) ---@diagnostic disable-line: deprecated
+end
+```
+
+## Avoid vim.Option
+
+Please avoid using the `vim.Option` accessor api e.g. `vim.opt.fillchars:get()`
+
+The type of `vim.opt` is a `table<string,vim.Option>` and can be used as a class or a string, which is extremely problematic for luals, resulting in nondeterministic failures.
+
+Use `vim.api.nvim_set_option_value` and `vim.api.nvim_get_option_value` instead. If an `operation` is used, a backwards compatibility shim must be provided for Nvim < 0.13 e.g.
+
+```lua
+if vim.fn.has("nvim-0.13") == 1 then
+  vim.api.nvim_set_option_value("fillchars", { "stl", "stlnc" }, { operation = "remove", })
+else
+  vim.cmd({ cmd = "set", args = { "fillchars-=stl:", "fillchars-=stlnc:" } })
 end
 ```
 
