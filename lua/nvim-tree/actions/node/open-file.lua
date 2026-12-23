@@ -251,14 +251,9 @@ end
 -- This is only to avoid the BufEnter for nvim-tree to trigger
 -- which would cause find-file to run on an invalid file.
 local function set_current_win_no_autocmd(winid, autocmd)
-  -- vim.opt is a table<string,vim.Option>, however we know eventignore is a vim.Option, so cast it for the benefit of the language server
-  local eventignore_option = vim.opt.eventignore
-  ---@cast eventignore_option vim.Option
-
-  local eventignore = eventignore_option:get()
-  eventignore_option:append(autocmd)
+  vim.api.nvim_set_option_value("eventignore", autocmd, { operation = "append", })
   vim.api.nvim_set_current_win(winid)
-  vim.opt.eventignore = eventignore
+  vim.api.nvim_set_option_value("eventignore", autocmd, { operation = "remove", })
 end
 
 ---@param filename string
