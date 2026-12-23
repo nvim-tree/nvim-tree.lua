@@ -92,7 +92,7 @@ NvimTree_1 [-] NNNNNNNNNNNNNNNNf1 NNNNNNNNNNNNNNNNNNNNNNf1 NNNNNNNNNNNNNNNNNNNNN
     local fillchars = n.exec_lua(function()
       return vim.o.fillchars
     end)
-    t.eq(fillchars, "stl:S,stlnc:N,wbr:W", "fillchars has not been properly restored")
+    t.eq("stl:S,stlnc:N,wbr:W", fillchars, "fillchars has not been properly restored")
   end)
 
 
