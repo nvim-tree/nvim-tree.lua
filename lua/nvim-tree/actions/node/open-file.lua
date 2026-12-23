@@ -72,10 +72,6 @@ local function pick_win_id()
     return nil
   end
 
-  -- vim.opt is a table<string,vim.Option>, however we know eventignore is a vim.Option, so cast it for the benefit of the language server
-  local fillchars_option = vim.opt.fillchars
-  ---@cast fillchars_option vim.Option
-
   local i = 1
   local win_opts_selectable = {}
   local win_opts_unselectable = {}
@@ -84,9 +80,9 @@ local function pick_win_id()
   vim.o.laststatus = 2
 
   -- remove stl* from fillchars, noting current for restoration afterwards
-  local fillchars = fillchars_option:get()
-  fillchars_option:remove("stl")
-  fillchars_option:remove("stlnc")
+  local fillchars = vim.api.nvim_get_option_value("fillchars", {})
+  vim.api.nvim_set_option_value("fillchars", "stl",   { operation = "remove", })
+  vim.api.nvim_set_option_value("fillchars", "stlnc", { operation = "remove", })
 
   local tabpage = vim.api.nvim_get_current_tabpage()
   local win_ids = vim.api.nvim_tabpage_list_wins(tabpage)
@@ -157,7 +153,7 @@ local function pick_win_id()
   end
 
   vim.o.laststatus = laststatus
-  vim.opt.fillchars = fillchars
+  vim.api.nvim_set_option_value("fillchars", fillchars, {})
 
   if not vim.tbl_contains(vim.split(config.g.actions.open_file.window_picker.chars, ""), resp) then
     return
