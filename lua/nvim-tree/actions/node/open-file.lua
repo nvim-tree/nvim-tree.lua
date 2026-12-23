@@ -81,8 +81,16 @@ local function pick_win_id()
 
   -- remove stl* from fillchars, noting current for restoration afterwards
   local fillchars = vim.api.nvim_get_option_value("fillchars", {})
-  vim.api.nvim_set_option_value("fillchars", "stl",   { operation = "remove", })
-  vim.api.nvim_set_option_value("fillchars", "stlnc", { operation = "remove", })
+  if vim.fn.has("nvim-0.13") == 1 then
+    -- use nvim_*_option_value as vim.Option accessor is problematic for luals,
+    -- due to vim.opt type being a table<string,vim.Option>
+    vim.api.nvim_set_option_value("fillchars", "stl",   { operation = "remove", })
+    vim.api.nvim_set_option_value("fillchars", "stlnc", { operation = "remove", })
+  else
+    -- <0.13 lacks operation
+    vim.cmd("set fillchars-=stl:")
+    vim.cmd("set fillchars-=stlnc:")
+  end
 
   local tabpage = vim.api.nvim_get_current_tabpage()
   local win_ids = vim.api.nvim_tabpage_list_wins(tabpage)
@@ -251,9 +259,21 @@ end
 -- This is only to avoid the BufEnter for nvim-tree to trigger
 -- which would cause find-file to run on an invalid file.
 local function set_current_win_no_autocmd(winid, autocmd)
-  vim.api.nvim_set_option_value("eventignore", autocmd, { operation = "append", })
+  if vim.fn.has("nvim-0.13") == 1 then
+    vim.api.nvim_set_option_value("eventignore", autocmd, { operation = "append", })
+  else
+    -- TODO needs a join and test
+    -- vim.cmd("set eventignore+=")
+  end
+
   vim.api.nvim_set_current_win(winid)
-  vim.api.nvim_set_option_value("eventignore", autocmd, { operation = "remove", })
+
+  if vim.fn.has("nvim-0.13") == 1 then
+    vim.api.nvim_set_option_value("eventignore", autocmd, { operation = "remove", })
+  else
+    -- TODO needs a join and test
+    -- vim.cmd("set eventignore-=")
+  end
 end
 
 ---@param filename string
