@@ -261,7 +261,7 @@ local function set_current_win_no_autocmd(winid, autocmd)
   if vim.fn.has("nvim-0.13") == 1 then
     vim.api.nvim_set_option_value("eventignore", autocmd, { operation = "append", })
   else
-    vim.cmd({ cmd = "set", args = { "eventignore-=" .. table.concat(autocmd, ",") } })
+    vim.cmd({ cmd = "set", args = { "eventignore+=" .. table.concat(autocmd, ",") } })
   end
 
   vim.api.nvim_set_current_win(winid)
