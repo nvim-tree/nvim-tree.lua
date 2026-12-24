@@ -83,8 +83,12 @@ local function pick_win_id()
   local fillchars = vim.api.nvim_get_option_value("fillchars", {})
   if vim.fn.has("nvim-0.13") == 1 then
     vim.api.nvim_set_option_value("fillchars", { "stl", "stlnc" }, { operation = "remove", })
+  elseif vim.fn.has("nvim-0.12") == 1 then
+    -- 0.12 does not support api operations, use :set
+    vim.cmd({ cmd = "set", args = { "fillchars-=stl:S", "fillchars-=stlnc:N" } })
   else
-    vim.cmd({ cmd = "set", args = { "fillchars-=stl:", "fillchars-=stlnc:" } })
+    -- <0.12 does not support :set remove operations for keys, append an override instead
+    vim.cmd({ cmd = "set", args = { "fillchars+=stl:\\ ", "fillchars+=stlnc:\\ " } })
   end
 
   local tabpage = vim.api.nvim_get_current_tabpage()
