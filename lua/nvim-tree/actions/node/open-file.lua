@@ -78,18 +78,17 @@ local function pick_win_id()
   local win_map = {}
   local laststatus = vim.o.laststatus
   vim.o.laststatus = 2
-  local fillchars = vim.opt.fillchars:get()
-  local stl = fillchars and fillchars.stl
-  local stlnc = fillchars and fillchars.stlnc
-  fillchars.stl = nil
-  fillchars.stlnc = nil
 
-  --- TODO see #3357 - Option:remove and Option:append should be used instead of directly assigning to the Option
-  ---@diagnostic disable-next-line: assign-type-mismatch
-  vim.opt.fillchars = fillchars
-  if fillchars then
-    fillchars.stl = stl
-    fillchars.stlnc = stlnc
+  -- remove stl* from fillchars, noting current for restoration afterwards
+  local fillchars = vim.api.nvim_get_option_value("fillchars", {})
+  if vim.fn.has("nvim-0.13") == 1 then
+    vim.api.nvim_set_option_value("fillchars", { "stl", "stlnc" }, { operation = "remove", })
+  elseif vim.fn.has("nvim-0.12") == 1 then
+    -- 0.12 does not support api operations, use :set
+    vim.cmd({ cmd = "set", args = { "fillchars-=stl:S", "fillchars-=stlnc:N" } })
+  else
+    -- <0.12 does not support :set remove operations for keys, append an override instead
+    vim.cmd({ cmd = "set", args = { "fillchars+=stl:\\ ", "fillchars+=stlnc:\\ " } })
   end
 
   local tabpage = vim.api.nvim_get_current_tabpage()
@@ -161,7 +160,7 @@ local function pick_win_id()
   end
 
   vim.o.laststatus = laststatus
-  vim.opt.fillchars = fillchars
+  vim.api.nvim_set_option_value("fillchars", fillchars, {})
 
   if not vim.tbl_contains(vim.split(config.g.actions.open_file.window_picker.chars, ""), resp) then
     return
@@ -258,11 +257,20 @@ end
 
 -- This is only to avoid the BufEnter for nvim-tree to trigger
 -- which would cause find-file to run on an invalid file.
+---@param winid integer
+---@param autocmd string[]
 local function set_current_win_no_autocmd(winid, autocmd)
-  local eventignore = vim.opt.eventignore:get()
-  vim.opt.eventignore:append(autocmd)
+  local eventignore = vim.api.nvim_get_option_value("eventignore", {})
+
+  if vim.fn.has("nvim-0.13") == 1 then
+    vim.api.nvim_set_option_value("eventignore", autocmd, { operation = "append", })
+  else
+    vim.cmd({ cmd = "set", args = { "eventignore+=" .. table.concat(autocmd, ",") } })
+  end
+
   vim.api.nvim_set_current_win(winid)
-  vim.opt.eventignore = eventignore
+
+  vim.api.nvim_set_option_value("eventignore", eventignore, {})
 end
 
 ---@param filename string
