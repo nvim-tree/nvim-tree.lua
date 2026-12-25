@@ -1,3 +1,4 @@
+local n = require("test.functional.testnvim")()
 local nf = require("test.nvt.func.fixtures")
 local t = nf.require_testutil()
 
@@ -11,7 +12,8 @@ t.before_each(function()
   })
 
   -- git doesn't track empty directories
-  vim.fn.mkdir(nf.resolve("/tmp/nvt_func/data/d3"))
+  -- TODO 0.11 functest shim in missing vim.fn.mkdir, vim.fn.has etc. - maybe -ll
+  n.fn.mkdir(nf.resolve("/tmp/nvt_func/data/d3"))
 end)
 
 
