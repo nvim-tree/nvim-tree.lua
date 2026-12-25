@@ -141,6 +141,9 @@ functionaltest() {
 	export XDG_STATE_HOME="/tmp/nvt_func_xdg/state"
 
 	if [ -n "$("${NVIM_PRG}" -v | grep "0.11")" ]; then
+		# need to source busted first
+		cmake --build "${DIR_NVIM_SRC}/build" --target lua_dev_deps
+
 		# <= 0.11 sourced from raw runner command line; run make functionaltest and look for the process with "test.busted"
 		"${NVIM_PRG}" \
 			-ll "${DIR_NVIM_SRC}/test/lua_runner.lua" \

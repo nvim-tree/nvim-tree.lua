@@ -46,7 +46,7 @@ function M.sys(cmd)
     local out = vim.system(cmd):wait()
     assert(out.code == 0, vim.inspect(out))
   else
-    -- vim.system and n.system are not available for neovim 0.12 func tests
+    -- vim.system and n.system are not available for neovim 0.11 func tests
     -- this will fail silently
     require("test.functional.testnvim")().fn.system(cmd)
   end
