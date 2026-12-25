@@ -236,12 +236,12 @@ end
 
 ---Requires test.testutil
 ---Must be called at the top level of the spec file: with the other requires
----0.12 only: hydrates missing functions with globals injected into fenv of the spec file
+---0.12 and below: hydrates missing functions with globals injected into fenv of the spec file
 ---@return test.testutil
 function M.require_testutil()
   local t = require("test.testutil")
 
-  if vim.fn.has("nvim-0.13") == 0 then
+  if not vim.fn or vim.fn.has("nvim-0.13") == 0 then
     -- fenv of the caller
     local fenv    = getfenv(2)
 
