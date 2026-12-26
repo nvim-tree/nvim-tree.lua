@@ -15,6 +15,8 @@ rc=0
 # define $DIR_NVIM_SRC
 . scripts/check-nvim-src.sh
 
+NVIM_PRG="${DIR_NVIM_SRC}/build/bin/nvim"
+
 # test instances --listen in $XDG_RUNTIME_DIR when set, otherwise under $TMPDIR which may be defaulted to a long directory
 # use a short $XDG_RUNTIME_DIR when unset e.g. macOS
 if [ -z "${XDG_RUNTIME_DIR}" ]; then
@@ -102,7 +104,7 @@ live() {
 		export NVT_DIR_LIVE="${rel}"
 	fi
 
-	"${DIR_NVIM_SRC}/build/bin/nvim" \
+	"${NVIM_PRG}" \
 		--clean \
 		--noplugin \
 		-u "test/nvt/func/init_live.lua" \
@@ -115,7 +117,9 @@ live() {
 	teardown
 }
 
-# execute a functional test as per :help dev-test-plugin
+# execute a functional test
+# <= 0.11: invoke busted
+# >= 0.12: :help dev-test-plugin
 # $1: TEST_FILE relative path
 functionaltest() {
 	setup
@@ -136,12 +140,34 @@ functionaltest() {
 	export XDG_DATA_HOME="/tmp/nvt_func_xdg/data"
 	export XDG_STATE_HOME="/tmp/nvt_func_xdg/state"
 
-	"${DIR_NVIM_SRC}/build/bin/nvim" \
-		--clean  \
-		-l "${DIR_NVIM_SRC}/test/runner.lua" \
-		--helper="${PWD}/test/nvt/func/helper.lua" \
-		"${TEST_FILE}" \
-		|| rc=$?
+	if [ -n "$("${NVIM_PRG}" -v | grep "0.11")" ]; then
+		# need to source busted first
+		cmake --build "${DIR_NVIM_SRC}/build" --target lua_dev_deps
+
+		# <= 0.11 sourced from raw runner command line; run make functionaltest and look for the process with "test.busted"
+		"${NVIM_PRG}" \
+			-ll "${DIR_NVIM_SRC}/test/lua_runner.lua" \
+			"${DIR_NVIM_SRC}/build/usr" \
+			busted -v \
+			-o test.busted.outputHandlers.nvim \
+			--lazy \
+			--helper="${PWD}/test/nvt/func/helper.lua" \
+			--lpath="${DIR_NVIM_SRC}/build/?.lua" \
+			--lpath="${DIR_NVIM_SRC}/src/?.lua" \
+			--lpath="${DIR_NVIM_SRC}/runtime/lua/?.lua" \
+			--lpath="?.lua" \
+			"${TEST_FILE}" \
+			|| rc=$?
+
+	else
+		# >= 0.12 as per :help dev-test-plugin
+		"${NVIM_PRG}" \
+			--clean  \
+			-l "${DIR_NVIM_SRC}/test/runner.lua" \
+			--helper="${PWD}/test/nvt/func/helper.lua" \
+			"${TEST_FILE}" \
+			|| rc=$?
+	fi
 
 	teardown
 }
