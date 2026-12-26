@@ -12,7 +12,6 @@ t.before_each(function()
   })
 
   -- git doesn't track empty directories
-  -- TODO 0.11 functest shim in missing vim.fn.mkdir, vim.fn.has etc. - maybe -ll
   n.fn.mkdir(nf.resolve("/tmp/nvt_func/data/d3"))
 end)
 
