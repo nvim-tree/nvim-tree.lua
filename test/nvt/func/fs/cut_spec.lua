@@ -11,7 +11,6 @@ t.before_each(function()
   screen = nf.create_session({
     data = "test/nvt/func/fs/cut_data",
     screen_opts = {
-      ext_cmdline = true,
       ext_messages = true,
       ext_linegrid = true,
     },

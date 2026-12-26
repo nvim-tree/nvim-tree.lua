@@ -44,9 +44,25 @@ for i, arg in ipairs(n.nvim_argv) do
 end
 assert(replaced, string.format("\n0.11 compat:\nn.nvim_argv --cmd: could not find \n'%s'\n to replace with \n'%s'\n", cmd_from, cmd_to))
 
--- shim in/out expectation changes
+-- wrap different message handling, which is incomplete and barely used <= 0.11
 local Screen = require("test.functional.ui.screen")
-local screen_expect_wrapped = Screen.expect
+
+-- >= 0.12 msg_clear never occurs in Nvim functional tests except when being explicitly tested
+-- - test/functional/ui/messages_spec.lua ui/ext_messages supports intro screen
+-- - test/functional/ui/messages_spec.lua ui/ext_messages supports global statusline
+Screen._handle_msg_clear = function()
+end
+
+-- >= 0.12 replace_last is never set in Nvim functional tests except when being explicitly tested
+-- - test/functional/ui/messages_spec.lua ui/ext_messages shortmess-=S
+-- >= 0.12 history is true or nil
+local screen__handle_msg_show = Screen._handle_msg_show
+Screen._handle_msg_show = function(self, kind, chunks, _, history)
+  screen__handle_msg_show(self, kind, chunks, false, history or nil)
+end
+
+-- shim in/out expectation changes
+local screen_expect = Screen.expect
 Screen.expect = function(self, expected, attr_ids, ...)
   if expected then
     -- inject hl_id when not abort, removed at 3a3484be29
@@ -93,5 +109,9 @@ Screen.expect = function(self, expected, attr_ids, ...)
     end
   end
 
-  screen_expect_wrapped(self, expected, attr_ids, ...)
+  -- call the real one
+  screen_expect(self, expected, attr_ids, ...)
+
+  -- manually clear messages, unclear how it is done >= 0.12
+  self.messages = {}
 end
