@@ -124,7 +124,7 @@ Test instance sockets are created in `$XDG_RUNTIME_DIR`, which is set to `/tmp/n
 
 ## Testing Older Nvim Versions
 
-Tests are executed against versions `0.11.7` to `nightly` with all versions executed in CI.
+Tests are executed against versions `0.11.7` to `nightly` with all versions executed in CI. `0.10` testing is not possible as `n.exec_lua` only operates with strings, not functions.
 
 You can test a specific version by setting exporting `$DIR_NVIM_SRC` checked out at the tag under test.
 
