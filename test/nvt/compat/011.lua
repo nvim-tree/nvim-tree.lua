@@ -2,22 +2,19 @@
 -- these are extremely fragile, however we don't expect 0.11 to change
 print("adding 0.11 compatibility hacks\n")
 
--- inject shim for missing test.cmakeconfig.paths
-package.path = package.path .. ";" .. vim.uv.cwd() .. "/test/nvt/compat/011/?.lua;"
-
 local n = require("test.functional.testnvim")()
 local compat_util = require("test.nvt.compat.compat_util")
+
+
+--TODO try to use RTP instead
+--inject nvim-tree into test runner via package path instead of runtime path
+package.path = vim.uv.cwd() .. "/lua/?.lua;" .. package.path
+package.path = vim.uv.cwd() .. "/lua/?/init.lua;" .. package.path
+
 
 -- TODO 0.11 functest
 -- consolidate with 0.12
 -- try and put nvt on rtp
-
--- replace hardcoded relative path with absolute VIMRUNTIME, see testnvim.lua 0.13+
-compat_util.replace_nvim_argv(
-  n.nvim_argv,
-  "lua dofile(\"runtime/colors/vim.lua\")",
-  ("lua dofile(%q)"):format(vim.fs.joinpath(vim.uv.os_getenv("VIMRUNTIME"), "colors/vim.lua"))
-)
 
 -- replace 0.11 simple statusline with 0.12+
 compat_util.replace_nvim_argv(

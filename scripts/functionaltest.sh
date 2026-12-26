@@ -156,7 +156,6 @@ functionaltest() {
 			--lpath="${DIR_NVIM_SRC}/src/?.lua" \
 			--lpath="${DIR_NVIM_SRC}/runtime/lua/?.lua" \
 			--lpath="?.lua" \
-			--lpath="?/init.lua" \
 			"${TEST_FILE}" \
 			|| rc=$?
 

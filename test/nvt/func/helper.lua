@@ -1,9 +1,9 @@
+-- TODO proper version detection
+
 -- compatibility shims
 if not vim.fn then -- implies 0.11
-  --inject nvim-tree into test runner via package path instead of runtime path
-  package.path = vim.uv.cwd() .. "/lua/?.lua;" .. package.path
-  package.path = vim.uv.cwd() .. "/lua/?/init.lua;" .. package.path
   require("test.nvt.compat.011")
+  require("test.nvt.compat.012")
 elseif vim.fn.has("nvim-0.13") == 0 then
   require("test.nvt.compat.012")
 end

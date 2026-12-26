@@ -3,7 +3,7 @@
 print("adding 0.12 compatibility hacks\n")
 
 -- inject shim for missing test.cmakeconfig.paths
-package.path = package.path .. ";" .. vim.fn.getcwd() .. "/test/nvt/compat/012/?.lua;"
+package.path = package.path .. ";" .. vim.uv.cwd() .. "/test/nvt/compat/?.lua;"
 
 local n = require("test.functional.testnvim")()
 local compat_util = require("test.nvt.compat.compat_util")
