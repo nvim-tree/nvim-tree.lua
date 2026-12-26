@@ -122,6 +122,16 @@ Test instance sockets are created in `$XDG_RUNTIME_DIR`, which is set to `/tmp/n
 
 `scripts/functionaltest.sh -t <dir>` executes all tests in a directory
 
+## Testing Older Nvim Versions
+
+Tests are executed against versions `0.11.7` to `nightly` with all versions executed in CI.
+
+You can test a specific version by setting exporting `$DIR_NVIM_SRC` checked out at the tag under test.
+
+See `test/nvt/compat/01X.lua` for hacks required for older version compatibility.
+
+Notable: `vim.fn`, `vim.opt` etc are not available in the test runner context for <= `0.11.7`. Use `n.fn` etc. instead.
+
 # Generating Test Data
 
 Execute `scripts/functionaltest.sh -l [ <data dir> ]`

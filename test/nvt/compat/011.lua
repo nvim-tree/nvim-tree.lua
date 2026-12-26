@@ -5,18 +5,13 @@ print("adding 0.11 compatibility hacks\n")
 local n = require("test.functional.testnvim")()
 local compat_util = require("test.nvt.compat.compat_util")
 
+--inject nvim-tree into test runner via package path instead of runtime path, which is not available in the runner context
+package.path =
+  vim.uv.cwd() .. "/lua/?.lua;" ..
+  vim.uv.cwd() .. "/lua/?/init.lua;" ..
+  package.path
 
---TODO try to use RTP instead
---inject nvim-tree into test runner via package path instead of runtime path
-package.path = vim.uv.cwd() .. "/lua/?.lua;" .. package.path
-package.path = vim.uv.cwd() .. "/lua/?/init.lua;" .. package.path
-
-
--- TODO 0.11 functest
--- consolidate with 0.12
--- try and put nvt on rtp
-
--- replace 0.11 simple statusline with 0.12+
+-- replace 0.11 simple statusline with 0.13+ from testnvim.lua
 compat_util.replace_nvim_argv(
   n.nvim_argv,
   n.nvim_set,
