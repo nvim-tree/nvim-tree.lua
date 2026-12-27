@@ -37,18 +37,15 @@ function M.env(name)
   return val
 end
 
----Execute vim.system and blocks until completion
----If vim.system is not available, use n.fn.system
----Assers RC=0 only for nvim > 0.12
+---Execute vim.system and blocks until completion, asserting success
+---0.11 executes n.fn.system and fails silently
 ---@param cmd string[] Command to execute
 function M.sys(cmd)
-  if vim.system then
+  if os.getenv("NVIM_011") then
+    require("test.functional.testnvim")().fn.system(cmd)
+  else
     local out = vim.system(cmd):wait()
     assert(out.code == 0, vim.inspect(out))
-  else
-    -- vim.system and n.system are not available for neovim 0.11 func tests
-    -- this will fail silently
-    require("test.functional.testnvim")().fn.system(cmd)
   end
 end
 

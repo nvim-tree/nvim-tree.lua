@@ -15,8 +15,6 @@ rc=0
 # define $DIR_NVIM_SRC
 . scripts/check-nvim-src.sh
 
-NVIM_PRG="${DIR_NVIM_SRC}/build/bin/nvim"
-
 # test instances --listen in $XDG_RUNTIME_DIR when set, otherwise under $TMPDIR which may be defaulted to a long directory
 # use a short $XDG_RUNTIME_DIR when unset e.g. macOS
 if [ -z "${XDG_RUNTIME_DIR}" ]; then
@@ -37,6 +35,8 @@ Tests would fail with "failed to get color map" / "Failed to --listen".
 Please set a shorter \$XDG_RUNTIME_DIR
 
 EOM
+
+	# fatal
 	exit 1
 fi
 
@@ -72,12 +72,18 @@ setup() {
 	make -C "${DIR_NVIM_SRC}" CMAKE_BUILD_TYPE=Release
 
 	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
+	export NVIM_PRG="${DIR_NVIM_SRC}/build/bin/nvim"
 
 	# Nvim sources and luajit defaults
 	export LUA_PATH="${DIR_NVIM_SRC}/?.lua;;"
 
 	# only used when CMAKE_BUILD_TYPE=Debug
 	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
+
+	# there is no means of detecting nvim version within the busted runner
+	if "${NVIM_PRG}" -v | grep -q "0.11"; then
+		export NVIM_011="true"
+	fi
 }
 
 # cleanup on successful execution or before setup
@@ -140,7 +146,7 @@ functionaltest() {
 	export XDG_DATA_HOME="/tmp/nvt_func_xdg/data"
 	export XDG_STATE_HOME="/tmp/nvt_func_xdg/state"
 
-	if [ -n "$("${NVIM_PRG}" -v | grep "0.11")" ]; then
+	if [ -n "${NVIM_011}" ]; then
 		# need to source busted first
 		cmake --build "${DIR_NVIM_SRC}/build" --target lua_dev_deps
 

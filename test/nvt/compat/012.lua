@@ -1,6 +1,6 @@
 -- 0.12 compatibility hacks
 -- these are fragile, however we don't expect 0.12 to change
-print("adding 0.12 compatibility hacks\n")
+print("applying 0.12 compatibility")
 
 -- inject shim for missing test.cmakeconfig.paths
 package.path = package.path .. ";" .. vim.uv.cwd() .. "/test/nvt/compat/?.lua;"

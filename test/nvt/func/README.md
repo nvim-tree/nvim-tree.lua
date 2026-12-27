@@ -11,8 +11,14 @@ markdown-toc -i test/nvt/func/README.md
 - [Overview](#overview)
   * [Test Framework](#test-framework)
   * [Directories](#directories)
+    + [Test Instances](#test-instances)
+    + [Test Runner](#test-runner)
     + [Logs](#logs)
   * [Execution](#execution)
+  * [Nvim Versions Under Test](#nvim-versions-under-test)
+    + [`0.12`](#012)
+    + [`0.11`](#011)
+    + [`0.10`](#010)
 - [Generating Test Data](#generating-test-data)
   * [Text Only: `attr_ids = {}`](#text-only-attr_ids--)
   * [Text And Highlight](#text-and-highlight)
@@ -28,6 +34,8 @@ markdown-toc -i test/nvt/func/README.md
   * [Command Line](#command-line)
   * [Messages](#messages)
   * [nvim-tree Events](#nvim-tree-events)
+- [Productivity Tips](#productivity-tips)
+  * [Data Dirs Next To Spec](#data-dirs-next-to-spec)
 
 <!-- tocstop -->
 
@@ -122,15 +130,31 @@ Test instance sockets are created in `$XDG_RUNTIME_DIR`, which is set to `/tmp/n
 
 `scripts/functionaltest.sh -t <dir>` executes all tests in a directory
 
-## Testing Older Nvim Versions
+## Nvim Versions Under Test
 
-Tests are executed against versions `0.11.7` to `nightly` with all versions executed in CI. `0.10` testing is not possible as `n.exec_lua` only operates with strings, not functions.
+Tests are executed against versions `0.11` to `nightly` with all versions executed in CI.
 
-You can test a specific version by setting exporting `$DIR_NVIM_SRC` checked out at the tag under test.
+You can test a specific version by using `$DIR_NVIM_SRC` checked out at the tag under test e.g.
 
-See `test/nvt/compat/01X.lua` for hacks required for older version compatibility.
+```sh
+DIR_NVIM_SRC="${HOME}/src/neovim/v0.11.7" scripts/functionaltest.sh -a
+```
 
-Notable: `vim.fn`, `vim.opt` etc are not available in the test runner context for <= `0.11.7`. Use `n.fn` etc. instead.
+### `0.12`
+
+Minimal compatibility shims are required, see `test/nvt/compat/012.lua`
+
+### `0.11`
+
+Significant comaptibility shims are required, see `test/nvt/compat/012.lua`, mostly relating to the barebones messages and cmdline expectations, which were significantly improved in 0.12
+
+0.11 runs using the older busted test runner: `vim.fn` and many others are not available in the runner context. `n.fn` etc. instead, which uses the test instance.
+
+The number of shims renders 0.11 testing quite fragile and may interfere with writing tests that are reasonable for 0.12 onwards. Its existence may need to be revisited.
+
+### `0.10`
+
+Testing is not possible as `n.exec_lua` only operates with strings, not functions.
 
 # Generating Test Data
 
