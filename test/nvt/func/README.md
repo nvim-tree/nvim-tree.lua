@@ -146,9 +146,9 @@ Minimal compatibility shims are required, see `test/nvt/compat/012.lua`
 
 ### `0.11`
 
-Significant comaptibility shims are required, see `test/nvt/compat/012.lua`, mostly relating to the barebones messages and cmdline expectations, which were significantly improved in 0.12
+Significant comaptibility shims are required, see `test/nvt/compat/011.lua`, mostly relating to the barebones messages and cmdline expectations, which were significantly improved in 0.12
 
-0.11 runs using the older busted test runner: `vim.fn` and many others are not available in the runner context. `n.fn` etc. instead, which uses the test instance.
+0.11 runs using the older busted test runner: `vim.fn` and many others are not available in the runner context. Use `n.fn` instead, which uses the test instance. Notably missing is `vim.fn.has`; test for 0.11 via the presence of the environment variable `os.getenv("NVIM_011")`
 
 The number of shims renders 0.11 testing quite fragile and may interfere with writing tests that are reasonable for 0.12 onwards. Its existence may need to be revisited.
 
