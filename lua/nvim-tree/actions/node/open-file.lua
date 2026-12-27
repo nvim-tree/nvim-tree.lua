@@ -78,15 +78,13 @@ local function pick_win_id()
   local win_map = {}
   local laststatus = vim.o.laststatus
   vim.o.laststatus = 2
-  local fillchars = vim.opt.fillchars:get()
+  local fillchars = vim.opt.fillchars:get() ---@diagnostic disable-line unavoidable, vim.opt is a table<string,vim.Option>
   local stl = fillchars and fillchars.stl
   local stlnc = fillchars and fillchars.stlnc
   fillchars.stl = nil
   fillchars.stlnc = nil
 
-  --- TODO see #3357 - Option:remove and Option:append should be used instead of directly assigning to the Option
-  ---@diagnostic disable-next-line: assign-type-mismatch
-  vim.opt.fillchars = fillchars
+  vim.opt.fillchars = fillchars ---@diagnostic disable-line
   if fillchars then
     fillchars.stl = stl
     fillchars.stlnc = stlnc
@@ -135,7 +133,7 @@ local function pick_win_id()
   end
 
   vim.cmd("redraw")
-  if vim.opt.cmdheight._value ~= 0 then
+  if vim.o.cmdheight ~= 0 then
     print("Pick window: ")
   end
   local _, resp = pcall(get_user_input_char)
@@ -161,7 +159,7 @@ local function pick_win_id()
   end
 
   vim.o.laststatus = laststatus
-  vim.opt.fillchars = fillchars
+  vim.opt.fillchars = fillchars ---@diagnostic disable-line unavoidable, vim.opt is a table<string,vim.Option>
 
   if not vim.tbl_contains(vim.split(config.g.actions.open_file.window_picker.chars, ""), resp) then
     return
@@ -259,10 +257,12 @@ end
 -- This is only to avoid the BufEnter for nvim-tree to trigger
 -- which would cause find-file to run on an invalid file.
 local function set_current_win_no_autocmd(winid, autocmd)
-  local eventignore = vim.opt.eventignore:get()
-  vim.opt.eventignore:append(autocmd)
+  local eventignore = vim.opt.eventignore:get() ---@diagnostic disable-line unavoidable, vim.opt is a table<string,vim.Option>
+  vim.opt.eventignore:append(autocmd) ---@diagnostic disable-line
+
   vim.api.nvim_set_current_win(winid)
-  vim.opt.eventignore = eventignore
+
+  vim.opt.eventignore = eventignore ---@diagnostic disable-line
 end
 
 ---@param filename string

@@ -377,7 +377,7 @@ function M.get_win_buf_from_path(path)
 end
 
 function M.clear_prompt()
-  if vim.opt.cmdheight._value ~= 0 then
+  if vim.o.cmdheight ~= 0 then
     vim.cmd("normal! :")
   end
 end
