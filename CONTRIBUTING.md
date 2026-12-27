@@ -124,7 +124,7 @@ Suppressions are permitted only in the following cases:
 - Backwards compatibility shims
 - neovim API metadata incorrect, awaiting upstream fix
 - classic class framework
-- Usages of `vim.opt`, which is a `table<string,vim.Option>` that results in nondeterministic lsp failures. `vim.opt` should only when it is completely infeasible to use `vim.api.nvim_[sg]et_option_value` or `vim.o`.
+- Usages of `vim.opt`, which is a `table<string,vim.Option>` that results in nondeterministic lsp failures. `vim.opt` is allowed only when it is completely infeasible to use `vim.api.nvim_[sg]et_option_value` or `vim.o`, such as list mutation.
 
 # Backwards Compatibility
 
