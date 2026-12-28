@@ -70,6 +70,7 @@ Screen.expect = function(self, expected, attr_ids, ...)
 
     -- clear empty kind, see 8bdfd286e5
     if expected.messages then
+      ---@diagnostic disable-next-line: inject-field hacking a data only class lacking encapsulation
       expected.messages = vim.tbl_filter(function(m)
         return m.kind ~= "empty"
       end, expected.messages)
