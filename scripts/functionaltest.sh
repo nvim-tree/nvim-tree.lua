@@ -81,7 +81,7 @@ setup() {
 	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
 
 	# there is no means of detecting nvim version within the busted runner
-	if "${NVIM_PRG}" -v | grep -q "0.11"; then
+	if "${NVIM_PRG}" -v | grep -q "^NVIM v0\.11\."; then
 		export NVIM_011="true"
 	fi
 }

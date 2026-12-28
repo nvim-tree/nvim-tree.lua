@@ -70,11 +70,9 @@ Screen.expect = function(self, expected, attr_ids, ...)
 
     -- clear empty kind, see 8bdfd286e5
     if expected.messages then
-      for i, m in ipairs(expected.messages) do
-        if m.kind == "empty" then
-          expected.messages[i] = nil
-        end
-      end
+      expected.messages = vim.tbl_filter(function(m)
+        return m.kind ~= "empty"
+      end, expected.messages)
     end
 
     -- remove WarningMsg|ErrorMsg, see 3a3484be29
@@ -88,7 +86,8 @@ Screen.expect = function(self, expected, attr_ids, ...)
       end
     end
 
-    -- remove empty cmdline, reason not clear
+    -- 0.11 leaves { abort = false } behind after a completed cmdline, >= 0.12 leaves nothing
+    -- nil skips the cmdline check entirely on 0.11
     if expected.cmdline and #expected.cmdline == 0 then
       expected.cmdline = nil
     end
@@ -97,6 +96,7 @@ Screen.expect = function(self, expected, attr_ids, ...)
   -- call the real Screen:expect
   screen_expect(self, expected, attr_ids, ...)
 
-  -- manually clear messages, unclear how it is done >= 0.12
+  -- >= 0.12 Screen:expect resets messages and msg_history once it's done
   screen__handle_msg_clear(self)
+  self.msg_history = {}
 end
