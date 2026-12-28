@@ -101,7 +101,7 @@ Test instances will run with `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`, `$XDG_DATA_H
 
 The test runner will be executed from the current directory.
 
-nvim-tree sources are available on the `&runtimepath` of both the runner and instances.
+nvim-tree sources are available on the `&runtimepath` of both the runner and instances. The exception is Nvim `0.11`, sources are on `package.path` instead of `&runtimepath`
 
 It will run with Nvim sources on `$LUA_PATH`, one of:
 
@@ -194,11 +194,17 @@ Use `Snapshot: screen:expect([[` contents from test log as the `grid`, visually 
 
 The Nvim functional test framework's inputs are handled asynchronously via the commonly used `test.functional.testnvim` `feed` (non-deferred). It will execute all the inputs _immediately_ without waiting for them to complete, most notably lua callbacks such as nvim-tree mappings as well as some visual mode operations. See `:help api-fast`
 
-Prefer `test.nvt.func.util` `feed_sync` to feed keys synchronously (deferred), blocking the test thread and instance until the instance's main loop is complete.
+Prefer `test.nvt.func.util` `feed_sync` to feed keys synchronously (deferred), blocking the runner until the the test instance's main loop is complete.
 
 ## Direct Lua Execution
 
 Execute lua inside the test instance via `n.exec_lua`
+
+Standard lua `assert` maybe used e.g.
+
+```lua
+assert(root:is(api.DirectoryNode), "root should be a DirectoryNode")
+```
 
 # Test Assertions
 
