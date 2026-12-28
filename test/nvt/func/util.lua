@@ -38,14 +38,16 @@ function M.env(name)
 end
 
 ---Execute vim.system and blocks until completion, asserting success
----0.11 executes n.fn.system and fails silently
+---0.11 busted runner has no vim.system, goes via the test instance instead
 ---@param cmd string[] Command to execute
 function M.sys(cmd)
-  if os.getenv("NVIM_011") then
-    require("test.functional.testnvim")().fn.system(cmd)
-  else
+  if vim.system then
     local out = vim.system(cmd):wait()
     assert(out.code == 0, vim.inspect(out))
+  else
+    local n = require("test.functional.testnvim")()
+    local out = n.fn.system(cmd)
+    assert(n.api.nvim_get_vvar("shell_error") == 0, out)
   end
 end
 
