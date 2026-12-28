@@ -49,11 +49,11 @@ end
 --
 local screen_expect = Screen.expect
 Screen.expect = function(self, expected, attr_ids, ...)
-  if expected then
-    -- inject hl_id when not abort, see 3a3484be29
+  if type(expected) == "table" then
+    -- 0.11 only reports hl_id for prompts, see 3a3484be29
     if expected.cmdline then
       for _, c in ipairs(expected.cmdline) do
-        if not c.abort then
+        if c.prompt then
           c.hl_id = 0
         end
       end
