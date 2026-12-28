@@ -134,10 +134,7 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
-        nvim_version: [ 0.12.7, stable, nightly ]
-        include:
-          - nvim_version: "0.12.7"
-            nvim_version_prefix: "v"
+        nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
 
     steps:
       - name: checkout
@@ -150,7 +147,7 @@ jobs:
       - name: resolve Nvim ${{ matrix.nvim_version }} commit
         id: nvim
         run: |
-          sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}" "refs/tags/${{ matrix.nvim_version_prefix }}${{ matrix.nvim_version }}^{}" | tail -1 | cut -f1)"
+          sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ matrix.nvim_version }}" "refs/tags/${{ matrix.nvim_version }}^{}" | tail -1 | cut -f1)"
           test -n "${sha}"
           echo "sha=${sha}" >> "$GITHUB_OUTPUT"
 

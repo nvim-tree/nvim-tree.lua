@@ -11,8 +11,14 @@ markdown-toc -i test/nvt/func/README.md
 - [Overview](#overview)
   * [Test Framework](#test-framework)
   * [Directories](#directories)
+    + [Test Instances](#test-instances)
+    + [Test Runner](#test-runner)
     + [Logs](#logs)
   * [Execution](#execution)
+  * [Nvim Versions Under Test](#nvim-versions-under-test)
+    + [`0.12`](#012)
+    + [`0.11`](#011)
+    + [`0.10`](#010)
 - [Generating Test Data](#generating-test-data)
   * [Text Only: `attr_ids = {}`](#text-only-attr_ids--)
   * [Text And Highlight](#text-and-highlight)
@@ -28,6 +34,8 @@ markdown-toc -i test/nvt/func/README.md
   * [Command Line](#command-line)
   * [Messages](#messages)
   * [nvim-tree Events](#nvim-tree-events)
+- [Productivity Tips](#productivity-tips)
+  * [Data Dirs Next To Spec](#data-dirs-next-to-spec)
 
 <!-- tocstop -->
 
@@ -93,7 +101,7 @@ Test instances will run with `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`, `$XDG_DATA_H
 
 The test runner will be executed from the current directory.
 
-nvim-tree sources are available on the `&runtimepath` of both the runner and instances.
+nvim-tree sources are available on the `&runtimepath` of both the runner and instances. The exception is Nvim `0.11`, sources are on `package.path` instead of `&runtimepath`
 
 It will run with Nvim sources on `$LUA_PATH`, one of:
 
@@ -121,6 +129,32 @@ Test instance sockets are created in `$XDG_RUNTIME_DIR`, which is set to `/tmp/n
 `scripts/functionaltest.sh -t <foo_spec.lua>` executes a single test
 
 `scripts/functionaltest.sh -t <dir>` executes all tests in a directory
+
+## Nvim Versions Under Test
+
+Tests are executed against versions `0.11` to `nightly` with all versions executed in CI.
+
+You can test a specific version by using `$DIR_NVIM_SRC` checked out at the tag under test e.g.
+
+```sh
+DIR_NVIM_SRC="${HOME}/src/neovim/v0.11.7" scripts/functionaltest.sh -a
+```
+
+### `0.12`
+
+Minimal compatibility shims are required, see `test/nvt/compat/012.lua`
+
+### `0.11`
+
+Significant compatibility shims are required, see `test/nvt/compat/011.lua`, mostly relating to the barebones messages and cmdline expectations, which were significantly improved in 0.12
+
+0.11 runs using the older busted test runner: `vim.fn` and many others are not available in the runner context. Use `n.fn` instead, which uses the test instance. Notably missing is `vim.fn.has`; test for 0.11 via the presence of the environment variable `os.getenv("NVIM_011")`
+
+The number of shims renders 0.11 testing quite fragile and may interfere with writing tests that are reasonable for 0.12 onwards. Its existence may need to be revisited.
+
+### `0.10`
+
+Testing is not possible as `n.exec_lua` only operates with strings, not functions.
 
 # Generating Test Data
 
@@ -160,11 +194,17 @@ Use `Snapshot: screen:expect([[` contents from test log as the `grid`, visually 
 
 The Nvim functional test framework's inputs are handled asynchronously via the commonly used `test.functional.testnvim` `feed` (non-deferred). It will execute all the inputs _immediately_ without waiting for them to complete, most notably lua callbacks such as nvim-tree mappings as well as some visual mode operations. See `:help api-fast`
 
-Prefer `test.nvt.func.util` `feed_sync` to feed keys synchronously (deferred), blocking the test thread and instance until the instance's main loop is complete.
+Prefer `test.nvt.func.util` `feed_sync` to feed keys synchronously (deferred), blocking the runner until the the test instance's main loop is complete.
 
 ## Direct Lua Execution
 
 Execute lua inside the test instance via `n.exec_lua`
+
+Standard lua `assert` maybe used e.g.
+
+```lua
+assert(root:is(api.DirectoryNode), "root should be a DirectoryNode")
+```
 
 # Test Assertions
 

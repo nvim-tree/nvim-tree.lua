@@ -37,12 +37,18 @@ function M.env(name)
   return val
 end
 
----Execute vim.system and blocks until completion
----Asserts RC == 0
+---Execute vim.system and blocks until completion, asserting success
+---0.11 busted runner has no vim.system, goes via the test instance instead
 ---@param cmd string[] Command to execute
 function M.sys(cmd)
-  local out = vim.system(cmd):wait()
-  assert(out.code == 0, vim.inspect(out))
+  if vim.system then
+    local out = vim.system(cmd):wait()
+    assert(out.code == 0, vim.inspect(out))
+  else
+    local n = require("test.functional.testnvim")()
+    local out = n.fn.system(cmd)
+    assert(n.api.nvim_get_vvar("shell_error") == 0, out)
+  end
 end
 
 ---Create /tmp/nvt_func or populated /tmp/nvt_func/data

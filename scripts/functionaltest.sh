@@ -35,6 +35,8 @@ Tests would fail with "failed to get color map" / "Failed to --listen".
 Please set a shorter \$XDG_RUNTIME_DIR
 
 EOM
+
+	# fatal
 	exit 1
 fi
 
@@ -70,12 +72,18 @@ setup() {
 	make -C "${DIR_NVIM_SRC}" CMAKE_BUILD_TYPE=Release
 
 	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
+	export NVIM_PRG="${DIR_NVIM_SRC}/build/bin/nvim"
 
 	# Nvim sources and luajit defaults
 	export LUA_PATH="${DIR_NVIM_SRC}/?.lua;;"
 
 	# only used when CMAKE_BUILD_TYPE=Debug
 	export NVIM_LOG_FILE="/tmp/nvt_test.runner.log"
+
+	# there is no means of detecting nvim version within the busted runner
+	if "${NVIM_PRG}" -v | grep -q "^NVIM v0\.11\."; then
+		export NVIM_011="true"
+	fi
 }
 
 # cleanup on successful execution or before setup
@@ -102,7 +110,7 @@ live() {
 		export NVT_DIR_LIVE="${rel}"
 	fi
 
-	"${DIR_NVIM_SRC}/build/bin/nvim" \
+	"${NVIM_PRG}" \
 		--clean \
 		--noplugin \
 		-u "test/nvt/func/init_live.lua" \
@@ -115,7 +123,9 @@ live() {
 	teardown
 }
 
-# execute a functional test as per :help dev-test-plugin
+# execute a functional test
+# <= 0.11: invoke busted
+# >= 0.12: :help dev-test-plugin
 # $1: TEST_FILE relative path
 functionaltest() {
 	setup
@@ -136,12 +146,34 @@ functionaltest() {
 	export XDG_DATA_HOME="/tmp/nvt_func_xdg/data"
 	export XDG_STATE_HOME="/tmp/nvt_func_xdg/state"
 
-	"${DIR_NVIM_SRC}/build/bin/nvim" \
-		--clean  \
-		-l "${DIR_NVIM_SRC}/test/runner.lua" \
-		--helper="${PWD}/test/nvt/func/helper.lua" \
-		"${TEST_FILE}" \
-		|| rc=$?
+	if [ -n "${NVIM_011}" ]; then
+		# need to source busted first
+		cmake --build "${DIR_NVIM_SRC}/build" --target lua_dev_deps
+
+		# <= 0.11 sourced from raw runner command line; run make functionaltest and look for the process with "test.busted"
+		"${NVIM_PRG}" \
+			-ll "${DIR_NVIM_SRC}/test/lua_runner.lua" \
+			"${DIR_NVIM_SRC}/build/usr" \
+			busted -v \
+			-o test.busted.outputHandlers.nvim \
+			--lazy \
+			--helper="${PWD}/test/nvt/func/helper.lua" \
+			--lpath="${DIR_NVIM_SRC}/build/?.lua" \
+			--lpath="${DIR_NVIM_SRC}/src/?.lua" \
+			--lpath="${DIR_NVIM_SRC}/runtime/lua/?.lua" \
+			--lpath="?.lua" \
+			"${TEST_FILE}" \
+			|| rc=$?
+
+	else
+		# >= 0.12 as per :help dev-test-plugin
+		"${NVIM_PRG}" \
+			--clean  \
+			-l "${DIR_NVIM_SRC}/test/runner.lua" \
+			--helper="${PWD}/test/nvt/func/helper.lua" \
+			"${TEST_FILE}" \
+			|| rc=$?
+	fi
 
 	teardown
 }
