@@ -41,14 +41,24 @@ markdown-toc -i test/nvt/func/README.md
 
 # Quick Start
 
-- Run the tests to ensure everything is setup: `scripts/functionaltest.sh -a` (see [Execution](#execution))
+## Run All Tests
+
+```sh
+scripts/functionaltest -a
+```
+
+You will be prompted with instructions on supplying Nvim source if needed.
+
+## Create a New Test
+
+- Run all tests to ensure everything is setup: `scripts/functionaltest.sh -a` (see [Execution](#execution))
 - Create a new spec file e.g. `test/nvt/func/fs/paste_spec.lua`
 - Copy contents of an existing spec file to get started
 - Create a new data directory e.g. `test/nvt/func/fs/paste_data` and populate it with files/directories/links
 - Plan your test (see [Generating Test Data](#generating-test-data))
   - Run the live environment with `-l` e.g. `scripts/functionaltest.sh -l test/nvt/func/fs/paste_data`
   - Execute test actions, note them as `nf.feed_sync` data
-  - Dump the expected screen state with `<leader>u` for use as `screen:expect` `grid` and `messages`
+  - Dump the `screen:expect` assertion with `<leader>u`
 - Build your test
   - Pass your data directory to `nf.create_session` in `before_each`
   - Pass any nvim-tree config to `nf.create_session`
@@ -69,7 +79,7 @@ Test instances have:
 
 - `_G._nvim_test_id` set to individual test id `TXX`
 
-Nvim sources must be provided at one of these locations, [Execution](#execution) will prompt you with instructions. lua-language-server will add it as a workpsace library.
+Nvim sources must be provided at one of these locations, [Execution](#execution) will prompt with instructions. lua-language-server will add it as a workpsace library.
 
 - `$DIR_NVIM_SRC/test`
 - `deps/neovim-stable/test` (default, ignored by git)
@@ -78,10 +88,31 @@ Fetch with a shallow clone rather than a tarball: without `.git` every Nvim buil
 
 nvim-tree specific plumbing and helpers have been added:
 
+TODO: note conventions u. nf. etc
 - `test/nvt/func/fixtures.lua`
 - `test/nvt/func/asserts.lua`
 
+## Test Suites
+
+Test suites reside in `test/nvt/func`, with:
+
+- a `_spec.lua` file containing multiple tests.
+- an optional `_data` directory containing test data: files and directories
+
+Test suites are loosely grouped in a directory structure matching API.
+
 ## Directories
+
+- nvim-tree source: current directory
+- Nvim source: one of
+  - `$DIR_NVIM_SRC`
+  - `deps/neovim-stable`
+
+### Test Runner
+
+The test runner is a single neovim instance executed in the current directory.
+
+nvim-tree source are available on the `&runtimepath` of both the runner and instances. The exception is Nvim `0.11`, nvim-tree source is on `package.path` instead of `&runtimepath`
 
 ### Test Instances
 
@@ -97,17 +128,6 @@ If a test data directory is passed to `test.nvt.func.fixtures` `create_session`,
 
 Test instances will run with `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` and `$XDG_STATE_HOME` under `/tmp/nvt_func_xdg`. Removed before test run and after successful test execution.
 
-### Test Runner
-
-The test runner will be executed from the current directory.
-
-nvim-tree sources are available on the `&runtimepath` of both the runner and instances. The exception is Nvim `0.11`, sources are on `package.path` instead of `&runtimepath`
-
-It will run with Nvim sources on `$LUA_PATH`, one of:
-
-- `$DIR_NVIM_SRC`
-- `deps/neovim-stable`
-
 ### Logs
 
 When `log.enable` is set, individual test logs will be persistently located at `/tmp/nvt_test.TXX.log`, not `stdpath("log")`
@@ -120,7 +140,7 @@ The test harness `scripts/functionaltest.sh` is used to run one or many tests or
 
 See `scripts/functionaltest.sh -h`
 
-You will be prompted with instructions on fetching and using the Nvim sources.
+It will prompt with instructions to clone or supply Nvim sources if needed.
 
 Test instance sockets are created in `$XDG_RUNTIME_DIR`, which is set to `/tmp/nvt_run.<uid>` when unset e.g. on macOS, as unix socket paths are limited to 103 characters.
 
@@ -134,7 +154,7 @@ Test instance sockets are created in `$XDG_RUNTIME_DIR`, which is set to `/tmp/n
 
 Tests are executed against versions `0.11` to `nightly` with all versions executed in CI.
 
-You can test a specific version by using `$DIR_NVIM_SRC` checked out at the tag under test e.g.
+Test with a specific version by using `$DIR_NVIM_SRC` checked out at the tag under test e.g.
 
 ```sh
 DIR_NVIM_SRC="${HOME}/src/neovim/v0.11.7" scripts/functionaltest.sh -a
@@ -160,21 +180,21 @@ Testing is not possible as `n.exec_lua` only operates with strings, not function
 
 Execute `scripts/functionaltest.sh -l [ <data dir> ]`
 
-This will open an interactive vim session that closely matches the test headless session, using the init: `test/func/init_live.lua`. Add any test specific config to `require("nvim-tree").setup` when needed.
+This will open an interactive Nvim instance using the version under test. It closely matches the test headless session, using the init: `test/func/init_live.lua`. Add any test specific config to `require("nvim-tree").setup` when needed.
 
 If a `data` directory is given, it will be recursively copied to cwd `/tmp/nvt_func/data` otherwise uses empty cwd `/tmp/nvt_func`
 
 Test's `data` directory will be used if present.
 
 - `<Leader>u` to dump the entire screen to `/tmp/nvt_live_dump.txt` and `vim.ui.open` it
+  - this dump is a complete `screen:expect` that should be pasted into the test
 - `<Leader>r` to resize the screen to 80 x 24, to match tests
 - `<Leader>o` to execute `api.tree.open()`
 
-## Text Only: `attr_ids = {}`
+## Default: Text Only: `attr_ids = {}`
 
-1. Perform the actions to be tested
-2. Dump the screen `<Leader>u` to `/tmp/nvt_live_dump.txt`
-3. Add the dump to `screen:expect` `grid`, with `attr_ids = {}`
+1. Perform the actions to be tested, noting as `nf.feed_sync` in the test
+2. Dump the screen `<Leader>u`, to paste the `screen:expect`
 
 The dump will have `|` appended to each line, with a caret `^` at the cursor position.
 
@@ -182,29 +202,29 @@ Paths under the resolved test root e.g. `/private/tmp/nvt_func` are written as `
 
 ## Text And Highlight
 
-Additional work is required to add highlight groups.
+Additional work is required to add highlight groups:
 
-Write the test as per Text Only and execute; it will fail.
+- Write the test as per [Text Only: `attr_ids = {}`](#text-only-attr_ids--), removing `attr_ids = {}`
+- The test will fail.
+- Use `Snapshot: screen:expect([[` contents from test log as the `grid`, visually validating that it matches the screen dump.
 
-Use `Snapshot: screen:expect([[` contents from test log as the `grid`, visually validating that it matches the screen dump.
+_Tip_: write the test first as a passing text only test, then remove `attr_ids = {}`
 
 # Test Inputs
 
-## Key Synchronisation
+## Key Feeding
 
-The Nvim functional test framework's inputs are handled asynchronously via the commonly used `test.functional.testnvim` `feed` (non-deferred). It will execute all the inputs _immediately_ without waiting for them to complete, most notably lua callbacks such as nvim-tree mappings as well as some visual mode operations. See `:help api-fast`
+The Nvim functional test framework's inputs are handled asynchronously via the commonly used `t.feed` (non-deferred). It will execute all the inputs _immediately_ without waiting for them to complete, most notably lua callbacks such as nvim-tree mappings as well as some visual mode operations. See `:help api-fast`
 
-Prefer `test.nvt.func.util` `feed_sync` to feed keys synchronously (deferred), blocking the runner until the the test instance's main loop is complete.
+Use `nf.feed_sync` to feed keys synchronously (deferred), blocking the runner until the the test instance's main loop is complete.
 
 ## Direct Lua Execution
 
-Execute lua inside the test instance via `n.exec_lua`
+Execute lua inside the test instance by passing a function to `n.exec_lua`
 
-Standard lua `assert` maybe used e.g.
+This function has little context. Data must be passed to the function and modules must be required.
 
-```lua
-assert(root:is(api.DirectoryNode), "root should be a DirectoryNode")
-```
+_Tip_: it is usually more practical to feed a command instead e.g. `:NvimTreeOpen<CR>"` instead of calling `api.tree.open`
 
 # Test Assertions
 
@@ -212,9 +232,11 @@ assert(root:is(api.DirectoryNode), "root should be a DirectoryNode")
 
 `Screen:expect` is the main assertion mechanism, validating the contents of the entire screen, message area, command line etc., 
 
-`expect` will continually validate the contents of the screen after each update until it matches the expected. This allows for for asynchronous updates such as git/filesystem changes, however it will timeout and fail if the expected state is not reached after `timeout` ms, default 3500.
+`expect` will continually validate the contents of the screen after each update until it matches the expected. This allows for for asynchronous updates such as git/filesystem changes, however it will timeout and fail if the expected state is not reached after `Expect.timeout` ms, default `3500`.
 
 ### Highlighting: attr_ids
+
+TODO merge with generating bits
 
 Assertions may optionally include highlights and extmarks, referred to as `attr_ids`.
 
@@ -222,9 +244,11 @@ _Important_: `attr_ids = {}` should always be set when invoking `Screen:expect` 
 
 Nvim tests almost always asserts highlights and extmarks however they can be difficult to prepare and read. nvim-tree usually asserts only text, asserting highlights only when necessary for the test e.g. copy, git status.
 
-Unique nvim-tree highlight groups `attr_ids` are defined during `test.nvt.func.fixtures` `create_session`. An addition variant for each group when in the cursor line suffixed with `CL` e.g. `NvimTreeFileIconCL` for file icons within the cursor line.
+Unique nvim-tree highlight groups `attr_ids` are defined during `nf.create_session`. An addition variant for each group when in the cursor line suffixed with `CL` e.g. `NvimTreeFileIconCL` for file icons within the cursor line.
 
 ### Grid
+
+TODO merge with generating bits
 
 #### Text Only
 
@@ -278,7 +302,7 @@ screen:expect([[
 ]])
 ```
 
-## Command Line
+### Command Line
 
 `Screen:expect` `cmdline` may be used to assert command line state. `test.functional.ui.screen.Opts` `ext_cmdline` must be enabled, e.g.
 
@@ -291,7 +315,7 @@ screen:expect({
 })
 ```
 
-## Messages
+### Messages
 
 Test instances use `cmdheight=0`, so messages are not shown in the `grid`. Use `ext_messages` when messages need to be asserted.
 
@@ -326,6 +350,16 @@ na.events_received({
   { event_type = "WillRemoveFile", payload = { fname = "/tmp/nvt_func/data/d 1/d 1 f 1", }, },
   { event_type = "FileRemoved",    payload = { fname = "/tmp/nvt_func/data/d 1/d 1 f 1", }, },
 })
+```
+
+## n.exec_lua Direct Assert
+
+In some cases it may not be feasible to return data from `n.exec_lua` to pass to a test framework assertion.
+
+A standard lua `assert` maybe used, which will fail the test gracefully e.g.
+
+```lua
+assert(root:is(api.DirectoryNode), "root should be a DirectoryNode")
 ```
 
 # Productivity Tips
