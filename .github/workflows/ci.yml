@@ -81,7 +81,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ env.DIR_NVIM_SRC }}
-          key: nvim-git-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
+          key: nvim-${{ runner.os }}-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
 
       - name: install zig
         if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
@@ -156,7 +156,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ env.DIR_NVIM_SRC }}
-          key: nvim-git-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
+          key: ${{ github.job }}-${{ runner.os }}-nvim-git-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
 
       - name: install zig
         if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
