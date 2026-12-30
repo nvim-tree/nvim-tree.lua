@@ -1,49 +1,47 @@
 # nvim-tree Functional Testing
 
-TODO fix all the links
-
 <!--
 https://github.com/jonschlinkert/markdown-toc
-markdown-toc -i test/nvt/func/README.md
+markdown-toc --bullets "-" -i test/nvt/func/README.md
 -->
 
 <!-- toc -->
 
 - [Quick Start](#quick-start)
-  * [Run All The Tests](#run-all-the-tests)
-  * [Add To An Existing Suite](#add-to-an-existing-suite)
-  * [Create a New Test Suite](#create-a-new-test-suite)
+  - [Run All The Tests](#run-all-the-tests)
+  - [Add To An Existing Suite](#add-to-an-existing-suite)
+  - [Create a New Test Suite](#create-a-new-test-suite)
 - [Overview](#overview)
-  * [Test Framework](#test-framework)
-  * [Test Suites](#test-suites)
-  * [Modules](#modules)
-  * [Directories](#directories)
-    + [Test Runner](#test-runner)
-    + [Test Instances](#test-instances)
-    + [Logs](#logs)
-  * [Execution](#execution)
-  * [Nvim Versions Under Test](#nvim-versions-under-test)
-    + [`0.12`](#012)
-    + [`0.11`](#011)
-    + [`0.10`](#010)
+  - [Test Framework](#test-framework)
+  - [Test Suites](#test-suites)
+  - [Modules](#modules)
+  - [Directories](#directories)
+    - [Test Runner](#test-runner)
+    - [Test Instances](#test-instances)
+    - [Logs](#logs)
+  - [Execution](#execution)
+  - [Nvim Versions Under Test](#nvim-versions-under-test)
+    - [`0.12`](#012)
+    - [`0.11`](#011)
+    - [`0.10`](#010)
 - [Live: Generate Test Data](#live-generate-test-data)
 - [Test Inputs](#test-inputs)
-  * [Key Feeding](#key-feeding)
-  * [Direct Lua Execution](#direct-lua-execution)
+  - [Key Feeding](#key-feeding)
+  - [Direct Lua Execution](#direct-lua-execution)
 - [Test Assertions](#test-assertions)
-  * [Simple](#simple)
-  * [Screen](#screen)
-    + [Text Only vs Highlighted](#text-only-vs-highlighted)
-    + [Grid](#grid)
+  - [Simple](#simple)
+  - [Screen](#screen)
+    - [Text Only vs Highlighted](#text-only-vs-highlighted)
+    - [Grid](#grid)
       - [Text Only](#text-only)
       - [Highlighted](#highlighted)
-    + [Command Line](#command-line)
-    + [Messages](#messages)
-  * [nvim-tree Events](#nvim-tree-events)
-  * [n.exec_lua assert](#nexec_lua-assert)
+    - [Command Line](#command-line)
+    - [Messages](#messages)
+  - [nvim-tree Events](#nvim-tree-events)
+  - [n.exec_lua assert](#nexec_lua-assert)
 - [Productivity Tips](#productivity-tips)
-  * [Build The Test As Text Only First, Then Highlighted](#build-the-test-as-text-only-first-then-highlighted)
-  * [Data Dirs Next To Spec](#data-dirs-next-to-spec)
+  - [Build The Test As Text Only First, Then Highlighted](#build-the-test-as-text-only-first-then-highlighted)
+  - [Data Dirs Next To Spec](#data-dirs-next-to-spec)
 
 <!-- tocstop -->
 
@@ -80,11 +78,11 @@ markdown-toc -i test/nvt/func/README.md
 Nvim's functional test framework is used. Useful references:
 
 - `:help dev-test-plugin`
-- [`test/functional/ui/screen.lua`](https://github.com/neovim/neovim/blob/master/test/functional/ui/screen.lua)
+- `test/functional/ui/screen.lua`: extremely detailed
 
-Test instances have:
+nvim-tree test instances have:
 
-- `_G._nvim_test_id` set to individual test id `TXX`
+- `_G._nvim_test_id` set to individual test id `TXXX`
 
 ## Test Suites
 
