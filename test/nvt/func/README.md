@@ -42,6 +42,7 @@ markdown-toc --bullets "-" -i test/nvt/func/README.md
 - [Productivity Tips](#productivity-tips)
   - [Build The Test As Text Only First, Then Highlighted](#build-the-test-as-text-only-first-then-highlighted)
   - [Data Dirs Next To Spec](#data-dirs-next-to-spec)
+  - [Have All The Nvim Versions](#have-all-the-nvim-versions)
 
 <!-- tocstop -->
 
@@ -404,3 +405,37 @@ sorter = function(nodes)
   end
 end,
 ```
+
+## Have All The Nvim Versions
+
+Create built, persistent git worktrees for all Nvim versions:
+
+```sh
+#!/bin/sh
+
+set -e
+
+git clone git@github.com:neovim/neovim.git "${HOME}/src/neovim/master"
+
+cd "${HOME}/src/neovim/master"
+
+make CMAKE_BUILD_TYPE=Release
+
+for tag in "stable" "v0.12.7" "v0.11.7" "v0.10.4"; do
+	git worktree add "../${tag}" "${tag}"
+	make -C "../${tag}" CMAKE_BUILD_TYPE=Release
+done
+```
+
+Execute tests against a specific version e.g.
+
+```sh
+DIR_NVIM_SRC="${HOME}/src/neovim/v0.11.7" scripts/functionaltest.sh -a
+```
+
+Run a specific version of Nvim e.g.
+
+```sh
+VIMRUNTIME="${HOME}/src/neovim/v0.10.4/runtime" "${HOME}/src/neovim/v0.10.4/build/bin/nvim" --clean
+```
+

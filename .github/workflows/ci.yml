@@ -60,34 +60,8 @@ jobs:
 
       - name: set environment variables
         run: |
-          echo "VIMRUNTIME=${HOME}/nvim-${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
           echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
-
-      - name: install nvim ${{ matrix.nvim_version }}
-        uses: rhysd/action-setup-vim@v1
-        with:
-          neovim: true
-          version: ${{ matrix.nvim_version }}
-
-      - name: install lua-language-server ${{ matrix.luals_version }}
-        run: |
-          mkdir -p luals
-          curl -L "https://github.com/LuaLS/lua-language-server/releases/download/${{ matrix.luals_version }}/lua-language-server-${{ matrix.luals_version }}-linux-x64.tar.gz" | tar zx --directory luals
-          echo "luals/bin" >> "$GITHUB_PATH"
-
-      - name: install EmmyLuaCodeStyle ${{ matrix.emmyluacodestyle_version }}
-        run: |
-          mkdir -p EmmyLuaCodeStyle
-          curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ matrix.emmyluacodestyle_version }}/linux-x64.tar.gz" | tar zx --directory EmmyLuaCodeStyle
-          echo "EmmyLuaCodeStyle/linux-x64/bin" >> "$GITHUB_PATH"
-
-      - run: make luals-check
-
-      - run: make style-check
-
-      - run: make style-doc
-
-      - run: make format-check
+          echo "VIMRUNTIME=${HOME}/src/neovim-${{ matrix.nvim_version }}/runtime" >> "$GITHUB_ENV"
 
       - name: resolve Nvim ${{ matrix.nvim_version }} commit
         id: nvim
@@ -117,6 +91,26 @@ jobs:
           git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
           cd "${DIR_NVIM_SRC}"
           make doc
+
+      - name: install lua-language-server ${{ matrix.luals_version }}
+        run: |
+          mkdir -p luals
+          curl -L "https://github.com/LuaLS/lua-language-server/releases/download/${{ matrix.luals_version }}/lua-language-server-${{ matrix.luals_version }}-linux-x64.tar.gz" | tar zx --directory luals
+          echo "luals/bin" >> "$GITHUB_PATH"
+
+      - name: install EmmyLuaCodeStyle ${{ matrix.emmyluacodestyle_version }}
+        run: |
+          mkdir -p EmmyLuaCodeStyle
+          curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ matrix.emmyluacodestyle_version }}/linux-x64.tar.gz" | tar zx --directory EmmyLuaCodeStyle
+          echo "EmmyLuaCodeStyle/linux-x64/bin" >> "$GITHUB_PATH"
+
+      - run: make luals-check
+
+      - run: make style-check
+
+      - run: make style-doc
+
+      - run: make format-check
 
       - run: make luals-check-test
 
