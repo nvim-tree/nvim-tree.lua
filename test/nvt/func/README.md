@@ -11,7 +11,8 @@ markdown-toc -i test/nvt/func/README.md
 
 - [Quick Start](#quick-start)
   * [Run All The Tests](#run-all-the-tests)
-  * [Create a New Test](#create-a-new-test)
+  * [Add To An Existing Suite](#add-to-an-existing-suite)
+  * [Create a New Test Suite](#create-a-new-test-suite)
 - [Overview](#overview)
   * [Test Framework](#test-framework)
   * [Test Suites](#test-suites)
@@ -30,6 +31,7 @@ markdown-toc -i test/nvt/func/README.md
   * [Key Feeding](#key-feeding)
   * [Direct Lua Execution](#direct-lua-execution)
 - [Test Assertions](#test-assertions)
+  * [Simple](#simple)
   * [Screen](#screen)
     + [Text Only vs Highlighted](#text-only-vs-highlighted)
     + [Grid](#grid)
@@ -49,29 +51,27 @@ markdown-toc -i test/nvt/func/README.md
 
 ## Run All The Tests
 
-```sh
-scripts/functionaltest -a
-```
+[Execution](#execution): `scripts/functionaltest -a`
 
-You will be prompted with instructions on supplying Nvim source if needed.
+## Add To An Existing Suite
 
-## Create a New Test
+- Create a new `t.it`, optionally in a new `t.describe`
+- Plan your test: [Live: Generate Test Data](#live-generate-test-data)
+  - `scripts/functionaltest -l test/nvt/func/.../<foo_data>`
+  - perform test actions and record as `nf.feed_sync`
+  - dump the `screen:expect` with `<leader>u`
+- Add further [Test Assertions](#test-assertions)
+- [Execution](#execution): `scripts/functionaltest.sh -t test/nvt/func/.../<foo_spec.lua>`
 
-TODO links will be good enough here
+## Create a New Test Suite
 
-- Create a new spec file e.g. `test/nvt/func/fs/paste_spec.lua`
+- Create a new spec file e.g. `test/nvt/func/foo/bar_spec.lua`
+- (optionally) create a test data directory e.g. `test/nvt/func/foo/bar_data`
+  - Populate it with files and directories
 - Copy contents of an existing spec file to get started
-- Create a new data directory e.g. `test/nvt/func/fs/paste_data` and populate it with files/directories/links
-- Plan your test (see [Generating Test Data](#generating-test-data))
-  - Run the live environment with `-l` e.g. `scripts/functionaltest.sh -l test/nvt/func/fs/paste_data`
-  - Execute test actions, note them as `nf.feed_sync` data
-  - Dump the `screen:expect` assertion with `<leader>u`
-- Build your test
-  - Pass your data directory to `nf.create_session` in `before_each`
-  - Pass any nvim-tree config to `nf.create_session`
-  - Add `nf.feed_sync` and `n.exec_lua` (see [Test Inputs](#test-inputs))
-  - Add `screen:expect` and any other asserts (see [Test Assertions](#test-assertions))
-- Run your test with `-t`, (see [Execution](#execution)) e.g. `scripts/functionaltest.sh -t test/nvt/func/fs/paste_spec.lua`
+  - Clean out `nf.create_session` arguments
+  - Set the `data` directory
+- [Add To An Existing Suite](#add-to-an-existing-suite)
 
 # Overview
 
@@ -108,7 +108,7 @@ Nvim, common:
 nvim-tree specific:
 
 - `nf`: `test.nvt.func.fixtures`: fixtures
-- `na`: `test.nvt.func.asserts`: asserts
+- `na`: `test.nvt.func.asserts`: assertions
 - `nu`: `test.nvt.func.util`: common to live and test instances
 
 ## Directories
@@ -132,7 +132,7 @@ nvim-tree source are available on the `&runtimepath` of both the runner and inst
 
 Test instances always execute under the hardcoded `/tmp/nvt_func` directory, so that assertions match that root folder. Removed before each test and after successful test execution.
 
-If a test data directory is passed to `nf.create_session`, it will be copied to `/tmp/nvt_func/data` and the test instance will execute in that directory.
+If the `data` directory is passed to `nf.create_session`, it will be copied to `/tmp/nvt_func/data` and the test instance will execute in that directory.
 
 `/tmp` may be a symlink e.g. `/private/tmp` on macOS, in which case the instance sees the resolved path `u.root`. Expected paths should be written as `/tmp/nvt_func/...` and wrapped:
 
@@ -233,6 +233,14 @@ It is usually more practical to feed a command instead e.g. `:NvimTreeOpen<CR>"`
 If necessary, [n.exec_lua assert](#nexec_lua-assert) may be used.
 
 # Test Assertions
+
+## Simple
+
+Simple assertions are done using `t.eq` and other functions in `t`, see `:help dev-test`
+
+Additional nvim-tree specific assertions are provided e.g. `na.path_exists`
+
+Please avoid direct use of lua `assert`, exceptions include [n.exec_lua assert](#nexec_lua-assert)
 
 ## Screen
 
@@ -391,4 +399,5 @@ sorter = function(nodes)
     return "name"
   end
 end,
+```
 
