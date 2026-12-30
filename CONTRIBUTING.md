@@ -6,31 +6,34 @@ See [wiki: Development](https://github.com/nvim-tree/nvim-tree.lua/wiki/Developm
 
 <!-- 
 https://github.com/jonschlinkert/markdown-toc
-markdown-toc --maxdepth=2 -i CONTRIBUTING.md
+markdown-toc --bullets "-" -i CONTRIBUTING.md
 -->
 
 <!-- toc -->
 
 - [Tools](#tools)
 - [Quality](#quality)
-  * [lint](#lint)
-  * [style](#style)
-  * [format-fix](#format-fix)
-  * [check](#check)
-  * [format-check](#format-check)
+  - [lint](#lint)
+  - [style](#style)
+  - [format-fix](#format-fix)
+  - [check](#check)
+  - [format-check](#format-check)
 - [Diagnostics](#diagnostics)
+- [Functional Tests](#functional-tests)
 - [Backwards Compatibility](#backwards-compatibility)
 - [:help Documentation](#help-documentation)
-  * [Generated Content](#generated-content)
-  * [Updating And Generating](#updating-and-generating)
-  * [Checking And Linting](#checking-and-linting)
+  - [Generated Content](#generated-content)
+    - [API and Config](#api-and-config)
+    - [Config And Mappings](#config-and-mappings)
+  - [Updating And Generating](#updating-and-generating)
+  - [Checking](#checking)
 - [Windows](#windows)
 - [Pull Request](#pull-request)
-  * [Subject](#subject)
+  - [Subject](#subject)
 - [AI Usage Policy: Highly Discouraged](#ai-usage-policy-highly-discouraged)
-  * [nvim-tree Is A Community Project](#nvim-tree-is-a-community-project)
-  * [The Burden Of Review Must Not Increase](#the-burden-of-review-must-not-increase)
-  * [AI Generated PR Rules](#ai-generated-pr-rules)
+  - [nvim-tree Is A Community Project](#nvim-tree-is-a-community-project)
+  - [The Burden Of Review Must Not Increase](#the-burden-of-review-must-not-increase)
+  - [AI Generated PR Rules](#ai-generated-pr-rules)
 
 <!-- tocstop -->
 
@@ -125,6 +128,18 @@ Suppressions are permitted only in the following cases:
 - neovim API metadata incorrect, awaiting upstream fix
 - classic class framework
 - Usages of `vim.opt`, which is a `table<string,vim.Option>` that results in nondeterministic lsp failures. `vim.opt` is allowed only when it is completely infeasible to use `vim.api.nvim_[sg]et_option_value` or `vim.o`, such as list mutation.
+
+# Functional Tests
+
+[Functional Tests](test/nvt/func/README.md) must pass:
+
+```sh
+scripts/functionaltest -a
+```
+
+When adding functionality, please add a test to an existing suite or create a new suite.
+
+Functional tests are run in CI against all Nvim versions on linux and macos.
 
 # Backwards Compatibility
 
@@ -234,8 +249,6 @@ Available types:
 * revert: Reverts a previous commit
 
 If in doubt, look at previous commits.
-
-See also [The Conventional Commits ultimate cheatsheet](https://gist.github.com/gabrielecanepa/fa6cca1a8ae96f77896fe70ddee65527)
 
 # AI Usage Policy: Highly Discouraged
 

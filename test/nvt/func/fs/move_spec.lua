@@ -1,0 +1,96 @@
+local n = require("test.functional.testnvim")()
+local nf = require("test.nvt.func.fixtures")
+local t = nf.require_testutil()
+local na = require("test.nvt.func.asserts")
+
+
+--- @type test.functional.ui.screen
+local screen
+
+
+t.before_each(function()
+  screen = nf.create_session({
+    data = "test/nvt/func/fs/move_data",
+  })
+end)
+
+
+t.describe("fs.move", function()
+  t.it("nothing", function()
+    n.fn.setreg("+", "")
+
+    nf.feed_sync({
+      ":NvimTreeOpen<CR>",
+      "gp",
+      "E",
+    })
+
+    screen:expect({
+      attr_ids = {},
+      grid = [[
+  ^data                        │                                                 |
+    dst                     │~                                                |
+       f2                    │~                                                |
+    src                     │~                                                |
+       f1                    │~                                                |
+~                             │~                                                |*18
+NvimTree_1 [-]                 [No Name]                                        |
+    ]],
+    })
+  end)
+
+
+  t.it("inexistent", function()
+    n.fn.setreg("+", nf.resolve("/tmp/nvt_func/data/inexistent"))
+
+    nf.feed_sync({
+      ":NvimTreeOpen<CR>",
+      "gp",
+      "E",
+    })
+
+    screen:expect({
+      attr_ids = {},
+      grid = [[
+  ^data                        │                                                 |
+    dst                     │~                                                |
+       f2                    │~                                                |
+    src                     │~                                                |
+       f1                    │~                                                |
+~                             │~                                                |*18
+NvimTree_1 [-]                 [No Name]                                        |
+    ]],
+    })
+  end)
+
+
+  t.it("present", function()
+    n.fn.setreg("+", nf.resolve("/tmp/nvt_func/data/src/f1"))
+
+    nf.feed_sync({
+      ":NvimTreeOpen<CR>",
+      "E",
+      "<down>",
+      "gp",
+    })
+
+    screen:expect({
+      attr_ids = {},
+      grid = [[
+  data                        │                                                 |
+    dst                     │~                                                |
+  ^     f1                    │~                                                |
+       f2                    │~                                                |
+    src                     │~                                                |
+~                             │~                                                |*18
+NvimTree_1 [-]                 [No Name]                                        |
+    ]],
+    })
+
+    na.path_exists("directory", nf.resolve("/tmp/nvt_func/data/dst"))
+    na.path_exists("file",      nf.resolve("/tmp/nvt_func/data/dst/f1"))
+    na.not_path_exists(nf.resolve("/tmp/nvt_func/data/src/f1"))
+  end)
+end)
+
+-- vim:colorcolumn=80

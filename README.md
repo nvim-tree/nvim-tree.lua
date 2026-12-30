@@ -30,18 +30,20 @@ Questions and general support: [Discussions](https://github.com/nvim-tree/nvim-t
 
 <!-- 
 https://github.com/jonschlinkert/markdown-toc
-markdown-toc --maxdepth=2 -i README.md
+markdown-toc --bullets "-" -i README.md
 -->
 
 <!-- toc -->
 
 - [Requirements](#requirements)
+  - [Nvim >= 0.10](#nvim--010)
+  - [nvim-web-devicons](#nvim-web-devicons)
 - [Installing](#installing)
 - [Quick Start](#quick-start)
-  * [Setup](#setup)
-  * [Help](#help)
-  * [Custom Mappings](#custom-mappings)
-  * [Highlight Groups](#highlight-groups)
+  - [Setup](#setup)
+  - [Help](#help)
+  - [Custom Mappings](#custom-mappings)
+  - [Highlight Groups](#highlight-groups)
 - [Commands](#commands)
 - [Roadmap](#roadmap)
 - [API](#api)
@@ -53,9 +55,17 @@ markdown-toc --maxdepth=2 -i README.md
 
 # Requirements
 
-[Nvim >= 0.10](https://github.com/neovim/neovim/wiki/Installing-Neovim). At least `n - 0.1` stable Nvim compatibility is guaranteed. You may use a `compat-nvim-0.X` tag for earlier Nvim versions, however they will receive no updates or support.
+## [Nvim >= 0.10](https://github.com/neovim/neovim/wiki/Installing-Neovim)
 
-[nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) is optional and used to display file icons. It requires a [patched font](https://www.nerdfonts.com/). Your terminal emulator must be configured to use that font, usually "Hack Nerd Font"
+nvim-tree is tested against versions `0.11.7` to `latest` on linux and macos. It is known to work on `0.10.4`.
+
+You may use a `compat-nvim-0.X` tag for earlier Nvim versions, however they will receive no updates or support.
+
+## [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)
+
+Optional, used to display file icons.
+
+It requires a [patched font](https://www.nerdfonts.com/). Your terminal emulator must be configured to use that font, usually "Hack Nerd Font"
 
 # Installing
 
@@ -69,7 +79,7 @@ Install the plugins via your package manager:
   `"nvim-tree/nvim-tree.lua"`
   `"nvim-tree/nvim-web-devicons"`
 
-Disabling [netrw](https://neovim.io/doc/user/pi_netrw.html) is strongly advised, see [:help nvim-tree-netrw](doc/nvim-tree-lua.txt)
+Disabling the `netrw` bundled plugin is strongly advised, see [:help nvim-tree-netrw](doc/nvim-tree-lua.txt)
 
 ## Setup
 

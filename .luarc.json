@@ -3,7 +3,9 @@
   "runtime.version": "Lua 5.1",
   "workspace": {
     "library": [
-      "$VIMRUNTIME/lua"
+      "$VIMRUNTIME/lua",
+      "$DIR_NVIM_SRC/test",
+      "deps/neovim-stable/test"
     ]
   },
   "format": {
@@ -20,7 +22,6 @@
   },
   "diagnostics": {
     "libraryFiles": "Disable",
-    "globals": [],
     "neededFileStatus": {
       "ambiguity-1": "Any",
       "assign-type-mismatch": "Any",
