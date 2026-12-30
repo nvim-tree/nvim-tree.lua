@@ -2,7 +2,7 @@
 
 TODO fix all the links
 
-<!-- 
+<!--
 https://github.com/jonschlinkert/markdown-toc
 markdown-toc -i test/nvt/func/README.md
 -->
@@ -244,7 +244,7 @@ Please avoid direct use of lua `assert`, exceptions include [n.exec_lua assert](
 
 ## Screen
 
-`screen:expect` is the main assertion mechanism, validating the contents of the entire screen, message area, command line etc., 
+`screen:expect` is the main assertion mechanism, validating the contents of the entire screen, message area, command line etc.,
 
 `expect` will continually validate the contents of the screen after each update until it matches the expected. This allows for for asynchronous updates such as git/filesystem changes, however it will timeout and fail if the expected state is not reached after `Expect.timeout` ms, default `3500`.
 
@@ -262,9 +262,10 @@ Unique nvim-tree highlight groups for assertion are defined during `nf.create_se
 
 #### Text Only
 
-The dumped `screen:expect`, see [Generating Test Data](#generating-test-data), may be pasted directly into the test,
+The dumped `screen:expect`, see [Live: Generate Test Data](#live-generate-test-data), may be pasted directly into the test,
 
 Example, note `attr_ids = {}`:
+
 ```lua
     screen:expect({
       attr_ids = {},
@@ -288,13 +289,14 @@ NvimTree_1 [-]                 [No Name]                                        
 
 Removal of `attr_ids = {}` from the `screen:expect` will assert highlights and extmarks in `grid`.
 
-See [Highlighting: attr_ids](#highlighting-attr_ids) for functest specific `NvimTree*` highlight groups to expect.
+See [Text Only vs Highlighted](#text-only-vs-highlighted) for functest specific `NvimTree*` highlight groups to expect.
 
 Test specific highlight groups may be added via `nf.create_session` `test.nvt.func.fixtures.HiDefs`
 
 It is completely impractical to hand write this `screen:expect` `grid`, see [Build The Test As Text Only First, Then Highlighted](#build-the-test-as-text-only-first-then-highlighted)
 
 Example, note missing `attr_ids`:
+
 ```lua
     screen:expect({
       messages = { { content = { { "[NvimTree]\n\n", } }, history = true, kind = "echomsg", } },
@@ -336,6 +338,7 @@ In the case of complex or multiline messages, `test.functional.ui.screen.Opts` `
 - remove the command line from the screen `grid`; which may need to be adjusted to match
 
 e.g.
+
 ```lua
 screen = nf.create_session({}, nil, nil, { ext_messages = true, })
 ---
@@ -352,6 +355,7 @@ Specific nvim-tree events may be subscribed to via `nf.event_subscribe`, recorde
 After assertion, the collected events are cleared.
 
 e.g.
+
 ```lua
 local Event = require("nvim-tree._meta.api.events").Event
 nf.event_subscribe(Event.FileRemoved)
@@ -379,7 +383,7 @@ assert(root:is(api.DirectoryNode), "root should be a DirectoryNode")
 
 It is completely impractical to hand write a `screen:expect` `grid` that asserts highlighting.
 
-1. Write the test as per [Text Only: `attr_ids = {}`](#text-only-attr_ids--)
+1. Write the test as per [Text Only](#text-only)
 2. Ensure the test passes.
 3. Remove `attr_ids = {}`
 3. The test will fail.
@@ -400,4 +404,3 @@ sorter = function(nodes)
   end
 end,
 ```
-
