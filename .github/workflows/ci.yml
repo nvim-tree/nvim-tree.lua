@@ -60,8 +60,8 @@ jobs:
 
       - name: set environment variables
         run: |
-          echo "VIMRUNTIME=${HOME}/src/neovim-${{ matrix.nvim_version }}/share/nvim/runtime" >> "$GITHUB_ENV"
           echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
+          echo "VIMRUNTIME=${DIR_NVIM_SRC}/runtime" >> "$GITHUB_ENV"
 
       - name: resolve Nvim ${{ matrix.nvim_version }} commit
         id: nvim
