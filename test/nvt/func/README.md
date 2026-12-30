@@ -78,7 +78,7 @@ markdown-toc --bullets "-" -i test/nvt/func/README.md
 Nvim's functional test framework is used. Useful references:
 
 - `:help dev-test-plugin`
-- `test/functional/ui/screen.lua`: extremely detailed
+- Nvim `test/functional/ui/screen.lua`: contains the bulk of the functional test documentation
 
 nvim-tree test instances have:
 
@@ -238,11 +238,13 @@ Simple assertions are done using `t.eq` and other functions in `t`, see `:help d
 
 Additional nvim-tree specific assertions are provided e.g. `na.path_exists`
 
-Please avoid direct use of lua `assert`, exceptions include [n.exec_lua assert](#nexec_lua-assert)
+Please avoid direct use of lua `assert`, except when unavoidable: [n.exec_lua assert](#nexec_lua-assert)
 
 ## Screen
 
 `screen:expect` is the main assertion mechanism, validating the contents of the entire screen, message area, command line etc.,
+
+Nvim `test/functional/ui/screen.lua` documentation is very detailed and useful.
 
 `expect` will continually validate the contents of the screen after each update until it matches the expected. This allows for for asynchronous updates such as git/filesystem changes, however it will timeout and fail if the expected state is not reached after `Expect.timeout` ms, default `3500`.
 
