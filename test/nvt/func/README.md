@@ -20,7 +20,7 @@ markdown-toc --bullets "-" -i test/nvt/func/README.md
     - [Test Instances](#test-instances)
     - [Logs](#logs)
   - [Execution](#execution)
-  - [Nvim Versions Under Test](#nvim-versions-under-test)
+  - [Nvim Versions And Operating Systems](#nvim-versions-and-operating-systems)
     - [`0.12`](#012)
     - [`0.11`](#011)
     - [`0.10`](#010)
@@ -162,9 +162,9 @@ Test instance sockets are created in `$XDG_RUNTIME_DIR`, which is set to `/tmp/n
 
 `scripts/functionaltest.sh -t <dir>` executes all tests in a directory
 
-## Nvim Versions Under Test
+## Nvim Versions And Operating Systems
 
-Tests are executed against versions `0.11` to `nightly` with all versions executed in CI.
+Tests are executed against versions `0.11` to `nightly` in CI, in the `ubuntu-latest` and `xcode-XX` (macos) containers.
 
 Test with a specific version by using `$DIR_NVIM_SRC` checked out at the tag under test e.g.
 
