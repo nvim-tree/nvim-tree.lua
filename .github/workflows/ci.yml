@@ -60,8 +60,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: install Nvim source
-        id: build-nvim
+      - name: install Nvim ${{ matrix.nvim_version }}
         uses: ./.github/actions/build-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
@@ -110,7 +109,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: build nvim
+      - name: install Nvim ${{ matrix.nvim_version }}
         uses: ./.github/actions/build-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
