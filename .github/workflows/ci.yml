@@ -60,45 +60,11 @@ jobs:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: set environment variables
-        run: |
-          echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
-          echo "VIMRUNTIME=${HOME}/src/neovim-${{ matrix.nvim_version }}/runtime" >> "$GITHUB_ENV"
-
-      - name: debug github context
-        env:
-          GH_CTX: ${{ toJSON(github) }}
-        run: |
-          echo "$GH_CTX" | jq 'del(.token)'
-
-      - name: resolve Nvim ${{ matrix.nvim_version }} commit
-        id: nvim
-        run: |
-          sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ matrix.nvim_version }}" "refs/tags/${{ matrix.nvim_version }}^{}" | tail -1 | cut -f1)"
-          test -n "${sha}"
-          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
-
-      - name: cache Nvim build
-        id: cache-nvim
-        uses: actions/cache@v6
+      - name: install Nvim source
+        id: build-nvim
+        uses: ./.github/actions/build-nvim
         with:
-          path: ${{ env.DIR_NVIM_SRC }}
-          key: nvim-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}
-
-      - name: install zig
-        if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
-        uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.1
-
-      - name: build Nvim from source
-        if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
-        run: |
-          git init -q "${DIR_NVIM_SRC}"
-          git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim.outputs.sha }}"
-          git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
-          cd "${DIR_NVIM_SRC}"
-          make CMAKE_BUILD_TYPE=Release
+          nvim_version: ${{ matrix.nvim_version }}
 
       - name: install lua-language-server ${{ matrix.luals_version }}
         run: |
@@ -144,37 +110,9 @@ jobs:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: set environment variables
-        run: |
-          echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
-
-      - name: resolve Nvim ${{ matrix.nvim_version }} commit
-        id: nvim
-        run: |
-          sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ matrix.nvim_version }}" "refs/tags/${{ matrix.nvim_version }}^{}" | tail -1 | cut -f1)"
-          test -n "${sha}"
-          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
-
-      - name: cache Nvim build
-        id: cache-nvim
-        uses: actions/cache@v6
+      - name: build nvim
+        uses: ./.github/actions/build-nvim
         with:
-          path: ${{ env.DIR_NVIM_SRC }}
-          key: nvim-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}
-
-      - name: install zig
-        if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
-        uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.1
-
-      - name: build Nvim from source
-        if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
-        run: |
-          git init -q "${DIR_NVIM_SRC}"
-          git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim.outputs.sha }}"
-          git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
-          cd "${DIR_NVIM_SRC}"
-          make CMAKE_BUILD_TYPE=Release
+          nvim_version: ${{ matrix.nvim_version }}
 
       - run: scripts/functionaltest.sh -a
