@@ -14,28 +14,21 @@ runs:
         echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ inputs.nvim_version }}" >> "$GITHUB_ENV"
         echo "VIMRUNTIME=${HOME}/src/neovim-${{ inputs.nvim_version }}/runtime" >> "$GITHUB_ENV"
 
-    - name: resolve Nvim ${{ inputs.nvim_version }} commit
-      id: nvim-commit
+    - name: resolve Nvim ${{ matrix.nvim_version }} commit
+      id: nvim
       shell: bash
       run: |
         sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ inputs.nvim_version }}" "refs/tags/${{ inputs.nvim_version }}^{}" | tail -1 | cut -f1)"
         test -n "${sha}"
         echo "sha=${sha}" >> "$GITHUB_OUTPUT"
 
-    - name: restore Nvim cache
+    - name: restore Nvim from cache
       id: restore-nvim
       uses: actions/cache/restore@v5
       with:
         path: ${{ env.DIR_NVIM_SRC }}
-        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim-commit.outputs.sha }}-${{ runner.os }}
+        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}-${{ hashFiles('**/lockfiles') }}
 
-    # - name: cache Nvim build
-    #   id: cache-nvim
-    #   uses: actions/cache@v6
-    #   with:
-    #     path: ${{ env.DIR_NVIM_SRC }}
-    #     key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim-commit.outputs.sha }}-${{ runner.os }}
-    #
     - name: install zig
       if: ${{ inputs.nvim_version == 'nightly' && steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
       uses: mlugg/setup-zig@v2
@@ -47,14 +40,14 @@ runs:
       shell: bash
       run: |
         git init -q "${DIR_NVIM_SRC}"
-        git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim-commit.outputs.sha }}"
+        git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim.outputs.sha }}"
         git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
         cd "${DIR_NVIM_SRC}"
         make CMAKE_BUILD_TYPE=Release
 
-    - name: save Nvim cache
+    - name: save Nvim to cache
       if: ${{ steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
       uses: actions/cache/save@v6
       with:
         path: ${{ env.DIR_NVIM_SRC }}
-        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim-commit.outputs.sha }}-${{ runner.os }}
+        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}-${{ hashFiles('**/lockfiles') }}
