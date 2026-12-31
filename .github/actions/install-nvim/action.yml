@@ -29,7 +29,7 @@ runs:
       uses: actions/cache@v6
       with:
         path: ${{ env.DIR_NVIM_SRC }}
-        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}
+        key: ${{ github.job }}-${{ runner.os }}-nvim-git-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}
 
     - name: install zig
       if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
