@@ -8,9 +8,7 @@ lint:
 	luacheck lua test scripts --codes --quiet --exclude-files "**/_meta/**" "deps/**"
 
 format:
-	CodeFormat check --workspace lua --config .editorconfig --ignores 'deps/**' --diagnosis-as-error
-	CodeFormat check --workspace test --config .editorconfig --ignores 'deps/**' --diagnosis-as-error
-	CodeFormat check --workspace scripts --config .editorconfig --ignores 'deps/**' --diagnosis-as-error
+	CodeFormat check --workspace . --config .editorconfig --ignores-file ".gitignore" --diagnosis-as-error
 	scripts/doc-comments.sh
 
 check:
@@ -20,8 +18,7 @@ check:
 # utility
 #
 format-fix:
-	# TODO ci revamp: need to restrict this; need a better mechanism
-	CodeFormat format --workspace . --config .editorconfig --ignores 'deps/**'
+	CodeFormat format --workspace . --config .editorconfig --ignores-file ".gitignore"
 
 help-update:
 	scripts/vimdoc.sh doc
