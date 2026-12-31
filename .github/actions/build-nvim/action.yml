@@ -36,18 +36,25 @@ runs:
     #     path: ${{ env.DIR_NVIM_SRC }}
     #     key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim-commit.outputs.sha }}-${{ runner.os }}
     #
-    # - name: install zig
-    #   if: ${{ inputs.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
-    #   uses: mlugg/setup-zig@v2
-    #   with:
-    #     version: 0.17.1
-    #
-    # - name: build Nvim from source
-    #   if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
-    #   shell: bash
-    #   run: |
-    #     git init -q "${DIR_NVIM_SRC}"
-    #     git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim-commit.outputs.sha }}"
-    #     git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
-    #     cd "${DIR_NVIM_SRC}"
-    #     make CMAKE_BUILD_TYPE=Release
+    - name: install zig
+      if: ${{ inputs.nvim_version == 'nightly' && steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
+      uses: mlugg/setup-zig@v2
+      with:
+        version: 0.17.1
+
+    - name: build Nvim from source
+      if: ${{ steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
+      shell: bash
+      run: |
+        git init -q "${DIR_NVIM_SRC}"
+        git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim-commit.outputs.sha }}"
+        git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
+        cd "${DIR_NVIM_SRC}"
+        make CMAKE_BUILD_TYPE=Release
+
+    - name: save Nvim cache
+      if: ${{ steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ env.DIR_NVIM_SRC }}
+        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim-commit.outputs.sha }}-${{ runner.os }}
