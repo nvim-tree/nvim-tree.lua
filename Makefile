@@ -11,13 +11,14 @@ format:
 	CodeFormat check --workspace . --config .editorconfig --ignores-file ".gitignore" --diagnosis-as-error
 	scripts/doc-comments.sh
 
+# TODO ci revamp: sed comment needed, remove shell script
 check:
 	. scripts/check-nvim-src.sh
-	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
-	lua-language-server \
-		--check="." \
-		--checklevel=Information \
-		| sed '/Diagnosis completed, no problems found/h; ${p;x;/./Q0;Q1}'
+	VIMRUNTIME="${DIR_NVIM_SRC}/runtime" \
+			   lua-language-server \
+			   --check="." \
+			   --checklevel=Information \
+			   | sed '/Diagnosis completed, no problems found/h; $${p;x;/./Q0;Q1}'
 
 #
 # utility
