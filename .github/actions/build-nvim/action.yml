@@ -5,22 +5,17 @@ inputs:
   nvim_version:
     required: true
 
-outputs:
-  dir:
-    value: ${{ steps.env.outputs.DIR_NVIM_SRC }}
-
 runs:
   using: composite
   steps:
     - name: set environment variables
-      id: env
       shell: bash
       run: |
         echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ inputs.nvim_version }}" >> "$GITHUB_ENV"
         echo "VIMRUNTIME=${HOME}/src/neovim-${{ inputs.nvim_version }}/runtime" >> "$GITHUB_ENV"
 
     - name: resolve Nvim ${{ inputs.nvim_version }} commit
-      id: sha-nvim
+      id: nvim-commit
       shell: bash
       run: |
         sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ inputs.nvim_version }}" "refs/tags/${{ inputs.nvim_version }}^{}" | tail -1 | cut -f1)"
@@ -32,7 +27,7 @@ runs:
       uses: actions/cache@v6
       with:
         path: ${{ env.DIR_NVIM_SRC }}
-        key: nvim-${{ inputs.nvim_version }}-${{ steps.sha-nvim.outputs.sha }}-${{ runner.os }}
+        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim-commit.outputs.sha }}-${{ runner.os }}
 
     - name: install zig
       if: ${{ inputs.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
@@ -45,7 +40,7 @@ runs:
       shell: bash
       run: |
         git init -q "${DIR_NVIM_SRC}"
-        git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.sha-nvim.outputs.sha }}"
+        git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim-commit.outputs.sha }}"
         git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
         cd "${DIR_NVIM_SRC}"
         make CMAKE_BUILD_TYPE=Release
