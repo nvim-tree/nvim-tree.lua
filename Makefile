@@ -12,7 +12,12 @@ format:
 	scripts/doc-comments.sh
 
 check:
-	scripts/luals-check.sh
+	. scripts/check-nvim-src.sh
+	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
+	lua-language-server \
+		--check="." \
+		--checklevel=Information \
+		| sed '/Diagnosis completed, no problems found/h; ${p;x;/./Q0;Q1}'
 
 #
 # utility
@@ -27,6 +32,7 @@ help-update:
 #
 # CI checks
 #
+# TODO ci revamp: this is rebuilding from the cache, as it is cached before build
 help-check: help-update
 	git diff --exit-code doc/nvim-tree-lua.txt
 
