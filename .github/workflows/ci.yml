@@ -17,8 +17,7 @@ jobs:
     runs-on: ubuntu-latest
 
     concurrency:
-      # TODO ci revamp: fix this group name
-      group: ${{ github.workflow }}-${{ matrix.lua_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ matrix.lua_version }}-${{ matrix.luacheck_version }}-${{ matrix.emmyluacodestyle_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
@@ -54,16 +53,17 @@ jobs:
 
   check:
     runs-on: ubuntu-latest
-    name: "check: Nvim ${{ matrix.nvim_version }}, luals ${{ matrix.luals_version }}"
+    name: "check: Nvim ${{ matrix.nvim_version }}, luals ${{ matrix.luals_version }}, Zig ${{ matrix.zig_version }}"
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ matrix.luals_version }}-${{ matrix.emmyluacodestyle_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ matrix.luals_version }}-${{ matrix.zig_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
       matrix:
         nvim_version: [ stable, nightly ]
         luals_version: [ 3.15.0 ]
+        zig_version: [ 0.17.1 ]
 
     steps:
       - name: checkout
@@ -73,6 +73,7 @@ jobs:
         uses: ./.github/actions/install-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
+          zig_version: ${{ matrix.zig_version }}
 
       - name: install lua-language-server ${{ matrix.luals_version }}
         run: |
@@ -86,16 +87,17 @@ jobs:
 
   functionaltest:
     runs-on: ${{ matrix.os }}
-    name: "functionaltest: os ${{ matrix.os }}, Nvim ${{ matrix.nvim_version }}"
+    name: "functionaltest: os ${{ matrix.os }}, Nvim ${{ matrix.nvim_version }}, Zig ${{ matrix.zig_version }}"
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ matrix.zig_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
+        zig_version: [ 0.17.1 ]
 
     steps:
       - name: checkout
@@ -105,5 +107,6 @@ jobs:
         uses: ./.github/actions/install-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
+          zig_version: ${{ matrix.zig_version }}
 
       - run: scripts/functionaltest.sh -a

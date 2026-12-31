@@ -1,21 +1,21 @@
 name: install-nvim
-description: install Nvim from cache, building and saving to cache if needed
+description: install Nvim from cache, building on miss
 
 inputs:
   nvim_version:
+    required: true
+  zig_version:
     required: true
 
 runs:
   using: composite
   steps:
-    # inherited by jobs
     - name: set environment variables
       shell: bash
       run: |
         echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ inputs.nvim_version }}" >> "$GITHUB_ENV"
         echo "VIMRUNTIME=${HOME}/src/neovim-${{ inputs.nvim_version }}/runtime" >> "$GITHUB_ENV"
 
-    # git sha for nvim_version
     - name: resolve Nvim ${{ matrix.nvim_version }} commit
       id: nvim
       shell: bash
@@ -24,23 +24,21 @@ runs:
         test -n "${sha}"
         echo "sha=${sha}" >> "$GITHUB_OUTPUT"
 
-    # install on cach hit
-    - name: restore Nvim from cache
-      id: restore-nvim
-      uses: actions/cache/restore@v5
+    - name: cache Nvim build
+      id: cache-nvim
+      uses: actions/cache@v6
       with:
         path: ${{ env.DIR_NVIM_SRC }}
         key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}
 
     - name: install zig
-      if: ${{ inputs.nvim_version == 'nightly' && steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
+      if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
       uses: mlugg/setup-zig@v2
       with:
-        version: 0.17.1
+        version: ${{ inputs.nvim_version }}
 
-    # build on cache miss
     - name: build Nvim from source
-      if: ${{ steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
+      if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
       shell: bash
       run: |
         git init -q "${DIR_NVIM_SRC}"
@@ -48,13 +46,3 @@ runs:
         git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
         cd "${DIR_NVIM_SRC}"
         make CMAKE_BUILD_TYPE=Release
-
-    # save on cache miss:
-    # explicitly save now, rather than at the end of the job: tests may mutate the contents, resulting in some rebuilding before tests start
-    # check and functionaltest will likely both build/save concurrently, however the operation appears atomic
-    - name: save Nvim to cache
-      if: ${{ steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
-      uses: actions/cache/save@v6
-      with:
-        path: ${{ env.DIR_NVIM_SRC }}
-        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}
