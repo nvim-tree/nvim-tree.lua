@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   quality:
-    name: "quality: lua ${{ matrix.lua_version }}, luacheck ${{ matrix.luacheck_version }}, CodeFormat ${{ matrix.emmyluacodestyle_version }}"
+    name: "quality"
     runs-on: ubuntu-latest
 
     concurrency:
@@ -53,7 +53,7 @@ jobs:
 
   check:
     runs-on: ubuntu-latest
-    name: "check: Nvim ${{ matrix.nvim_version }}, luals ${{ matrix.luals_version }}, Zig ${{ matrix.zig_version }}"
+    name: "check: ${{ matrix.nvim_version }}"
 
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ matrix.luals_version }}-${{ matrix.zig_version }}-${{ github.head_ref || github.ref_name }}
@@ -87,7 +87,7 @@ jobs:
 
   functionaltest:
     runs-on: ${{ matrix.os }}
-    name: "functionaltest: os ${{ matrix.os }}, Nvim ${{ matrix.nvim_version }}, Zig ${{ matrix.zig_version }}"
+    name: "functionaltest: ${{ matrix.nvim_version }} on ${{ matrix.os }}"
 
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ matrix.zig_version }}-${{ github.head_ref || github.ref_name }}

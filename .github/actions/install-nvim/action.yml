@@ -35,7 +35,7 @@ runs:
       if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
       uses: mlugg/setup-zig@v2
       with:
-        version: ${{ inputs.nvim_version }}
+        version: ${{ inputs.zig_version }}
 
     - name: build Nvim from source
       if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
