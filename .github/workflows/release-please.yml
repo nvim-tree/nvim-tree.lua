@@ -13,7 +13,7 @@ permissions:
   actions: write
 jobs:
   release-please:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
       - uses: googleapis/release-please-action@v5
         id: release
