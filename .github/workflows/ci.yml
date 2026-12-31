@@ -98,7 +98,7 @@ jobs:
           git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim.outputs.sha }}"
           git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
           cd "${DIR_NVIM_SRC}"
-          make doc
+          make CMAKE_BUILD_TYPE=Release
 
       - name: install lua-language-server ${{ matrix.luals_version }}
         run: |
