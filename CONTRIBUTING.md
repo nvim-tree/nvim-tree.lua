@@ -64,21 +64,21 @@ You can setup git hooks to run all checks by running `scripts/setup-hooks.sh`
 1. Runs luacheck quietly using `.luacheck` settings
 
 ```sh
-make lint
+make luacheck
 ```
 
-## style
+## format
 
-1. Runs lua language server `codestyle-check` only, using `.luarc.json` settings
-1. Runs `scripts/doc-comments.sh` to normalise annotated documentation
+1. Runs `CodeFormat` to check formatting
+1. Runs `scripts/doc-comments.sh` check for normalise annotated documentation
 
 ```sh
-make style
+make format
 ```
 
-## format-fix
+### format-fix
 
-You can automatically fix most style issues using `CodeFormat`:
+You can automatically fix most format issues using `CodeFormat`:
 
 ```sh
 make format-fix
@@ -92,6 +92,7 @@ make format-fix
 make check
 ```
 
+TODO ci revamp: decide on what to do about DIR_NVIM_SRC vs VIMRUNTIME
 Assumes `$VIMRUNTIME` is `/usr/share/nvim/runtime`. Adjust as necessary e.g.
 
 ```sh
@@ -106,17 +107,6 @@ curl -L "https://github.com/LuaLS/lua-language-server/releases/download/3.15.0/l
 
 PATH="luals/bin:${PATH}" make check
 ```
-
-## format-check
-
-This is run in CI. Commit or stage your changes and run:
-
-```sh
-make format-check
-```
-
-- Re-runs `make format-fix`
-- Checks that `git diff` is empty, to ensure that all content has been generated. This is why a stage or commit is necessary.
 
 # Diagnostics
 

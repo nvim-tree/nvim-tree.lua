@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+# TODO ci revamp: add scripts and test
+# out=$(grep -nr "^--- @" lua test scripts)
 out=$(grep -nr "^--- @" lua)
 
 if [ "$out" ]; then
@@ -12,5 +14,6 @@ if [ "$out" ]; then
 		fi
 		echo "$line" | awk -F: '{ printf("  line %s: %s\n", $2, $3) }' >&2
 	done <<< "$out"
+	printf "Comments should start with '---@'\n" >&2
 	exit 1
 fi

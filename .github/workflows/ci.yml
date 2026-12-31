@@ -12,36 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  lint:
-    runs-on: ubuntu-latest
-
-    concurrency:
-      group: ${{ github.workflow }}-${{ matrix.lua_version }}-${{ github.head_ref || github.ref_name }}
-      cancel-in-progress: true
-
-    strategy:
-      matrix:
-        lua_version: [ 5.1 ]
-        luacheck_version: [ 1.2.0 ]
-
-    steps:
-      - name: checkout
-        uses: actions/checkout@v7
-
-      - name: install lua ${{ matrix.lua_version }}
-        uses: leafo/gh-actions-lua@v13
-        with:
-          luaVersion: ${{ matrix.lua_version }}
-
-      - name: install luarocks
-        uses: leafo/gh-actions-luarocks@v6
-
-      - name: install luacheck ${{ matrix.luacheck_version }}
-        run: luarocks install luacheck ${{ matrix.luacheck_version }}
-
-      - run: make lint
-
-  check:
+  quality:
     runs-on: ubuntu-latest
 
     concurrency:
@@ -53,6 +24,8 @@ jobs:
         nvim_version: [ stable, nightly ]
         luals_version: [ 3.15.0 ]
         emmyluacodestyle_version: [ 1.6.0 ]
+        lua_version: [ 5.1 ]
+        luacheck_version: [ 1.2.0 ]
 
     steps:
       - name: checkout
@@ -62,6 +35,17 @@ jobs:
         uses: ./.github/actions/install-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
+
+      - name: install lua ${{ matrix.lua_version }}
+        uses: leafo/gh-actions-lua@v13
+        with:
+          luaVersion: ${{ matrix.lua_version }}
+
+      - name: install luarocks
+        uses: leafo/gh-actions-luarocks@v6
+
+      - name: install luacheck ${{ matrix.luacheck_version }}
+        run: luarocks install luacheck ${{ matrix.luacheck_version }}
 
       - name: install lua-language-server ${{ matrix.luals_version }}
         run: |
@@ -75,17 +59,11 @@ jobs:
           curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ matrix.emmyluacodestyle_version }}/linux-x64.tar.gz" | tar zx --directory EmmyLuaCodeStyle
           echo "EmmyLuaCodeStyle/linux-x64/bin" >> "$GITHUB_PATH"
 
-      - run: make luals-check
+      - run: make lint
 
-      - run: make style-check
+      - run: make format
 
-      - run: make style-doc
-
-      - run: make format-check
-
-      - run: make luals-check-test
-
-      - run: make style-check-test
+      - run: make check
 
       - run: make help-check
 
