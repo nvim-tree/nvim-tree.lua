@@ -5,7 +5,7 @@ all: lint format check
 #
 
 lint:
-	luacheck . --codes --quiet --exclude-files "**/_meta/**" "deps/**"
+	luacheck lua test scripts --codes --quiet --exclude-files "**/_meta/**" "deps/**"
 
 format:
 	CodeFormat check --workspace . --config .editorconfig --ignores 'deps/**' --diagnosis-as-error
