@@ -27,7 +27,7 @@ runs:
       uses: actions/cache/restore@v5
       with:
         path: ${{ env.DIR_NVIM_SRC }}
-        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}-${{ hashFiles('**/lockfiles') }}
+        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}
 
     - name: install zig
       if: ${{ inputs.nvim_version == 'nightly' && steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
@@ -50,4 +50,4 @@ runs:
       uses: actions/cache/save@v6
       with:
         path: ${{ env.DIR_NVIM_SRC }}
-        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}-${{ hashFiles('**/lockfiles') }}
+        key: nvim-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}-${{ runner.os }}
