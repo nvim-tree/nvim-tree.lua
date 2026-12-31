@@ -64,6 +64,7 @@ jobs:
         uses: ./.github/actions/build-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
+          os: ${{ matrix.os }}
 
       - name: install lua-language-server ${{ matrix.luals_version }}
         run: |
@@ -113,5 +114,6 @@ jobs:
         uses: ./.github/actions/build-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
+          os: ${{ matrix.os }}
 
       - run: scripts/functionaltest.sh -a
