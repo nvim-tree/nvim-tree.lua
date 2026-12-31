@@ -4,8 +4,6 @@ description: build Nvim or fetch from cache
 inputs:
   nvim_version:
     required: true
-  os:
-    required: true
 
 outputs:
   dir:
@@ -34,7 +32,7 @@ runs:
       uses: actions/cache@v6
       with:
         path: ${{ env.DIR_NVIM_SRC }}
-        key: nvim-${{ inputs.nvim_version }}-${{ steps.sha-nvim.outputs.sha }}-${{ inputs.os }}
+        key: nvim-${{ inputs.nvim_version }}-${{ steps.sha-nvim.outputs.sha }}-${{ runner.os }}
 
     - name: install zig
       if: ${{ inputs.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
@@ -44,6 +42,7 @@ runs:
 
     - name: build Nvim from source
       if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
+      shell: bash
       run: |
         git init -q "${DIR_NVIM_SRC}"
         git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.sha-nvim.outputs.sha }}"
