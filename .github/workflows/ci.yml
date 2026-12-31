@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
 
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.lua_version }}-${{ github.head_ref || github.ref_name }}
@@ -42,7 +42,7 @@ jobs:
       - run: make lint
 
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
 
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ matrix.luals_version }}-${{ matrix.emmyluacodestyle_version }}-${{ github.head_ref || github.ref_name }}
@@ -98,7 +98,7 @@ jobs:
 
     strategy:
       matrix:
-        os: [ ubuntu-latest, xcode-27 ]
+        os: [ ubuntu-slim, xcode-27 ]
         nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
 
     steps:

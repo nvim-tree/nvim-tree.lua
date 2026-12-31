@@ -165,7 +165,7 @@ Test instance sockets are created in `$XDG_RUNTIME_DIR`, which is set to `/tmp/n
 
 ## Nvim Versions And Operating Systems
 
-Tests are executed against versions `0.11` to `nightly` in CI, in the `ubuntu-latest` and `xcode-XX` (macos) containers.
+Tests are executed against versions `0.11` to `nightly` in CI, in the `ubuntu-slim` and `xcode-XX` (macos) containers.
 
 Test with a specific version by using `$DIR_NVIM_SRC` checked out at the tag under test e.g.
 
