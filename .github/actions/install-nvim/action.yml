@@ -8,6 +8,7 @@ inputs:
 runs:
   using: composite
   steps:
+    # inherited by jobs
     - name: set environment variables
       shell: bash
       run: |
@@ -48,7 +49,9 @@ runs:
         cd "${DIR_NVIM_SRC}"
         make CMAKE_BUILD_TYPE=Release
 
-    # save on cache miss
+    # save on cache miss:
+    # explicitly save now, rather than at the end of the job: tests may mutate the contents, resulting in some rebuilding before tests start
+    # check and functionaltest will likely both build/save concurrently, however the operation appears atomic
     - name: save Nvim to cache
       if: ${{ steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
       uses: actions/cache/save@v6
