@@ -50,9 +50,7 @@ jobs:
 
     strategy:
       matrix:
-        # TODO reinstate nightly before merge
-        # nvim_version: [ stable, nightly ]
-        nvim_version: [ stable, ]
+        nvim_version: [ stable, nightly ]
         luals_version: [ 3.15.0 ]
         emmyluacodestyle_version: [ 1.6.0 ]
 
@@ -61,7 +59,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: install Nvim ${{ matrix.nvim_version }}
-        uses: ./.github/actions/build-nvim
+        uses: ./.github/actions/install-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
 
@@ -101,16 +99,14 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
-        # TODO reinstate nightly before merge
-        # nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
-        nvim_version: [ v0.11.7, v0.12.7, stable ]
+        nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
 
     steps:
       - name: checkout
         uses: actions/checkout@v7
 
       - name: install Nvim ${{ matrix.nvim_version }}
-        uses: ./.github/actions/build-nvim
+        uses: ./.github/actions/install-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
 

@@ -1,5 +1,5 @@
-name: build-nvim
-description: build Nvim or fetch from cache
+name: install-nvim
+description: install Nvim from cache, building and saving to cache if needed
 
 inputs:
   nvim_version:
@@ -14,6 +14,7 @@ runs:
         echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ inputs.nvim_version }}" >> "$GITHUB_ENV"
         echo "VIMRUNTIME=${HOME}/src/neovim-${{ inputs.nvim_version }}/runtime" >> "$GITHUB_ENV"
 
+    # git sha for nvim_version
     - name: resolve Nvim ${{ matrix.nvim_version }} commit
       id: nvim
       shell: bash
@@ -22,6 +23,7 @@ runs:
         test -n "${sha}"
         echo "sha=${sha}" >> "$GITHUB_OUTPUT"
 
+    # install on cach hit
     - name: restore Nvim from cache
       id: restore-nvim
       uses: actions/cache/restore@v5
@@ -35,6 +37,7 @@ runs:
       with:
         version: 0.17.1
 
+    # build on cache miss
     - name: build Nvim from source
       if: ${{ steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
       shell: bash
@@ -45,6 +48,7 @@ runs:
         cd "${DIR_NVIM_SRC}"
         make CMAKE_BUILD_TYPE=Release
 
+    # save on cache miss
     - name: save Nvim to cache
       if: ${{ steps.cache-nvim.restore-nvim.cache-hit != 'true' }}
       uses: actions/cache/save@v6
