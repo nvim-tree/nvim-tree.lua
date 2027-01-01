@@ -16,6 +16,9 @@ jobs:
     runs-on: ubuntu-slim
     name: "quality"
 
+    env:
+      EMMYLUA_VERSION: 1.6.0
+
     steps:
       - name: checkout
         uses: actions/checkout@v7
@@ -25,9 +28,9 @@ jobs:
           curl -L "https://github.com/lunarmodules/luacheck/releases/download/v1.2.0/luacheck" --create-dirs --output "${HOME}/.local/bin/luacheck"
           chmod 755 "${HOME}/.local/bin/luacheck"
 
-      - name: install EmmyLuaCodeStyle 1.6.0
+      - name: install EmmyLuaCodeStyle ${{ env.EMMYLUA_VERSION }}
         run: |
-          curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/1.6.0/linux-x64.tar.gz" | tar zx --strip-components=1 --directory "${HOME}/.local"
+          curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${EMMYLUA_VERSION}/linux-x64.tar.gz" | tar zx --strip-components=1 --directory "${HOME}/.local"
 
       - run: make lint
 
