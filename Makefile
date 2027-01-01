@@ -4,7 +4,7 @@ all: lint style check
 # quality
 #
 lint:
-	luacheck lua test scripts plugin --codes --quiet --exclude-files "**/_meta/**" "deps/**"
+	luacheck . --codes --quiet --exclude-files "**/_meta/**" "deps/**" ".github/**"
 
 style:
 	CodeFormat check --workspace . --config .editorconfig --ignores-file ".gitignore" --diagnosis-as-error
