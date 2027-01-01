@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+# TODO ci revamp: add a fix option
 # TODO ci revamp: add scripts and test
 # out=$(grep -nr "^--- @" lua test scripts)
 out=$(grep -nr "^--- @" lua)

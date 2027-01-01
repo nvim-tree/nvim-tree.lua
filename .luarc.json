@@ -6,6 +6,10 @@
       "$VIMRUNTIME/lua",
       "$DIR_NVIM_SRC/test",
       "deps/neovim-stable/test"
+    ],
+    "useGitIgnore": true,
+    "ignoreDir": [
+      ".github"
     ]
   },
   "format": {

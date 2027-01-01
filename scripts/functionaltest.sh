@@ -12,7 +12,7 @@ fi
 # $RC from tests/live, returned after teardown
 rc=0
 
-# define $DIR_NVIM_SRC
+# define $DIR_NVIM_SRC and $VIMRUNTIME
 . scripts/check-nvim-src.sh
 
 # test instances --listen in $XDG_RUNTIME_DIR when set, otherwise under $TMPDIR which may be defaulted to a long directory
@@ -71,7 +71,6 @@ setup() {
 	# (re)build Nvim
 	make -C "${DIR_NVIM_SRC}" CMAKE_BUILD_TYPE=Release
 
-	export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"
 	export NVIM_PRG="${DIR_NVIM_SRC}/build/bin/nvim"
 
 	# Nvim sources and luajit defaults

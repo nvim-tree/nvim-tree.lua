@@ -15,9 +15,8 @@ markdown-toc --bullets "-" -i CONTRIBUTING.md
 - [Quality](#quality)
   - [lint](#lint)
   - [style](#style)
-  - [format-fix](#format-fix)
-  - [check](#check)
-  - [format-check](#format-check)
+    - [style-fix](#style-fix)
+- [Checks](#checks)
 - [Diagnostics](#diagnostics)
 - [Functional Tests](#functional-tests)
 - [Backwards Compatibility](#backwards-compatibility)
@@ -45,11 +44,19 @@ Language server: [luals](https://luals.github.io)
 
 Lint: [luacheck](https://github.com/lunarmodules/luacheck/)
 
-nvim-tree migrated from stylua to EmmyLuaCodeStyle ~2024/10. `vim.lsp.buf.format()` may be used as it is the default formatter for luals, using an embedded [EmmyLuaCodeStyle](https://github.com/CppCXY/EmmyLuaCodeStyle)
+Formatting: [EmmyLuaCodeStyle](https://github.com/CppCXY/EmmyLuaCodeStyle) provides `CodeFormat` executable
 
-Formatting: [EmmyLuaCodeStyle](https://github.com/CppCXY/EmmyLuaCodeStyle): `CodeFormat` executable
+nvim-tree migrated from stylua to EmmyLuaCodeStyle ~2024/10. `vim.lsp.buf.format()` may be used as it is the default formatter for luals, using an embedded `CodeFormat`
 
 You can install them via you OS package manager e.g. `pacman`, `brew` or other via other package managers such as `cargo` or `luarocks`
+
+Manual install of [luals](https://luals.github.io) from nvim-tree root, as per CI:
+
+```sh
+mkdir -p luals
+curl -L "https://github.com/LuaLS/lua-language-server/releases/download/3.15.0/lua-language-server-3.15.0-linux-x64.tar.gz" | tar zx --directory luals
+export PATH="luals/bin:${PATH}"
+```
 
 # Quality
 
@@ -67,45 +74,29 @@ You can setup git hooks to run all checks by running `scripts/setup-hooks.sh`
 make luacheck
 ```
 
-## format
+## style
 
 1. Runs `CodeFormat` to check formatting
 1. Runs `scripts/doc-comments.sh` check for normalise annotated documentation
 
 ```sh
-make format
+make style
 ```
 
-### format-fix
+### style-fix
 
-You can automatically fix most format issues using `CodeFormat`:
+Automatically fix most style issues:
 
 ```sh
-make format-fix
+make style-fix
 ```
 
-## check
+# Checks
 
-1. Runs the checks that the LSP lua language server runs inside nvim using `.luarc.json` via `scripts/luals-check.sh`
+1. Runs the same diagnostic checks as the LSP luals:
 
 ```sh
 make check
-```
-
-TODO ci revamp: decide on what to do about DIR_NVIM_SRC vs VIMRUNTIME
-Assumes `$VIMRUNTIME` is `/usr/share/nvim/runtime`. Adjust as necessary e.g.
-
-```sh
-VIMRUNTIME="/my/path/to/runtime" make check
-```
-
-If `lua-language-server` is not available or `--check` doesn't function (e.g. Arch Linux 3.9.1-1) you can manually install it as per `ci.yml` using its current `luals_version` e.g.
-
-```sh
-mkdir luals
-curl -L "https://github.com/LuaLS/lua-language-server/releases/download/3.15.0/lua-language-server-3.15.0-linux-x64.tar.gz" | tar zx --directory luals
-
-PATH="luals/bin:${PATH}" make check
 ```
 
 # Diagnostics

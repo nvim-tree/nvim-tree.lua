@@ -4,7 +4,7 @@
 # - NOP if $DIR_NVIM_SRC is defined
 # - sets $DIR_NVIM_SRC to deps/neovim-stable if present
 # - otherwise prompts with instructions 
-# script must be sourced to receive the exported $DIR_NVIM_SRC
+# exports $DIR_NVIM_SRC and $VIMRUNTIME - script must be sourced
 
 DIR_NVIM_SRC_DEF="deps/neovim-stable"
 
@@ -40,3 +40,4 @@ exit 1
 fi
 
 export DIR_NVIM_SRC="$(cd "${DIR_NVIM_SRC}" && pwd -P)"
+export VIMRUNTIME="${DIR_NVIM_SRC}/runtime"

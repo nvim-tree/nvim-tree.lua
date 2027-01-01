@@ -1,4 +1,4 @@
-all: lint format check
+all: lint style check
 
 #
 # mandatory checks
@@ -7,17 +7,21 @@ all: lint format check
 lint:
 	luacheck lua test scripts --codes --quiet --exclude-files "**/_meta/**" "deps/**"
 
-format:
+style:
 	CodeFormat check --workspace . --config .editorconfig --ignores-file ".gitignore" --diagnosis-as-error
 	scripts/doc-comments.sh
 
 check:
-	scripts/luals-check.sh
+	# lls always returns 0 hence we must grep for the success message
+	. scripts/check-nvim-src.sh && \
+		lua-language-server --check="." \
+		| tee >(cat >&2) \
+		| grep --quiet "Diagnosis completed, no problems found"
 
 #
 # utility
 #
-format-fix:
+style-fix:
 	CodeFormat format --workspace . --config .editorconfig --ignores-file ".gitignore"
 
 help-update:
@@ -31,5 +35,5 @@ help-update:
 help-check: help-update
 	git diff --exit-code doc/nvim-tree-lua.txt
 
-.PHONY: all lint format check format-fix help-update help-check
+.PHONY: all lint style check style-fix help-update help-check
 

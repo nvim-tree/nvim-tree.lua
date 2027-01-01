@@ -49,7 +49,7 @@ jobs:
 
       - run: make lint
 
-      - run: make format
+      - run: make style
 
   check:
     runs-on: ubuntu-latest
