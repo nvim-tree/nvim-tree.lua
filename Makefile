@@ -12,6 +12,7 @@ style:
 
 # lls always returns 0; sed program prints all lines, returning 1 on pattern not found
 check:
+	find "${HOME}" -type f
 	. scripts/check-nvim-src.sh && \
 		lua-language-server --check="." 2>&1 \
 		| sed '/Diagnosis completed, no problems found/h; $${p;x;/./Q0;Q1}'
