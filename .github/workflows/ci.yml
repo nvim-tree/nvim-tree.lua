@@ -14,7 +14,7 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-slim
-    name: "quality: ${{ matrix.emmyluacodestyle_version }}"
+    name: "quality"
 
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.luacheck_version }}-${{ matrix.emmyluacodestyle_version }}-${{ github.head_ref || github.ref_name }}
