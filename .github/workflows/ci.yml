@@ -45,7 +45,7 @@ jobs:
       zig_version: 1.6.0
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ github.job }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
@@ -90,7 +90,7 @@ jobs:
       zig_version: 1.6.0
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ github.job }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
