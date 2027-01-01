@@ -3,7 +3,7 @@ local na = require("test.nvt.func.asserts")
 local t = nf.require_testutil()
 
 
---- @type test.functional.ui.screen
+---@type test.functional.ui.screen
 local screen
 
 

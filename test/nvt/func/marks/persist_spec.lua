@@ -3,7 +3,7 @@ local nf = require("test.nvt.func.fixtures")
 local t = nf.require_testutil()
 local nu = require("test.nvt.func.util")
 
---- @type test.functional.ui.screen
+---@type test.functional.ui.screen
 local screen
 
 local marks_json = nf.resolve("/tmp/nvt_func/data/marks.json")
