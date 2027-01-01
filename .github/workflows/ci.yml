@@ -55,6 +55,7 @@ jobs:
         nvim_version: [ stable, nightly ]
         luals_version: [ 3.19.4 ]
         zig_version: [ 0.17.1 ]
+      fail-fast: false
 
     steps:
       - name: checkout
@@ -79,7 +80,7 @@ jobs:
 
   functionaltest:
     runs-on: ${{ matrix.os }}
-    name: "functionaltest: ${{ matrix.nvim_version }} on ${{ matrix.os }}"
+    name: "functionaltest: ${{ matrix.nvim_version }} ${{ matrix.os_family }}"
 
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ matrix.zig_version }}-${{ github.head_ref || github.ref_name }}
@@ -90,6 +91,11 @@ jobs:
         os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
         zig_version: [ 0.17.1 ]
+        include:
+          - os_family: macos
+          - os_family: linux
+            os: ubuntu-latest
+      fail-fast: false
 
     steps:
       - name: checkout
