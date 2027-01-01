@@ -1,9 +1,21 @@
 #!/usr/bin/env bash
 
-# TODO ci revamp: add a fix option
-# TODO ci revamp: add scripts and test
-# out=$(grep -nr "^--- @" lua test scripts)
-out=$(grep -nr "^--- @" lua)
+src="lua test scripts plugin"
+
+# fix
+if [ "${1}" = "-f" ]; then
+	for s in ${src}; do
+		find "${s}" -iname '*.lua' -exec sed -i -E 's/^--- @/---@/g' {} \;
+	done
+	exit
+fi
+
+# find
+out=$(
+	for s in ${src}; do
+		grep -nr "^--- @" "${s}"
+	done
+)
 
 if [ "$out" ]; then
 	last_file=""
@@ -15,6 +27,6 @@ if [ "$out" ]; then
 		fi
 		echo "$line" | awk -F: '{ printf("  line %s: %s\n", $2, $3) }' >&2
 	done <<< "$out"
-	printf "Comments should start with '---@'\n" >&2
+	printf "\nAnnotated comments should start with '---@'\n" >&2
 	exit 1
 fi

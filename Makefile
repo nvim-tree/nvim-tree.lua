@@ -1,11 +1,10 @@
 all: lint style check
 
 #
-# mandatory checks
+# quality
 #
-
 lint:
-	luacheck lua test scripts --codes --quiet --exclude-files "**/_meta/**" "deps/**"
+	luacheck lua test scripts plugin --codes --quiet --exclude-files "**/_meta/**" "deps/**"
 
 style:
 	CodeFormat check --workspace . --config .editorconfig --ignores-file ".gitignore" --diagnosis-as-error
@@ -22,15 +21,15 @@ check:
 #
 style-fix:
 	CodeFormat format --workspace . --config .editorconfig --ignores-file ".gitignore"
+	scripts/doc-comments.sh -f
 
 help-update:
 	scripts/vimdoc.sh doc
 	scripts/help-defaults.sh
 
 #
-# CI checks
+# additional checks
 #
-# TODO ci revamp: this is rebuilding from the cache, as it is cached before build
 help-check: help-update
 	git diff --exit-code doc/nvim-tree-lua.txt
 
