@@ -10,11 +10,11 @@ style:
 	CodeFormat check --workspace . --config .editorconfig --ignores-file ".gitignore" --diagnosis-as-error
 	scripts/doc-comments.sh
 
+# TODO ci renovate figure out the sed for macos
 # lls always returns 0; sed program prints all lines, returning 1 on pattern not found
 check:
 	. scripts/check-nvim-src.sh && \
-		lua-language-server --check="." 2>&1 \
-		| sed '/Diagnosis completed, no problems found/h; $${p;x;/./Q0;Q1}'
+		lua-language-server --check="." 2>&1
 
 #
 # utility

@@ -16,21 +16,21 @@ jobs:
     runs-on: ubuntu-slim
 
     env:
-      LUACHECK_VERSION: v1.2.0
-      EMMYLUA_VERSION: 1.6.0
+      luacheck_version: v1.2.0
+      emmylua_version: 1.6.0
 
     steps:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: install luacheck ${{ env.LUACHECK_VERSION }}
+      - name: install luacheck ${{ env.luacheck_version }}
         run: |
-          curl -L "https://github.com/lunarmodules/luacheck/releases/download/${{ env.LUACHECK_VERSION }}/luacheck" --create-dirs --output "${HOME}/.local/bin/luacheck"
+          curl -L "https://github.com/lunarmodules/luacheck/releases/download/${{ env.luacheck_version }}/luacheck" --create-dirs --output "${HOME}/.local/bin/luacheck"
           chmod 755 "${HOME}/.local/bin/luacheck"
 
-      - name: install EmmyLuaCodeStyle ${{ env.EMMYLUA_VERSION }}
+      - name: install EmmyLuaCodeStyle ${{ env.emmylua_version }}
         run: |
-          curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ env.EMMYLUA_VERSION }}/linux-x64.tar.gz" | tar zx --strip-components=1 --directory "${HOME}/.local"
+          curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ env.emmylua_version }}/linux-x64.tar.gz" | tar zx --strip-components=1 --directory "${HOME}/.local"
 
       - run: make lint
 
@@ -40,16 +40,18 @@ jobs:
     runs-on: ${{ matrix.os }}
     name: "check: ${{ matrix.nvim_version }} on ${{ matrix.os_family }}"
 
+    env:
+      luals_version: 3.19.4
+      zig_version: 1.6.0
+
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ matrix.luals_version }}-${{ matrix.zig_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ stable, nightly ]
-        luals_version: [ 3.19.4 ]
-        zig_version: [ 0.17.1 ]
         include:
           - os_family: macos
           - arch: darwin-arm64
@@ -67,13 +69,13 @@ jobs:
         uses: ./.github/actions/install-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
-          zig_version: ${{ matrix.zig_version }}
+          zig_version: ${{ env.zig_version }}
 
-      - name: install lua-language-server ${{ matrix.luals_version }}
+      - name: install lua-language-server ${{ env.luals_version }}
         run: |
           lls="${HOME}/opt/luals"
           mkdir -p "${lls}"
-          curl -L "https://github.com/LuaLS/lua-language-server/releases/download/${{ matrix.luals_version }}/lua-language-server-${{ matrix.luals_version }}-${{ matrix.arch }}.tar.gz" | tar zx --directory "${lls}"
+          curl -L "https://github.com/LuaLS/lua-language-server/releases/download/${{ env.luals_version }}/lua-language-server-${{ env.luals_version }}-${{ matrix.arch }}.tar.gz" | tar zx --directory "${lls}"
           echo "${lls}/bin" >> "$GITHUB_PATH"
 
       - run: make check
@@ -84,15 +86,17 @@ jobs:
     runs-on: ${{ matrix.os }}
     name: "functionaltest: ${{ matrix.nvim_version }} on ${{ matrix.os_family }}"
 
+    env:
+      zig_version: 1.6.0
+
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ matrix.zig_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
-        zig_version: [ 0.17.1 ]
         include:
           - os_family: macos
           - os_family: linux
@@ -107,6 +111,6 @@ jobs:
         uses: ./.github/actions/install-nvim
         with:
           nvim_version: ${{ matrix.nvim_version }}
-          zig_version: ${{ matrix.zig_version }}
+          zig_version: ${{ env.zig_version }}
 
       - run: scripts/functionaltest.sh -a
