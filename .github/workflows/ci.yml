@@ -40,9 +40,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     name: "check: ${{ matrix.nvim_version }} on ${{ matrix.os_family }}"
 
+    # TODO ci renovate there is a better way to define run vars; maybe at the very top level?
     env:
       luals_version: 3.19.4
-      zig_version: 1.6.0
+      zig_version: 0.17.1
 
     concurrency:
       group: ${{ github.workflow }}-check-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
@@ -87,10 +88,10 @@ jobs:
     name: "functionaltest: ${{ matrix.nvim_version }} on ${{ matrix.os_family }}"
 
     env:
-      zig_version: 1.6.0
+      zig_version: 0.17.1
 
     concurrency:
-      group: ${{ github.workflow }}-functionaltest-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ github.job }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
