@@ -13,10 +13,10 @@ markdown-toc --bullets "-" -i CONTRIBUTING.md
 
 - [Tools](#tools)
 - [Quality](#quality)
-  - [lint](#lint)
-  - [style](#style)
-    - [style-fix](#style-fix)
-- [Checks](#checks)
+  - [`make check`](#make-check)
+  - [`make lint`](#make-lint)
+  - [`make style`](#make-style)
+    - [`make style-fix`](#make-style-fix)
 - [Diagnostics](#diagnostics)
 - [Functional Tests](#functional-tests)
 - [Backwards Compatibility](#backwards-compatibility)
@@ -62,40 +62,28 @@ Scope:
 
 You can setup git hooks to run `make` by running `scripts/setup-hooks.sh`
 
-## lint
+## `make check`
+
+1. Runs `scripts/luals-check.sh` using the same configuration as LSP
+
+## `make lint`
 
 1. Runs `luacheck` quietly using `.luacheck` settings, excludes `@meta` files
 
-```sh
-make luacheck
-```
-
-## style
+## `make style`
 
 1. Runs `CodeFormat` to check formatting
 1. Runs `scripts/doc-comments.sh` to check normalised annotated comments
 
-```sh
-make style
-```
-
-### style-fix
+### `make style-fix`
 
 Automatically fix most style issues:
 
 1. Runs `CodeFormat` to fix formatting
-2. `scripts/doc-comments.sh -f` normalises annotated comments
+2. Runs `scripts/doc-comments.sh -f` normalises annotated comments
 
 ```sh
 make style-fix
-```
-
-# Checks
-
-1. Runs the same diagnostic checks as the LSP luals:
-
-```sh
-make check
 ```
 
 # Diagnostics

@@ -1,20 +1,17 @@
-all: lint style check
+all: check lint style
 
 #
 # quality
 #
-lint:
-	luacheck . --codes --quiet --exclude-files "**/_meta/**" "deps/**" ".github/**"
+check:
+	scripts/luals-check.sh
 
 style:
 	CodeFormat check --workspace . --config .editorconfig --ignores-file ".gitignore" --diagnosis-as-error
 	scripts/doc-comments.sh
 
-# TODO ci renovate figure out the sed for macos
-# lls always returns 0; sed program prints all lines, returning 1 on pattern not found
-check:
-	. scripts/check-nvim-src.sh && \
-		lua-language-server --check="." 2>&1
+lint:
+	luacheck . --codes --quiet --exclude-files "**/_meta/**" "deps/**" ".github/**"
 
 #
 # utility

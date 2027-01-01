@@ -2,3 +2,4 @@
 /deps/
 # backup vim files
 *~
+*.log
