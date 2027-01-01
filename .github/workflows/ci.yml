@@ -32,7 +32,9 @@ jobs:
       - name: install luacheck ${{ matrix.luacheck_version }}
         run: |
           curl -L "https://github.com/lunarmodules/luacheck/releases/download/${{ matrix.luacheck_version }}/luacheck" --create-dirs --output "${HOME}/bin/luacheck"
+          chmod 755 "${HOME}/bin/luacheck"
           echo "${HOME}/bin" >> "$GITHUB_PATH"
+          echo "PATH=${PATH}"
 
       - name: install EmmyLuaCodeStyle ${{ matrix.emmyluacodestyle_version }}
         run: |
