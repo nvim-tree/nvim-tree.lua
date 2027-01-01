@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   quality:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
 
     env:
       luacheck_version: "1.2.0"
@@ -34,9 +34,9 @@ jobs:
           curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/$emmyluacodestyle_version/linux-x64.tar.gz" | tar zx --strip-components=1 --directory "${HOME}/.local"
           find ~/.local
 
-      - run: make style
-
       - run: make lint
+
+      - run: make style
 
   check:
     runs-on: ubuntu-latest
