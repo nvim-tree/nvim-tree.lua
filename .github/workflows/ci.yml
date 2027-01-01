@@ -17,29 +17,22 @@ jobs:
     runs-on: ubuntu-latest
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.lua_version }}-${{ matrix.luacheck_version }}-${{ matrix.emmyluacodestyle_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-${{ matrix.luacheck_version }}-${{ matrix.emmyluacodestyle_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
       matrix:
-        lua_version: [ 5.1 ]
-        luacheck_version: [ 1.2.0 ]
+        luacheck_version: [ v1.2.0 ]
         emmyluacodestyle_version: [ 1.6.0 ]
 
     steps:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: install lua ${{ matrix.lua_version }}
-        uses: leafo/gh-actions-lua@v13
-        with:
-          luaVersion: ${{ matrix.lua_version }}
-
-      - name: install luarocks
-        uses: leafo/gh-actions-luarocks@v6
-
       - name: install luacheck ${{ matrix.luacheck_version }}
-        run: luarocks install luacheck ${{ matrix.luacheck_version }}
+        run: |
+          curl -L "https://github.com/lunarmodules/luacheck/releases/download/${{ matrix.luacheck_version }}/luacheck" --create-dirs --output "${HOME}/bin/luacheck"
+          echo "${HOME}/bin" >> "$GITHUB_PATH"
 
       - name: install EmmyLuaCodeStyle ${{ matrix.emmyluacodestyle_version }}
         run: |
