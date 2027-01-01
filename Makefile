@@ -11,12 +11,11 @@ style:
 	CodeFormat check --workspace . --config .editorconfig --ignores-file ".gitignore" --diagnosis-as-error
 	scripts/doc-comments.sh
 
+# lls always returns 0; sed program prints all lines, returning 1 on pattern not found
 check:
-	# lls always returns 0 hence we must grep for the success message
 	. scripts/check-nvim-src.sh && \
 		lua-language-server --check="." \
-		| tee >(cat >&2) \
-		| grep --quiet "Diagnosis completed, no problems found"
+		| sed '/Diagnosis completed, no problems found/h; $${p;x;/./Q0;Q1}'
 
 #
 # utility
