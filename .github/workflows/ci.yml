@@ -62,7 +62,7 @@ jobs:
     strategy:
       matrix:
         nvim_version: [ stable, nightly ]
-        luals_version: [ 3.15.0 ]
+        luals_version: [ 3.19.4 ]
         zig_version: [ 0.17.1 ]
 
     steps:
