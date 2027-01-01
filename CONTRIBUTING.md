@@ -43,17 +43,24 @@ Following are used during CI and strongly recommended during local development.
 - Language server: [luals](https://luals.github.io)
 - Lint: [luacheck](https://github.com/lunarmodules/luacheck/)
 - Formatting: [EmmyLuaCodeStyle](https://github.com/CppCXY/EmmyLuaCodeStyle) - `CodeFormat`
-  - embedded in luals as the default formatter: you can use `vim.lsp.buf.format()`
+  - embedded in luals as the default formatter: use `vim.lsp.buf.format()`
 
-You can install above via you OS package manager e.g. `pacman`, `brew` or other via other package managers such as `cargo` or `luarocks`
+You can install above via you OS package manager e.g. `pacman`, `brew` or via other other package managers e.g. `luarocks`, `cargo`
 
 # Quality
 
-The following quality checks are mandatory and are performed during CI. They run on the entire `lua` directory and return 1 on any failure.
+The following quality checks are mandatory and are performed during CI, returning 1 on any failure.
 
-You can run them all via `make` or `make all`
+Run them all via `make` or `make all`
 
-You can setup git hooks to run all checks by running `scripts/setup-hooks.sh`
+Scope:
+
+- `lua`
+- `plugin`
+- `test`
+- `scripts`
+
+You can setup git hooks to run `make` by running `scripts/setup-hooks.sh`
 
 ## lint
 
@@ -66,7 +73,7 @@ make luacheck
 ## style
 
 1. Runs `CodeFormat` to check formatting
-1. Runs `scripts/doc-comments.sh` check for normalise annotated comments
+1. Runs `scripts/doc-comments.sh` to check normalised annotated comments
 
 ```sh
 make style
@@ -77,7 +84,7 @@ make style
 Automatically fix most style issues:
 
 1. Runs `CodeFormat` to fix formatting
-2. `scripts/doc-comments.sh -f` normalises comments
+2. `scripts/doc-comments.sh -f` normalises annotated comments
 
 ```sh
 make style-fix
