@@ -50,14 +50,6 @@ nvim-tree migrated from stylua to EmmyLuaCodeStyle ~2024/10. `vim.lsp.buf.format
 
 You can install them via you OS package manager e.g. `pacman`, `brew` or other via other package managers such as `cargo` or `luarocks`
 
-Manual install of [luals](https://luals.github.io) from nvim-tree root, as per CI:
-
-```sh
-mkdir -p luals
-curl -L "https://github.com/LuaLS/lua-language-server/releases/download/3.15.0/lua-language-server-3.15.0-linux-x64.tar.gz" | tar zx --directory luals
-export PATH="luals/bin:${PATH}"
-```
-
 # Quality
 
 The following quality checks are mandatory and are performed during CI. They run on the entire `lua` directory and return 1 on any failure.
