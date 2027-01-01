@@ -32,9 +32,9 @@ jobs:
         run: |
           curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${emmyluacodestyle_version}/linux-x64.tar.gz" | tar zx --strip-components=1 --directory "${HOME}/.local"
 
-      - run: make lint
-
       - run: make style
+
+      - run: make lint
 
   check:
     runs-on: ubuntu-latest
