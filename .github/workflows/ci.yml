@@ -31,16 +31,12 @@ jobs:
 
       - name: install luacheck ${{ matrix.luacheck_version }}
         run: |
-          curl -L "https://github.com/lunarmodules/luacheck/releases/download/${{ matrix.luacheck_version }}/luacheck" --create-dirs --output "${HOME}/bin/luacheck"
-          chmod 755 "${HOME}/bin/luacheck"
-          echo "${HOME}/bin" >> "$GITHUB_PATH"
-          echo "PATH=${PATH}"
+          curl -L "https://github.com/lunarmodules/luacheck/releases/download/${{ matrix.luacheck_version }}/luacheck" --create-dirs --output "${HOME}/.local/bin/luacheck"
+          chmod 755 "${HOME}/.local/bin/luacheck"
 
       - name: install EmmyLuaCodeStyle ${{ matrix.emmyluacodestyle_version }}
         run: |
-          mkdir -p EmmyLuaCodeStyle
-          curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ matrix.emmyluacodestyle_version }}/linux-x64.tar.gz" | tar zx --directory EmmyLuaCodeStyle
-          echo "EmmyLuaCodeStyle/linux-x64/bin" >> "$GITHUB_PATH"
+          curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ matrix.emmyluacodestyle_version }}/linux-x64.tar.gz" | tar zx --strip-components=1 --directory "${HOME}/.local"
 
       - run: make lint
 
