@@ -14,7 +14,10 @@ fi
 . scripts/check-nvim-src.sh
 
 # uses .luarc.json
-lua-language-server --check="." 2>&1 | tee luals-check.log
+lua-language-server \
+	--check="." \
+	--checklevel=Hint \
+	2>&1 | tee luals-check.log
 
 # does not set RC on failure hence we examine the output
 grep --quiet "Diagnosis completed, no problems found" luals-check.log

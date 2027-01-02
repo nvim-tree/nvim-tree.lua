@@ -40,7 +40,7 @@ markdown-toc --bullets "-" -i CONTRIBUTING.md
 
 Following are used during CI and strongly recommended during local development.
 
-- Language server: [luals](https://luals.github.io)
+- Language server: [luals](https://luals.github.io), stable 3.19
 - Lint: [luacheck](https://github.com/lunarmodules/luacheck/)
 - Formatting: [EmmyLuaCodeStyle](https://github.com/CppCXY/EmmyLuaCodeStyle) - `CodeFormat`
   - embedded in luals as the default formatter: use `vim.lsp.buf.format()`
@@ -64,7 +64,7 @@ You can setup git hooks to run `make` by running `scripts/setup-hooks.sh`
 
 ## `make check`
 
-1. Runs `scripts/luals-check.sh` using the same configuration as LSP
+1. Runs a luals check `scripts/luals-check.sh` using the same `.luarc.json` configuration as LSP
 
 ## `make lint`
 
@@ -80,7 +80,7 @@ You can setup git hooks to run `make` by running `scripts/setup-hooks.sh`
 Automatically fix most style issues:
 
 1. Runs `CodeFormat` to fix formatting
-2. Runs `scripts/doc-comments.sh -f` normalises annotated comments
+2. Runs `scripts/doc-comments.sh -f` to normalises annotated comments
 
 ```sh
 make style-fix
