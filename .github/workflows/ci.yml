@@ -19,7 +19,7 @@ env:
 
 jobs:
   quality:
-    runs-on: ubuntu-slim
+    runs-on: ${{ matrix.os }}
     name: "quality: ${{ github.workflow }}-quality-${{ github.job }}-${{ matrix.os }}-${{ github.head_ref || github.ref_name }}"
 
     concurrency:
