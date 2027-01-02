@@ -17,7 +17,7 @@ env:
   luals_version: 3.19.4
   zig_version: 0.17.1
 
-run-name: "${{ github.event.head_commit.message || github.event.pull_request.title }} by @${{ github.actor}} at ${{ github.event.pull_request.head.sha || github.sha }}"
+run-name: "${{ github.event.head_commit.message || github.event.pull_request.title }} - @${{ github.actor}} - ${{ github.event.pull_request.head.sha || github.sha }}"
 
 jobs:
   quality:
@@ -57,8 +57,10 @@ jobs:
         os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ stable, nightly ]
         include:
+          # default, macos
           - os_family: macos
           - arch: darwin-arm64
+          # linux
           - os_family: linux
             os: ubuntu-latest
           - arch: linux-x64
@@ -99,7 +101,9 @@ jobs:
         os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
         include:
+          # default, macos
           - os_family: macos
+          # linux
           - os_family: linux
             os: ubuntu-latest
       fail-fast: false
