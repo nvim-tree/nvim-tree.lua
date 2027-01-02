@@ -56,7 +56,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, xcode-27]
         nvim_version: [stable, nightly]
-        # keep under the 5 macos runner limit
+        # keep within the 5 macos runner limit; functest is more important
         exclude:
           - os: xcode-27
             nvim_version: nightly
