@@ -9,6 +9,24 @@ local M = {}
 function M.global()
   local augroup_id = vim.api.nvim_create_augroup("NvimTree", { clear = true })
 
+  if config.g.hijack_directories.enable then
+    local function remove_nvim_dir_plugin()
+      -- there's no good way to query au groups; create will get existing otherwise create empty
+      local id = vim.api.nvim_create_augroup("nvim.dir", { clear = false })
+      vim.api.nvim_del_augroup_by_id(id)
+    end
+
+    -- for those that call setup during init: nvim <dir> will open nvim-tree
+    vim.api.nvim_create_autocmd("VimEnter", {
+      group = augroup_id,
+      callback = remove_nvim_dir_plugin,
+    })
+
+    -- for those that call setup late: nvim <dir> will open the dir plugin, subsequent will open nvim-tree
+    -- recommended: vim.g.loaded_nvim_dir_plugin = 1 in their init
+    remove_nvim_dir_plugin()
+  end
+
   vim.api.nvim_create_autocmd("BufWipeout", {
     group = augroup_id,
     pattern = "NvimTree_*",
