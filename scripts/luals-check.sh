@@ -5,6 +5,11 @@
 
 set -e
 
+if [ ! -f "${DIR_NVT}/scripts/luals-check.sh" ]; then
+	echo "Must be run from nvim-tree root" 1>&2
+	exit 1
+fi
+
 # define $DIR_NVIM_SRC and $VIMRUNTIME
 . scripts/check-nvim-src.sh
 

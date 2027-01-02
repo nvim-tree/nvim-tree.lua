@@ -6,12 +6,20 @@ all: check lint style
 check:
 	scripts/luals-check.sh
 
+lint:
+	luacheck . --codes --quiet --exclude-files "**/_meta/**" "deps/**" ".github/**"
+
 style:
 	CodeFormat check --workspace . --config .editorconfig --ignores-file ".gitignore" --diagnosis-as-error
 	scripts/doc-comments.sh
 
-lint:
-	luacheck . --codes --quiet --exclude-files "**/_meta/**" "deps/**" ".github/**"
+#
+# testing
+#
+test: functionaltest
+
+functionaltest:
+	scripts/functionaltest.sh -a
 
 #
 # utility
@@ -30,5 +38,5 @@ help-update:
 help-check: help-update
 	git diff --exit-code doc/nvim-tree-lua.txt
 
-.PHONY: all lint style check style-fix help-update help-check
+.PHONY: all check lint style test functionaltest style-fix help-update help-check
 
