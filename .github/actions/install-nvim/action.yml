@@ -25,7 +25,7 @@ runs:
         echo "sha=${sha}" >> "$GITHUB_OUTPUT"
 
     # the cache save occurs at the end of the job this is desirable:
-    #   each job builds with its own cmake flags, target etc.
+    #   the job run will slightly mutate the build
     #   the glob state will be preserved, preventing any small rebuilds
     - name: cache Nvim build
       id: cache-nvim
@@ -47,3 +47,5 @@ runs:
         git init -q "${DIR_NVIM_SRC}"
         git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim.outputs.sha }}"
         git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
+        cd "${DIR_NVIM_SRC}"
+        make CMAKE_BUILD_TYPE=Release
