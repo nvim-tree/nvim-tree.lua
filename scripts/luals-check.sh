@@ -5,7 +5,7 @@
 
 set -e
 
-if [ ! -f "${DIR_NVT}/scripts/luals-check.sh" ]; then
+if [ ! -f "scripts/luals-check.sh" ]; then
 	echo "Must be run from nvim-tree root" 1>&2
 	exit 1
 fi
