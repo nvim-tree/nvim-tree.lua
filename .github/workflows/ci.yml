@@ -54,8 +54,8 @@ jobs:
 
     strategy:
       matrix:
-        os: [ubuntu-latest, xcode-27]
-        nvim_version: [stable, nightly]
+        os: [ ubuntu-latest, xcode-27 ]
+        nvim_version: [ stable, nightly ]
         # keep within the 5 macos runner limit; functest is more important
         exclude:
           - os: xcode-27
@@ -102,8 +102,8 @@ jobs:
 
     strategy:
       matrix:
-        os: [ubuntu-latest, xcode-27]
-        nvim_version: [v0.11.7, v0.12.7, stable, nightly]
+        os: [ ubuntu-latest, xcode-27 ]
+        nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
         include:
           # default, macos
           - os_family: macos

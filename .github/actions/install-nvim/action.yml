@@ -1,5 +1,5 @@
 name: install-nvim
-description: install cached Nvim for a job, building on miss and saving after job
+description: install job specific cached Nvim, building on miss then persisting after job
 
 inputs:
   nvim_version:
@@ -10,6 +10,7 @@ inputs:
 runs:
   using: composite
   steps:
+    # set in calling job
     - name: set environment variables
       shell: bash
       run: |
