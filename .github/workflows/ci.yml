@@ -20,6 +20,15 @@ env:
 jobs:
   quality:
     runs-on: ubuntu-slim
+    name: "quality: ${{ github.workflow }}-quality-${{ github.job }}-${{ matrix.os }}-${{ github.head_ref || github.ref_name }}"
+
+    concurrency:
+      group: ${{ github.workflow }}-quality-${{ matrix.os }}-${{ github.head_ref || github.ref_name }}
+      cancel-in-progress: true
+
+    strategy:
+      matrix:
+        os: [ ubuntu-latest, xcode-27 ]
 
     steps:
       - name: checkout
@@ -30,11 +39,11 @@ jobs:
           curl -L "https://github.com/lunarmodules/luacheck/releases/download/${{ env.luacheck_version }}/luacheck" --create-dirs --output "${HOME}/.local/bin/luacheck"
           chmod 755 "${HOME}/.local/bin/luacheck"
 
+      - run: make lint
+
       - name: install EmmyLuaCodeStyle ${{ env.emmylua_version }}
         run: |
           curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ env.emmylua_version }}/linux-x64.tar.gz" | tar zx --strip-components=1 --directory "${HOME}/.local"
-
-      - run: make lint
 
       - run: make style
 
