@@ -1,5 +1,5 @@
 name: install-nvim
-description: install Nvim from cache, building on miss
+description: install Nvim for a job, from cache, building on miss
 
 inputs:
   nvim_version:
@@ -24,6 +24,9 @@ runs:
         test -n "${sha}"
         echo "sha=${sha}" >> "$GITHUB_OUTPUT"
 
+    # the cache save occurs at the end of the job this is desirable:
+    #   the job run will slightly mutate the build
+    #   the glob state will be preserved, preventing any small rebuilds
     - name: cache Nvim build
       id: cache-nvim
       uses: actions/cache@v6
