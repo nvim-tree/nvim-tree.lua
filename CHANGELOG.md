@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.2](https://github.com/nvim-tree/nvim-tree.lua/compare/nvim-tree-v1.20.1...nvim-tree-v1.20.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **watcher:** suppress ENOENT on Windows and WSL ([#3438](https://github.com/nvim-tree/nvim-tree.lua/issues/3438)) ([7480366](https://github.com/nvim-tree/nvim-tree.lua/commit/74803662e2e29662212f9259813db8126e2781db))
+
 ## [1.20.1](https://github.com/nvim-tree/nvim-tree.lua/compare/nvim-tree-v1.20.0...nvim-tree-v1.20.1) (2026-12-29)
 
 
