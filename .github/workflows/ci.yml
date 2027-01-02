@@ -17,7 +17,7 @@ env:
   luals_version: 3.19.4
   zig_version: 0.17.1
 
-run-name: "${{ github.workflow }} @ ${{ github.event.pull_request.head.sha || github.sha }}"
+run-name: "${{ github.event.head_commit.message || github.event.pull_request.title }} @ ${{ github.event.pull_request.head.sha || github.sha }}"
 
 jobs:
   quality:
