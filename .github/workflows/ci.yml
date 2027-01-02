@@ -6,7 +6,7 @@ on:
     branches: [master]
   workflow_dispatch:
   schedule:
-    - cron: '17 2 * * *' # daily at a less busy time
+    - cron: "17 2 * * *" # daily at a less busy time
 
 permissions:
   contents: read
@@ -17,7 +17,7 @@ env:
   luals_version: 3.19.4
   zig_version: 0.17.1
 
-run-name: "${{ github.event.head_commit.message || github.event.pull_request.title }} - @${{ github.actor}} - ${{ github.event.pull_request.head.sha || github.sha }}"
+run-name: ${{ github.event.head_commit.message || github.event.pull_request.title }} - @${{ github.actor}} - ${{ github.event.pull_request.head.sha || github.sha }}
 
 jobs:
   quality:
@@ -46,7 +46,7 @@ jobs:
 
   check:
     runs-on: ${{ matrix.os }}
-    name: "check: ${{ matrix.nvim_version }}, ${{ matrix.os_family }}"
+    name: check ${{ matrix.nvim_version }}, ${{ matrix.os_family }}
 
     concurrency:
       group: ${{ github.workflow }}-check-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
@@ -54,8 +54,8 @@ jobs:
 
     strategy:
       matrix:
-        os: [ ubuntu-latest, xcode-27 ]
-        nvim_version: [ stable, nightly ]
+        os: [ubuntu-latest, xcode-27]
+        nvim_version: [stable, nightly]
         include:
           # default, macos
           - os_family: macos
@@ -90,7 +90,7 @@ jobs:
 
   functionaltest:
     runs-on: ${{ matrix.os }}
-    name: "functionaltest: ${{ matrix.nvim_version }}, ${{ matrix.os_family }}"
+    name: functionaltest ${{ matrix.nvim_version }}, ${{ matrix.os_family }}
 
     concurrency:
       group: ${{ github.workflow }}-functionaltest-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
@@ -98,8 +98,8 @@ jobs:
 
     strategy:
       matrix:
-        os: [ ubuntu-latest, xcode-27 ]
-        nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
+        os: [ubuntu-latest, xcode-27]
+        nvim_version: [v0.11.7, v0.12.7, stable, nightly]
         include:
           # default, macos
           - os_family: macos
