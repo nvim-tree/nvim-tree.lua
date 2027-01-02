@@ -1,4 +1,4 @@
-all: check lint style
+quality: check lint style
 
 #
 # quality
@@ -38,5 +38,5 @@ help-update:
 help-check: help-update
 	git diff --exit-code doc/nvim-tree-lua.txt
 
-.PHONY: all check lint style test functionaltest style-fix help-update help-check
+.PHONY: quality check lint style test functionaltest style-fix help-update help-check
 

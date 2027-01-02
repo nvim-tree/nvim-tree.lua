@@ -51,14 +51,9 @@ You can install above via you OS package manager e.g. `pacman`, `brew` or via ot
 
 The following quality checks are mandatory and are performed during CI, returning 1 on any failure.
 
-Run them all via `make` or `make all`
+Run all with `make` or `make quality`
 
-Scope:
-
-- `lua`
-- `plugin`
-- `test`
-- `scripts`
+Scope: `lua`, `plugin`, `test`, `scripts`
 
 You can setup git hooks to run `make` by running `scripts/setup-hooks.sh`
 
