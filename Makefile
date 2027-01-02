@@ -1,63 +1,42 @@
-all: lint style check
+quality: check lint style
 
 #
-# mandatory checks
+# quality
 #
-lint: luacheck
+check:
+	scripts/luals-check.sh
 
-style: style-check style-check-test style-doc
+lint:
+	luacheck . --codes --quiet --exclude-files "**/_meta/**" "deps/**" ".github/**"
 
-check: luals-check luals-check-test
-
-#
-# subtasks
-#
-luacheck:
-	luacheck --codes --quiet lua --exclude-files "**/_meta/**"
-	luacheck --codes --quiet test
-
-style-check:
-	scripts/luals-check.sh codestyle-check lua
-	scripts/luals-check.sh codestyle-check scripts
-
-style-check-test:
-	scripts/luals-check.sh codestyle-check test
-
-style-doc:
+style:
+	CodeFormat check --workspace . --config .editorconfig --ignores-file ".gitignore" --diagnosis-as-error
 	scripts/doc-comments.sh
 
-luals-check:
-	scripts/luals-check.sh lua
-	scripts/luals-check.sh scripts
-
-luals-check-test:
-	scripts/luals-check.sh test
-
 #
-# format
+# testing
 #
-format-fix:
-	CodeFormat format --config .editorconfig --workspace lua
-	CodeFormat format --config .editorconfig --workspace test
+test: functionaltest
 
-format-check:
-	CodeFormat format --config .editorconfig --workspace lua
-	git diff --exit-code lua
-	CodeFormat format --config .editorconfig --workspace test
-	git diff --exit-code test
+functionaltest:
+	scripts/functionaltest.sh -a
 
 #
 # utility
 #
+style-fix:
+	CodeFormat format --workspace . --config .editorconfig --ignores-file ".gitignore"
+	scripts/doc-comments.sh -f
+
 help-update:
 	scripts/vimdoc.sh doc
 	scripts/help-defaults.sh
 
 #
-# CI
+# additional checks
 #
 help-check: help-update
 	git diff --exit-code doc/nvim-tree-lua.txt
 
-.PHONY: all lint style check luacheck style-check style-check-test style-doc luals-check luals-check-test format-fix format-check help-update help-check
+.PHONY: quality check lint style test functionaltest style-fix help-update help-check
 

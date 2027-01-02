@@ -11,160 +11,115 @@ on:
 permissions:
   contents: read
 
+env:
+  luacheck_version: v1.2.0
+  emmylua_version: 1.6.0
+  luals_version: 3.19.4
+  zig_version: 0.17.1
+
+run-name: ${{ github.event.head_commit.message || github.event.pull_request.title }} - @${{ github.actor}} - ${{ github.event.pull_request.head.sha || github.sha }}
+
 jobs:
-  lint:
-    runs-on: ubuntu-latest
+  quality:
+    runs-on: ubuntu-slim
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.lua_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-quality-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
-
-    strategy:
-      matrix:
-        lua_version: [ 5.1 ]
-        luacheck_version: [ 1.2.0 ]
 
     steps:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: install lua ${{ matrix.lua_version }}
-        uses: leafo/gh-actions-lua@v13
-        with:
-          luaVersion: ${{ matrix.lua_version }}
+      - name: install luacheck ${{ env.luacheck_version }}
+        run: |
+          curl -L "https://github.com/lunarmodules/luacheck/releases/download/${{ env.luacheck_version }}/luacheck" --create-dirs --output "${HOME}/.local/bin/luacheck"
+          chmod 755 "${HOME}/.local/bin/luacheck"
 
-      - name: install luarocks
-        uses: leafo/gh-actions-luarocks@v6
-
-      - name: install luacheck ${{ matrix.luacheck_version }}
-        run: luarocks install luacheck ${{ matrix.luacheck_version }}
+      - name: install EmmyLuaCodeStyle ${{ env.emmylua_version }}
+        run: |
+          curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ env.emmylua_version }}/linux-x64.tar.gz" | tar zx --strip-components=1 --directory "${HOME}/.local"
 
       - run: make lint
 
+      - run: make style
+
   check:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    name: check ${{ matrix.nvim_version }}, ${{ matrix.os_family }}
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.nvim_version }}-${{ matrix.luals_version }}-${{ matrix.emmyluacodestyle_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-check-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
       matrix:
+        os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ stable, nightly ]
-        luals_version: [ 3.15.0 ]
-        emmyluacodestyle_version: [ 1.6.0 ]
+        # keep within the 5 macos runner limit; functest is more important
+        exclude:
+          - os: xcode-27
+            nvim_version: nightly
+        include:
+          # default, macos
+          - os_family: macos
+          - arch: darwin-arm64
+          # linux
+          - os_family: linux
+            os: ubuntu-latest
+          - arch: linux-x64
+            os: ubuntu-latest
+      fail-fast: false
 
     steps:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: set environment variables
-        run: |
-          echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
-          echo "VIMRUNTIME=${HOME}/src/neovim-${{ matrix.nvim_version }}/runtime" >> "$GITHUB_ENV"
-
-      - name: resolve Nvim ${{ matrix.nvim_version }} commit
-        id: nvim
-        run: |
-          sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ matrix.nvim_version }}" "refs/tags/${{ matrix.nvim_version }}^{}" | tail -1 | cut -f1)"
-          test -n "${sha}"
-          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
-
-      - name: cache Nvim build
-        id: cache-nvim
-        uses: actions/cache@v6
+      - name: install Nvim ${{ matrix.nvim_version }}
+        uses: ./.github/actions/install-nvim
         with:
-          path: ${{ env.DIR_NVIM_SRC }}
-          key: ${{ github.job }}-${{ runner.os }}-nvim-git-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
+          nvim_version: ${{ matrix.nvim_version }}
+          zig_version: ${{ env.zig_version }}
 
-      - name: install zig
-        if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
-        uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.1
-
-      - name: build Nvim from source
-        if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
+      - name: install lua-language-server ${{ env.luals_version }}
         run: |
-          git init -q "${DIR_NVIM_SRC}"
-          git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim.outputs.sha }}"
-          git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
-          cd "${DIR_NVIM_SRC}"
-          make doc
+          lls="${HOME}/opt/luals"
+          mkdir -p "${lls}"
+          curl -L "https://github.com/LuaLS/lua-language-server/releases/download/${{ env.luals_version }}/lua-language-server-${{ env.luals_version }}-${{ matrix.arch }}.tar.gz" | tar zx --directory "${lls}"
+          echo "${lls}/bin" >> "$GITHUB_PATH"
 
-      - name: install lua-language-server ${{ matrix.luals_version }}
-        run: |
-          mkdir -p luals
-          curl -L "https://github.com/LuaLS/lua-language-server/releases/download/${{ matrix.luals_version }}/lua-language-server-${{ matrix.luals_version }}-linux-x64.tar.gz" | tar zx --directory luals
-          echo "luals/bin" >> "$GITHUB_PATH"
-
-      - name: install EmmyLuaCodeStyle ${{ matrix.emmyluacodestyle_version }}
-        run: |
-          mkdir -p EmmyLuaCodeStyle
-          curl -L "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/download/${{ matrix.emmyluacodestyle_version }}/linux-x64.tar.gz" | tar zx --directory EmmyLuaCodeStyle
-          echo "EmmyLuaCodeStyle/linux-x64/bin" >> "$GITHUB_PATH"
-
-      - run: make luals-check
-
-      - run: make style-check
-
-      - run: make style-doc
-
-      - run: make format-check
-
-      - run: make luals-check-test
-
-      - run: make style-check-test
+      - run: make check
 
       - run: make help-check
 
   functionaltest:
     runs-on: ${{ matrix.os }}
+    name: functionaltest ${{ matrix.nvim_version }}, ${{ matrix.os_family }}
 
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-functionaltest-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
       matrix:
         os: [ ubuntu-latest, xcode-27 ]
         nvim_version: [ v0.11.7, v0.12.7, stable, nightly ]
+        include:
+          # default, macos
+          - os_family: macos
+          # linux
+          - os_family: linux
+            os: ubuntu-latest
+      fail-fast: false
 
     steps:
       - name: checkout
         uses: actions/checkout@v7
 
-      - name: set environment variables
-        run: |
-          echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ matrix.nvim_version }}" >> "$GITHUB_ENV"
-
-      - name: resolve Nvim ${{ matrix.nvim_version }} commit
-        id: nvim
-        run: |
-          sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ matrix.nvim_version }}" "refs/tags/${{ matrix.nvim_version }}^{}" | tail -1 | cut -f1)"
-          test -n "${sha}"
-          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
-
-      - name: cache Nvim build
-        id: cache-nvim
-        uses: actions/cache@v6
+      - name: install Nvim ${{ matrix.nvim_version }}
+        uses: ./.github/actions/install-nvim
         with:
-          path: ${{ env.DIR_NVIM_SRC }}
-          key: ${{ github.job }}-${{ runner.os }}-nvim-git-${{ matrix.nvim_version }}-${{ steps.nvim.outputs.sha }}
-
-      - name: install zig
-        if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
-        uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.1
-
-      - name: build Nvim from source
-        if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
-        run: |
-          git init -q "${DIR_NVIM_SRC}"
-          git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim.outputs.sha }}"
-          git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
-          cd "${DIR_NVIM_SRC}"
-          make CMAKE_BUILD_TYPE=Release
+          nvim_version: ${{ matrix.nvim_version }}
+          zig_version: ${{ env.zig_version }}
 
       - run: scripts/functionaltest.sh -a

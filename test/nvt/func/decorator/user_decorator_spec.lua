@@ -4,7 +4,7 @@ local t = nf.require_testutil()
 local nu = require("test.nvt.func.util")
 
 
---- @type test.functional.ui.screen
+---@type test.functional.ui.screen
 local screen
 
 

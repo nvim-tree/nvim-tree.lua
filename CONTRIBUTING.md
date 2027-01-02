@@ -12,12 +12,12 @@ markdown-toc --bullets "-" -i CONTRIBUTING.md
 <!-- toc -->
 
 - [Tools](#tools)
+- [Nvim Source](#nvim-source)
 - [Quality](#quality)
-  - [lint](#lint)
-  - [style](#style)
-  - [format-fix](#format-fix)
-  - [check](#check)
-  - [format-check](#format-check)
+  - [`make check`](#make-check)
+  - [`make lint`](#make-lint)
+  - [`make style`](#make-style)
+    - [`make style-fix`](#make-style-fix)
 - [Diagnostics](#diagnostics)
 - [Functional Tests](#functional-tests)
 - [Backwards Compatibility](#backwards-compatibility)
@@ -39,84 +39,52 @@ markdown-toc --bullets "-" -i CONTRIBUTING.md
 
 # Tools
 
-Following are used during CI and strongly recommended during local development.
+Following are used during CI and strongly recommended during local development. See [wiki: Lua Language Server](https://github.com/nvim-tree/nvim-tree.lua/wiki/Development#lua-language-server)
 
-Language server: [luals](https://luals.github.io)
+- Language server: [luals](https://luals.github.io), stable 3.19
+- Lint: [luacheck](https://github.com/lunarmodules/luacheck/)
+- Formatting: [EmmyLuaCodeStyle](https://github.com/CppCXY/EmmyLuaCodeStyle) - `CodeFormat`
+  - embedded in luals as the default formatter: use `vim.lsp.buf.format()`
 
-Lint: [luacheck](https://github.com/lunarmodules/luacheck/)
+You can install above via you OS package manager e.g. `pacman`, `brew` or via other other package managers e.g. `luarocks`, `cargo`
 
-nvim-tree migrated from stylua to EmmyLuaCodeStyle ~2024/10. `vim.lsp.buf.format()` may be used as it is the default formatter for luals, using an embedded [EmmyLuaCodeStyle](https://github.com/CppCXY/EmmyLuaCodeStyle)
+# Nvim Source
 
-Formatting: [EmmyLuaCodeStyle](https://github.com/CppCXY/EmmyLuaCodeStyle): `CodeFormat` executable
-
-You can install them via you OS package manager e.g. `pacman`, `brew` or other via other package managers such as `cargo` or `luarocks`
+Nvim source is required for some actions, you will be prompted with instructions as needed.
 
 # Quality
 
-The following quality checks are mandatory and are performed during CI. They run on the entire `lua` directory and return 1 on any failure.
+The following quality checks are mandatory and are performed during CI, returning 1 on any failure.
 
-You can run them all via `make` or `make all`
+Run all with `make` or `make quality`
 
-You can setup git hooks to run all checks by running `scripts/setup-hooks.sh`
+Scope: `lua`, `plugin`, `test`, `scripts`
 
-## lint
+You can setup git hooks to run `make` by running `scripts/setup-hooks.sh`
 
-1. Runs luacheck quietly using `.luacheck` settings
+## `make check`
 
-```sh
-make lint
-```
+1. Runs a luals check `scripts/luals-check.sh` using the same `.luarc.json` configuration as LSP
 
-## style
+## `make lint`
 
-1. Runs lua language server `codestyle-check` only, using `.luarc.json` settings
-1. Runs `scripts/doc-comments.sh` to normalise annotated documentation
+1. Runs `luacheck` quietly using `.luacheck` settings, excludes `@meta` files
 
-```sh
-make style
-```
+## `make style`
 
-## format-fix
+1. Runs `CodeFormat` to check formatting
+1. Runs `scripts/doc-comments.sh` to check normalised annotated comments
 
-You can automatically fix most style issues using `CodeFormat`:
+### `make style-fix`
 
-```sh
-make format-fix
-```
+Automatically fix most style issues:
 
-## check
-
-1. Runs the checks that the LSP lua language server runs inside nvim using `.luarc.json` via `scripts/luals-check.sh`
+1. Runs `CodeFormat` to fix formatting
+2. Runs `scripts/doc-comments.sh -f` to normalises annotated comments
 
 ```sh
-make check
+make style-fix
 ```
-
-Assumes `$VIMRUNTIME` is `/usr/share/nvim/runtime`. Adjust as necessary e.g.
-
-```sh
-VIMRUNTIME="/my/path/to/runtime" make check
-```
-
-If `lua-language-server` is not available or `--check` doesn't function (e.g. Arch Linux 3.9.1-1) you can manually install it as per `ci.yml` using its current `luals_version` e.g.
-
-```sh
-mkdir luals
-curl -L "https://github.com/LuaLS/lua-language-server/releases/download/3.15.0/lua-language-server-3.15.0-linux-x64.tar.gz" | tar zx --directory luals
-
-PATH="luals/bin:${PATH}" make check
-```
-
-## format-check
-
-This is run in CI. Commit or stage your changes and run:
-
-```sh
-make format-check
-```
-
-- Re-runs `make format-fix`
-- Checks that `git diff` is empty, to ensure that all content has been generated. This is why a stage or commit is necessary.
 
 # Diagnostics
 

@@ -2,7 +2,7 @@ local n = require("test.functional.testnvim")()
 local nf = require("test.nvt.func.fixtures")
 local t = nf.require_testutil()
 
---- @type test.functional.ui.screen
+---@type test.functional.ui.screen
 local screen
 
 

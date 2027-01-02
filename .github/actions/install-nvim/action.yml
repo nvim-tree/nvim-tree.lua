@@ -1,0 +1,52 @@
+name: install-nvim
+description: install job specific cached Nvim, building on miss then persisting after job
+
+inputs:
+  nvim_version:
+    required: true
+  zig_version:
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # set in calling job
+    - name: set environment variables
+      shell: bash
+      run: |
+        echo "DIR_NVIM_SRC=${HOME}/src/neovim-${{ inputs.nvim_version }}" >> "$GITHUB_ENV"
+        echo "VIMRUNTIME=${HOME}/src/neovim-${{ inputs.nvim_version }}/runtime" >> "$GITHUB_ENV"
+
+    - name: resolve Nvim ${{ matrix.nvim_version }} commit
+      id: nvim
+      shell: bash
+      run: |
+        sha="$(git ls-remote https://github.com/neovim/neovim "refs/tags/${{ inputs.nvim_version }}" "refs/tags/${{ inputs.nvim_version }}^{}" | tail -1 | cut -f1)"
+        test -n "${sha}"
+        echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+
+    # the cache save occurs at the end of the job, this is desirable:
+    #   the job run may slightly mutate the build
+    #   the glob state will be preserved, preventing any small rebuilds
+    - name: cache Nvim build
+      id: cache-nvim
+      uses: actions/cache@v6
+      with:
+        path: ${{ env.DIR_NVIM_SRC }}
+        key: ${{ github.job }}-${{ runner.os }}-nvim-git-${{ inputs.nvim_version }}-${{ steps.nvim.outputs.sha }}
+
+    - name: install zig
+      if: ${{ matrix.nvim_version == 'nightly' && steps.cache-nvim.outputs.cache-hit != 'true' }}
+      uses: mlugg/setup-zig@v2
+      with:
+        version: ${{ inputs.zig_version }}
+
+    - name: build Nvim from source
+      if: ${{ steps.cache-nvim.outputs.cache-hit != 'true' }}
+      shell: bash
+      run: |
+        git init -q "${DIR_NVIM_SRC}"
+        git -C "${DIR_NVIM_SRC}" fetch -q --depth 1 https://github.com/neovim/neovim "${{ steps.nvim.outputs.sha }}"
+        git -C "${DIR_NVIM_SRC}" checkout -q FETCH_HEAD
+        cd "${DIR_NVIM_SRC}"
+        make CMAKE_BUILD_TYPE=Release
