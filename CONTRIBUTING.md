@@ -12,6 +12,7 @@ markdown-toc --bullets "-" -i CONTRIBUTING.md
 <!-- toc -->
 
 - [Tools](#tools)
+- [Nvim Source](#nvim-source)
 - [Quality](#quality)
   - [`make check`](#make-check)
   - [`make lint`](#make-lint)
@@ -38,7 +39,7 @@ markdown-toc --bullets "-" -i CONTRIBUTING.md
 
 # Tools
 
-Following are used during CI and strongly recommended during local development.
+Following are used during CI and strongly recommended during local development. See [wiki: Lua Language Server](https://github.com/nvim-tree/nvim-tree.lua/wiki/Development#lua-language-server)
 
 - Language server: [luals](https://luals.github.io), stable 3.19
 - Lint: [luacheck](https://github.com/lunarmodules/luacheck/)
@@ -46,6 +47,10 @@ Following are used during CI and strongly recommended during local development.
   - embedded in luals as the default formatter: use `vim.lsp.buf.format()`
 
 You can install above via you OS package manager e.g. `pacman`, `brew` or via other other package managers e.g. `luarocks`, `cargo`
+
+# Nvim Source
+
+Nvim source is required for some actions, you will be prompted with instructions as needed.
 
 # Quality
 
