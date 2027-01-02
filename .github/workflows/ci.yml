@@ -56,6 +56,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, xcode-27]
         nvim_version: [stable, nightly]
+        # keep under the 5 macos runner limit
+        exclude:
+          - os: xcode-27
+            nvim_version: nightly
         include:
           # default, macos
           - os_family: macos
