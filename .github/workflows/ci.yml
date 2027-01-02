@@ -21,6 +21,10 @@ jobs:
   quality:
     runs-on: ubuntu-slim
 
+    concurrency:
+      group: ${{ github.workflow }}-quality-${{ github.head_ref || github.ref_name }}
+      cancel-in-progress: true
+
     steps:
       - name: checkout
         uses: actions/checkout@v7
@@ -40,7 +44,7 @@ jobs:
 
   check:
     runs-on: ${{ matrix.os }}
-    name: "check: ${{ matrix.nvim_version }} on ${{ matrix.os_family }}"
+    name: "check: ${{ matrix.nvim_version }}, ${{ matrix.os_family }}"
 
     concurrency:
       group: ${{ github.workflow }}-check-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
@@ -82,10 +86,10 @@ jobs:
 
   functionaltest:
     runs-on: ${{ matrix.os }}
-    name: "functionaltest: ${{ matrix.nvim_version }} on ${{ matrix.os_family }}"
+    name: "functionaltest: ${{ matrix.nvim_version }}, ${{ matrix.os_family }}"
 
     concurrency:
-      group: ${{ github.workflow }}-${{ github.job }}-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
+      group: ${{ github.workflow }}-functionaltest-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
       cancel-in-progress: true
 
     strategy:
