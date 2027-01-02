@@ -40,7 +40,7 @@ jobs:
 
   check:
     runs-on: ${{ matrix.os }}
-    name: "check: ${{ github.job }} ${{ matrix.nvim_version }} on ${{ matrix.os_family }}"
+    name: "check: ${{ matrix.nvim_version }} on ${{ matrix.os_family }}"
 
     concurrency:
       group: ${{ github.workflow }}-check-${{ matrix.os }}-${{ matrix.nvim_version }}-${{ github.head_ref || github.ref_name }}
